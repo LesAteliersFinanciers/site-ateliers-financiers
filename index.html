@@ -265,6 +265,7 @@ footer .logo b,footer .logo small{color:var(--cream)}
 .ogrid b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;line-height:1.15}
 .ogrid small{font-size:15px;color:var(--soft)}.ogrid a.pro small{color:var(--ecume)}
 .ogrid b::after{content:" →";color:var(--cur)}
+.ogrid a.all{background:var(--cur);border-color:var(--cur);color:#1B2430}.ogrid a.all span,.ogrid a.all small{color:#3A3320}.ogrid a.all b::after{color:#1B2430}
 @media(max-width:900px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.ogrid{grid-template-columns:minmax(0,1fr)}}
 
@@ -630,16 +631,19 @@ h1.xxl .dot{color:var(--cur)}
 <section class="band otl" id="outils">
   <div class="wrap">
     <div class="rv head">
-      <h2>Des outils gratuits pour passer à l'action</h2>
+      <h2>13 outils gratuits pour passer à l'action</h2>
       <p class="lead">Des calculateurs simples pour faire le point sur son budget ou tester son projet d'entreprise. Vos chiffres restent sur votre appareil.</p>
     </div>
     <div class="ogrid">
       <a href="outils.html#budget"><span>Budget</span><b>Mon budget du mois</b><small>Revenus, dépenses et reste à vivre</small></a>
+      <a href="outils.html#jour"><span>Budget</span><b>Combien par jour</b><small>Tenir jusqu'à la fin du mois</small></a>
       <a href="outils.html#epargne"><span>Budget</span><b>Mon épargne de précaution</b><small>Mon objectif et le temps pour l'atteindre</small></a>
-      <a href="outils.html#credit"><span>Budget</span><b>Le vrai coût d'un crédit</b><small>Mensualité et coût total</small></a>
+      <a href="outils.html#prix" class="pro"><span>Entreprise</span><b>Mon prix de vente</b><small>Coûts, marge et TVA à 8,5 %</small></a>
+      <a href="outils.html#tjm" class="pro"><span>Entreprise</span><b>Mon tarif journalier minimum</b><small>Partir du revenu dont j'ai besoin</small></a>
       <a href="outils.html#rentabilite" class="pro"><span>Entreprise</span><b>Mon seuil de rentabilité</b><small>Le chiffre d'affaires à atteindre</small></a>
       <a href="outils.html#tresorerie" class="pro"><span>Entreprise</span><b>Ma trésorerie sur 12 mois</b><small>L'effet des délais de paiement</small></a>
       <a href="outils.html#micro" class="pro"><span>Entreprise</span><b>Mes cotisations à La Réunion</b><small>Taux réduits de la micro-entreprise</small></a>
+      <a href="outils.html" class="all"><span>Et aussi</span><b>Voir les 13 outils</b><small>Logement, crédit, plan de financement, prêt, fonds de roulement…</small></a>
     </div>
   </div>
 </section>

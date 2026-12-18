@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outils gratuits : budget, épargne, crédit, création d'entreprise | Les Ateliers Financiers</title>
-<meta name="claude:search" content="Page d'outils gratuits d'une association d'éducation financière à La Réunion. On y calcule son budget du mois, son objectif d'épargne de précaution, le coût d'un crédit, son seuil de rentabilité, sa trésorerie sur douze mois et ses cotisations de micro-entrepreneur. Calculateurs en onglets aux couleurs bleu lagon, curcuma et crème.">
+<meta name="claude:search" content="Page d'outils gratuits d'une association d'éducation financière à La Réunion. On y calcule son budget, ce qu'on peut dépenser par jour, son épargne de précaution, le coût d'entrée dans un logement et d'un crédit ; et pour les entrepreneurs : prix de vente avec TVA locale, tarif journalier, seuil de rentabilité, plan de financement, besoin en fonds de roulement, trésorerie, prêt et cotisations micro-entreprise. Calculateurs en onglets aux couleurs bleu lagon, curcuma et crème.">
 <meta name="description" content="Calculateurs gratuits pour étudiants, demandeurs d'emploi et créateurs d'entreprise à La Réunion : budget, épargne de précaution, coût d'un crédit, seuil de rentabilité, trésorerie, cotisations micro-entreprise.">
 <link rel="canonical" href="https://les-ateliers-financiers.netlify.app/outils.html">
 <meta property="og:type" content="website">
@@ -158,6 +158,17 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
 .seg input:focus-visible+span{outline:3px solid var(--cur);outline-offset:2px}
 .srcs{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
 .srcs ul{margin:0;padding-left:20px;font-size:15px}.srcs a{color:var(--lagon)}
+.stack2.four i:nth-child(1){background:var(--deep)}.stack2.four i:nth-child(2){background:#5FB3BF}.stack2.four i:nth-child(3){background:var(--cur)}.stack2.four i:nth-child(4){background:var(--cor)}
+.sw3{background:#5FB3BF}.sw4{background:var(--cur)}
+.vs{display:grid;gap:12px}.vs div{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.vs i{display:block;height:20px;border-radius:999px;background:var(--deep);transition:width .5s}.vs div:last-child i{background:var(--cur)}
+.scroll{overflow-x:auto}
+.amort{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.amort th{text-align:right;font-size:13.5px;color:var(--soft);font-weight:700;padding:8px 6px;border-bottom:2px solid var(--line)}
+.amort td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.amort th:first-child,.amort td:first-child{text-align:left}
+.tabs a.n::after{content:"Nouveau";margin-left:8px;font-size:11.5px;font-weight:700;background:var(--cor);color:#fff;border-radius:999px;padding:2px 7px}
+.ulist{margin:0;padding:0;list-style:none}
 </style>
 </head>
 <body>
@@ -184,7 +195,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
 <header class="band thero">
   <div class="wrap">
     <p class="crumb"><a href="index.html">Accueil</a> · Outils</p>
-    <h1>Des outils gratuits pour décider de son argent</h1>
+    <h1>13 outils gratuits pour décider de son argent</h1>
     <p class="lead">Des calculateurs simples, pour faire le point sur son budget ou tester son projet d'entreprise. Vos chiffres restent dans votre navigateur : rien n'est envoyé.</p>
     <div class="groups">
       <div class="grp">
@@ -192,7 +203,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
         <p>Étudiants, jeunes actifs, demandeurs d'emploi.</p>
         <div class="tabs" role="tablist">
           <a href="#budget" data-t="budget">Mon budget du mois</a>
+          <a href="#jour" data-t="jour" class="n">Combien par jour</a>
           <a href="#epargne" data-t="epargne">Mon épargne de précaution</a>
+          <a href="#logement" data-t="logement" class="n">Mon entrée dans un logement</a>
           <a href="#credit" data-t="credit">Le vrai coût d'un crédit</a>
         </div>
       </div>
@@ -200,8 +213,13 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
         <h2>Créer mon entreprise</h2>
         <p>Porteurs de projet et jeunes entrepreneurs.</p>
         <div class="tabs" role="tablist">
+          <a href="#prix" data-t="prix" class="n">Mon prix de vente</a>
+          <a href="#tjm" data-t="tjm" class="n">Mon tarif journalier minimum</a>
           <a href="#rentabilite" data-t="rentabilite">Mon seuil de rentabilité</a>
+          <a href="#financement" data-t="financement" class="n">Mon plan de financement</a>
+          <a href="#bfr" data-t="bfr" class="n">Mon besoin en fonds de roulement</a>
           <a href="#tresorerie" data-t="tresorerie">Ma trésorerie sur 12 mois</a>
+          <a href="#pret" data-t="pret" class="n">Mon prêt professionnel</a>
           <a href="#micro" data-t="micro">Mes cotisations en micro-entreprise</a>
         </div>
       </div>
@@ -339,7 +357,164 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
         <div class="big"><span>Cotisations sociales par mois</span><strong id="m-cot">0 €</strong><small id="m-rate"></small></div>
         <div class="steps3" id="m-steps"></div>
         <p class="note" id="m-cmp"></p>
+        <p class="note" id="m-plaf"></p>
         <p class="note">Estimation hors contribution à la formation professionnelle (0,1 % à 0,3 % du chiffre d'affaires) et hors impôt sur le revenu. Taux publiés par Bpifrance Création en janvier 2026 ; vérifiez votre situation sur <a href="https://www.autoentrepreneur.urssaf.fr" target="_blank" rel="noopener">autoentrepreneur.urssaf.fr</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOUR -->
+  <section class="tool" id="t-jour">
+    <div class="th"><h2>Combien je peux dépenser par jour</h2><p>Il reste de l'argent sur le compte, mais combien par jour jusqu'à la prochaine rentrée d'argent ? Pratique en fin de mois.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Argent disponible sur mon compte aujourd'hui (€)<input id="j-sol" type="number" step="5" value="420" inputmode="decimal"></label>
+        <label>Date de ma prochaine rentrée d'argent<small>Salaire, bourse, allocation…</small><input id="j-date" type="date"></label>
+        <label>Dépenses déjà prévues d'ici là (€)<small>Loyer, abonnement, facture, remboursement…</small><input id="j-fix" type="number" min="0" step="5" value="120" inputmode="decimal"></label>
+        <label>Petite réserve pour un imprévu (€)<input id="j-res" type="number" min="0" step="5" value="30" inputmode="decimal"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Je peux dépenser</span><strong id="j-day">0 €</strong><small id="j-msg"></small></div>
+        <div class="kpis"><div><span>Par semaine</span><b id="j-week">0 €</b></div><div><span>Jours restants</span><b id="j-n">0</b></div><div><span>Reste libre</span><b id="j-free">0 €</b></div></div>
+        <p class="note">Astuce : retirez ce montant chaque semaine ou suivez-le dans votre appli bancaire pour ne pas finir le mois à découvert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGEMENT -->
+  <section class="tool" id="t-logement">
+    <div class="th"><h2>Mon entrée dans un logement</h2><p>Premier appartement, colocation, déménagement : la somme à réunir avant même de recevoir les clés.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <fieldset class="seg"><legend>Le logement est</legend>
+          <label><input type="radio" name="l-t" id="l-vide" value="1" checked><span>Vide</span></label>
+          <label><input type="radio" name="l-t" id="l-meub" value="2"><span>Meublé</span></label>
+        </fieldset>
+        <label>Loyer hors charges (€ par mois)<input id="l-hc" type="number" min="0" step="10" value="550" inputmode="decimal"></label>
+        <label>Charges (€ par mois)<input id="l-ch" type="number" min="0" step="5" value="40" inputmode="decimal"></label>
+        <label>Frais d'agence (€)<small>0 si vous louez directement au propriétaire</small><input id="l-ag" type="number" min="0" step="10" value="0" inputmode="decimal"></label>
+        <label>Assurance habitation (€ par an)<input id="l-as" type="number" min="0" step="5" value="120" inputmode="decimal"></label>
+        <label>Déménagement, équipement, ouverture des compteurs (€)<input id="l-eq" type="number" min="0" step="10" value="300" inputmode="decimal"></label>
+        <label>Mes revenus par mois (€)<input id="l-rev" type="number" min="0" step="10" value="1500" inputmode="decimal"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Somme à réunir pour entrer</span><strong id="l-tot">0 €</strong><small id="l-det"></small></div>
+        <div class="split" id="l-bars"></div>
+        <div class="kpis" style="margin-top:16px"><div><span>Loyer + charges</span><b id="l-mens">0 €</b></div><div><span>Part de mes revenus</span><b id="l-eff">0 %</b></div><div><span>Dépôt de garantie</span><b id="l-dg">0 €</b></div></div>
+        <p class="note">Le dépôt de garantie est limité à 1 mois de loyer hors charges pour un logement vide et 2 mois pour un meublé. Il doit être rendu dans un délai d'1 mois après la remise des clés si l'état des lieux est conforme, 2 mois sinon. Des aides peuvent l'avancer : l'avance Loca-Pass d'Action Logement ou le Fonds de solidarité pour le logement (FSL) du Département.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIX -->
+  <section class="tool" id="t-prix">
+    <div class="th"><h2>Mon prix de vente</h2><p>Construisez un prix qui couvre vraiment vos coûts, votre temps et votre marge, avec la TVA applicable à La Réunion.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Achats et matières pour une vente (€ HT)<input id="p-mat" type="number" min="0" step="1" value="35" inputmode="decimal"></label>
+        <label>Temps passé (heures)<input id="p-h" type="number" min="0" step="0.25" value="2" inputmode="decimal"></label>
+        <label>Ce que doit rapporter une heure de travail (€)<small>Utilisez l'outil « Mon tarif journalier minimum » pour le calculer</small><input id="p-th" type="number" min="0" step="1" value="30" inputmode="decimal"></label>
+        <label>Frais généraux à couvrir (% du coût)<small>Loyer, assurance, logiciel, déplacements, répartis sur chaque vente</small><input id="p-fg" type="number" min="0" max="100" step="1" value="15" inputmode="decimal"></label>
+        <label>Marge souhaitée (% du prix HT)<input id="p-mg" type="number" min="0" max="90" step="1" value="20" inputmode="decimal"></label>
+        <label>TVA
+          <select id="p-tva">
+            <option value="8.5">Taux normal à La Réunion : 8,5 %</option>
+            <option value="2.1">Taux réduit à La Réunion : 2,1 %</option>
+            <option value="0">Pas de TVA (franchise en base)</option>
+          </select>
+        </label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Prix de vente conseillé</span><strong id="p-ttc">0 €</strong><small id="p-ht"></small></div>
+        <div class="stack2 four"><i id="p-b1"></i><i id="p-b2"></i><i id="p-b3"></i><i id="p-b4"></i></div>
+        <div class="legend2"><span><b class="sw1"></b>Achats</span><span><b class="sw3"></b>Temps</span><span><b class="sw4"></b>Frais généraux</span><span><b class="sw2"></b>Marge</span></div>
+        <div class="kpis"><div><span>Coût de revient</span><b id="p-cr">0 €</b></div><div><span>Marge par vente</span><b id="p-m">0 €</b></div><div><span>TVA collectée</span><b id="p-t">0 €</b></div></div>
+        <p class="note">À La Réunion, la TVA est de 8,5 % (taux normal) et de 2,1 % (taux réduit), contre 20 % et 5,5 % ou 10 % en métropole. En franchise en base, vous ne facturez pas de TVA et indiquez « TVA non applicable, art. 293 B du CGI ».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TJM -->
+  <section class="tool" id="t-tjm">
+    <div class="th"><h2>Mon tarif journalier minimum</h2><p>Freelance, artisan, consultant : partez du revenu dont vous avez besoin pour trouver le prix minimum d'une journée et d'une heure de travail.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Revenu que je veux me verser (€ par mois, après cotisations)<input id="d-rev" type="number" min="0" step="50" value="1800" inputmode="decimal"></label>
+        <label>Mes frais professionnels (€ par an)<small>Matériel, véhicule, assurance, téléphone, logiciels, formation…</small><input id="d-fr" type="number" min="0" step="100" value="4000" inputmode="decimal"></label>
+        <label>Semaines de congés par an<input id="d-cg" type="number" min="0" max="20" step="1" value="5" inputmode="numeric"></label>
+        <label>Part du temps non facturable (%)<small>Prospection, devis, comptabilité, déplacements : souvent sous-estimé</small><input id="d-nf" type="number" min="0" max="90" step="5" value="30" inputmode="decimal"></label>
+        <label>Mon régime
+          <select id="d-reg">
+            <option value="3.6">Micro-entreprise à La Réunion, services BIC, début (3,6 %)</option>
+            <option value="10.6">Micro-entreprise à La Réunion, services BIC, 8e trimestre à 3e année (10,6 %)</option>
+            <option value="14.2">Micro-entreprise à La Réunion, services BIC, à partir de la 4e année (14,2 %)</option>
+            <option value="4.3">Micro-entreprise à La Réunion, BNC, début (4,3 %)</option>
+            <option value="12.8" selected>Micro-entreprise à La Réunion, BNC, 8e trimestre à 3e année (12,8 %)</option>
+            <option value="17.1">Micro-entreprise à La Réunion, BNC, à partir de la 4e année (17,1 %)</option>
+          </select>
+        </label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Tarif journalier minimum</span><strong id="d-tjm">0 €</strong><small id="d-msg"></small></div>
+        <div class="kpis"><div><span>Taux horaire (7 h)</span><b id="d-th">0 €</b></div><div><span>Jours facturables</span><b id="d-j">0</b></div><div><span>CA annuel visé</span><b id="d-ca">0 €</b></div></div>
+        <p class="note" id="d-plaf"></p>
+        <p class="note">Calcul hors impôt sur le revenu et hors TVA. Environ 8 jours fériés tombant en semaine sont déduits en plus des congés (La Réunion compte 12 jours fériés, dont le 20 décembre). Taux de cotisations : Bpifrance Création, janvier 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BFR -->
+  <section class="tool" id="t-bfr">
+    <div class="th"><h2>Mon besoin en fonds de roulement</h2><p>L'argent bloqué entre le moment où vous payez (fournisseurs, stock) et celui où vos clients vous paient. C'est souvent ce qui manque aux entreprises qui démarrent.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Chiffre d'affaires annuel (€ HT)<input id="f-ca" type="number" min="0" step="1000" value="120000" inputmode="decimal"></label>
+        <label>Achats annuels (€ HT)<input id="f-ac" type="number" min="0" step="1000" value="50000" inputmode="decimal"></label>
+        <label>Délai de paiement de mes clients (jours)<input id="f-dc" type="number" min="0" max="120" step="5" value="45" inputmode="numeric"></label>
+        <label>Délai de paiement de mes fournisseurs (jours)<input id="f-df" type="number" min="0" max="120" step="5" value="30" inputmode="numeric"></label>
+        <label>Stock moyen (en jours d'achats)<small>0 pour une activité de services</small><input id="f-st" type="number" min="0" max="365" step="5" value="30" inputmode="numeric"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Besoin en fonds de roulement</span><strong id="f-bfr">0 €</strong><small id="f-msg"></small></div>
+        <div class="split" id="f-bars"></div>
+        <p class="note" id="f-tip"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCEMENT -->
+  <section class="tool" id="t-financement">
+    <div class="th"><h2>Mon plan de financement de départ</h2><p>Tout ce dont votre projet a besoin pour démarrer, face à l'argent dont vous disposez. Les deux colonnes doivent s'équilibrer.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <h3>Mes besoins</h3>
+        <div class="lines" id="pf-b"></div>
+        <h3 style="margin-top:22px">Mes ressources</h3>
+        <div class="lines" id="pf-r"></div>
+      </div>
+      <div class="res">
+        <div class="big"><span id="pf-lbl">Équilibre</span><strong id="pf-eq">0 €</strong><small id="pf-msg"></small></div>
+        <div class="vs"><div><span>Besoins</span><i id="pf-vb"></i><b id="pf-tb">0 €</b></div><div><span>Ressources</span><i id="pf-vr"></i><b id="pf-tr">0 €</b></div></div>
+        <div class="kpis" style="margin-top:16px"><div><span>Part de l'apport</span><b id="pf-ap">0 %</b></div><div><span>Part empruntée</span><b id="pf-em">0 %</b></div><div><span>Trésorerie de départ</span><b id="pf-tre">0 €</b></div></div>
+        <p class="note">Pensez à inclure le besoin en fonds de roulement (outil dédié) et une réserve de trésorerie pour les premiers mois. Les réseaux d'accompagnement à la création et la CCI ou la CMA de La Réunion peuvent vous orienter vers les prêts d'honneur et les aides.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRET -->
+  <section class="tool" id="t-pret">
+    <div class="th"><h2>Le remboursement de mon prêt professionnel</h2><p>Mensualité, coût total et tableau de remboursement année par année, avec un éventuel différé au démarrage.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Montant emprunté (€)<input id="k-m" type="number" min="0" step="1000" value="30000" inputmode="decimal"></label>
+        <label>Taux annuel (%)<input id="k-t" type="number" min="0" max="20" step="0.05" value="4.5" inputmode="decimal"></label>
+        <label><span>Durée : <b id="k-do">5</b> ans</span><input id="k-d" type="range" min="1" max="15" value="5"></label>
+        <label>Différé de remboursement du capital (mois)<small>Pendant le différé, vous ne payez que les intérêts</small><input id="k-df" type="number" min="0" max="24" step="1" value="0" inputmode="numeric"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Mensualité</span><strong id="k-mens">0 €</strong><small id="k-msg"></small></div>
+        <div class="scroll"><table class="amort"><thead><tr><th>Année</th><th>Versé</th><th>Dont intérêts</th><th>Reste dû</th></tr></thead><tbody id="k-tab"></tbody></table></div>
+        <p class="note">Hors assurance emprunteur et frais de dossier. Calcul indicatif avec mensualités constantes après le différé.</p>
       </div>
     </div>
   </section>
@@ -350,6 +525,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
       <li>Taux micro-entreprise à La Réunion : <a href="https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/aides-outre-mer/regime-social-du-chef" target="_blank" rel="noopener">Bpifrance Création, régime social outre-mer (janvier 2026)</a></li>
       <li>Taux micro-entreprise en métropole : <a href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F36232" target="_blank" rel="noopener">Service-Public.fr, cotisations du micro-entrepreneur</a></li>
       <li>Délais de paiement entre entreprises : <a href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F23211" target="_blank" rel="noopener">Service-Public.fr, délais de paiement entre professionnels</a></li>
+      <li>Taux de TVA à La Réunion : <a href="https://www.impots.gouv.fr/professionnel/questions/quels-sont-les-differents-taux-de-tva-applicables-dans-les-dom" target="_blank" rel="noopener">impots.gouv.fr</a></li>
+      <li>Plafonds de chiffre d'affaires de la micro-entreprise (2026-2028) : <a href="https://www.impots.gouv.fr/professionnel/questions/pour-rester-micro-entrepreneur-quel-montant-de-chiffre-daffaires-ou-de" target="_blank" rel="noopener">impots.gouv.fr</a></li>
+      <li>Dépôt de garantie : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31428" target="_blank" rel="noopener">Service-Public.fr</a></li>
       <li>Simulateur officiel de salaire brut/net et de cotisations : <a href="https://mon-entreprise.urssaf.fr" target="_blank" rel="noopener">mon-entreprise.urssaf.fr</a></li>
     </ul>
     <p class="note">Ces outils sont pédagogiques. Ils ne remplacent pas un conseil personnalisé. Besoin d'aide pour les utiliser en atelier ? <a href="index.html#contact">Contactez-nous</a>.</p>
@@ -386,7 +564,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
   const save=()=>{try{localStorage.setItem('af-outils',JSON.stringify(store))}catch(e){}};
 
   // tabs routed on the hash
-  const ids=['budget','epargne','credit','rentabilite','tresorerie','micro'];
+  const ids=['budget','jour','epargne','logement','credit','prix','tjm','rentabilite','financement','bfr','tresorerie','pret','micro'];
   const show=()=>{const h=location.hash.slice(1);const t=ids.includes(h)?h:'budget';
     ids.forEach(i=>$('t-'+i).classList.toggle('on',i===t));
     document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));};
@@ -454,8 +632,81 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
   const mi=()=>{const a=$('m-a').value,ca=n('m-ca'),p=+document.querySelector('input[name="m-p"]:checked').value;const [r,met]=RATES[a];
     $('m-cot').textContent=eur(ca*r[p]/100);$('m-rate').textContent=`Taux de ${String(r[p]).replace('.',',')} % du chiffre d'affaires encaissé.`;
     $('m-steps').innerHTML=r.map((x,i)=>`<div class="${i===p?'on':''}"><span>${PER[i]}</span><b>${String(x).replace('.',',')} %</b></div>`).join('');
-    $('m-cmp').textContent=`Pour comparaison, le taux en métropole pour cette activité est de ${String(met).replace('.',',')} %, soit ${eur(ca*met/100)} par mois.`;};
+    $('m-cmp').textContent=`Pour comparaison, le taux en métropole pour cette activité est de ${String(met).replace('.',',')} %, soit ${eur(ca*met/100)} par mois.`;
+    const pl=a==='vente'?203100:83600;$('m-plaf').textContent=`Sur 12 mois, cela fait ${eur(ca*12)} de chiffre d'affaires`+(ca*12>pl?`, au-dessus du plafond de la micro-entreprise (${eur(pl)} par an). Un autre statut serait à étudier.`:`, sous le plafond de la micro-entreprise (${eur(pl)} par an pour cette activité).`);};
   ['m-a','m-ca'].forEach(i=>$(i).addEventListener('input',mi));document.querySelectorAll('input[name="m-p"]').forEach(r=>r.addEventListener('change',mi));mi();
+  // ---- new tools ----
+  const pct=x=>Math.round(x)+' %';
+  const fr=x=>String(x).replace('.',',');
+  // jour
+  const jd=$('j-date');{const d=new Date();const t=new Date(d.getFullYear(),d.getMonth()+1,1);jd.value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-01`;}
+  const jour=()=>{const today=new Date();today.setHours(0,0,0,0);const v=jd.value?jd.value.split('-').map(Number):null;
+    const end=v?new Date(v[0],v[1]-1,v[2]):today;const days=Math.max(1,Math.round((end-today)/864e5));
+    const free=n('j-sol')-n('j-fix')-n('j-res');const per=free/days;
+    const e=$('j-day');e.textContent=eur(Math.max(0,Math.floor(per)));e.classList.toggle('neg',free<0);
+    $('j-week').textContent=eur(Math.max(0,per*7));$('j-n').textContent=days;$('j-free').textContent=eur(free);
+    $('j-msg').textContent=free<0?`Les dépenses prévues dépassent votre solde de ${eur(-free)}. Contactez votre banque avant le découvert : c'est souvent moins cher.`:`par jour pendant ${days} jour${days>1?'s':''}, en gardant ${eur(n('j-res'))} de réserve.`;};
+  ['j-sol','j-date','j-fix','j-res'].forEach(i=>$(i).addEventListener('input',jour));jour();
+
+  // logement
+  const loge=()=>{const k=+document.querySelector('input[name="l-t"]:checked').value,hc=n('l-hc'),ch=n('l-ch');
+    const parts=[['Dépôt de garantie',hc*k],['Premier mois de loyer et charges',hc+ch],['Frais d\'agence',n('l-ag')],['Assurance habitation (1re année)',n('l-as')],['Déménagement et équipement',n('l-eq')]];
+    const tot=parts.reduce((a,p)=>a+p[1],0);$('l-tot').textContent=eur(tot);$('l-dg').textContent=eur(hc*k);
+    $('l-det').textContent=`Soit ${(tot/Math.max(1,hc+ch)).toFixed(1).replace('.',',')} mois de loyer charges comprises.`;
+    $('l-bars').innerHTML=parts.filter(p=>p[1]>0).map(([l,v])=>`<div class="sp"><div><span>${esc(l)}</span><b>${eur(v)}</b></div><div class="t"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div></div>`).join('');
+    $('l-mens').textContent=eur(hc+ch);const r=n('l-rev');$('l-eff').textContent=r?pct((hc+ch)/r*100):'–';};
+  ['l-hc','l-ch','l-ag','l-as','l-eq','l-rev'].forEach(i=>$(i).addEventListener('input',loge));document.querySelectorAll('input[name="l-t"]').forEach(r=>r.addEventListener('change',loge));loge();
+
+  // prix
+  const prix=()=>{const mat=n('p-mat'),tps=n('p-h')*n('p-th'),fg=(mat+tps)*n('p-fg')/100,cr=mat+tps+fg,mg=Math.min(90,n('p-mg'))/100;
+    const ht=mg<1?cr/(1-mg):cr;const m=ht-cr;const tva=n('p-tva');const ttc=ht*(1+tva/100);
+    const c2=x=>(Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+    $('p-ttc').textContent=c2(ttc);$('p-ht').textContent=tva?`${c2(ht)} HT + ${c2(ttc-ht)} de TVA à ${fr(tva)} %.`:`${c2(ht)}, sans TVA.`;
+    $('p-cr').textContent=c2(cr);$('p-m').textContent=c2(m);$('p-t').textContent=c2(ttc-ht);
+    [[ 'p-b1',mat],['p-b2',tps],['p-b3',fg],['p-b4',m]].forEach(([id,v])=>$(id).style.width=(ht?v/ht*100:0)+'%');};
+  ['p-mat','p-h','p-th','p-fg','p-mg','p-tva'].forEach(i=>$(i).addEventListener('input',prix));prix();
+
+  // tjm
+  const tjm=()=>{const t=n('d-reg')/100;const jours=Math.max(1,Math.round((52-n('d-cg'))*5-8));const fact=Math.max(1,Math.round(jours*(1-Math.min(90,n('d-nf'))/100)));
+    const ca=(n('d-rev')*12+n('d-fr'))/(1-t);const tj=ca/fact;
+    $('d-tjm').textContent=eur(Math.ceil(tj));$('d-th').textContent=eur(Math.ceil(tj/7));$('d-j').textContent=fact;$('d-ca').textContent=eur(ca);
+    $('d-msg').textContent=`Pour vous verser ${eur(n('d-rev'))} par mois, payer ${eur(n('d-fr'))} de frais et ${eur(ca*t)} de cotisations par an.`;
+    const bnc=['4.3','12.8','17.1'].includes($('d-reg').value);
+    $('d-plaf').textContent=ca>83600?`Attention : ce chiffre d'affaires dépasse le plafond de la micro-entreprise pour les prestations de services (83 600 € par an). Un autre statut serait à étudier.`:`Plafond de la micro-entreprise pour les prestations de services : 83 600 € de chiffre d'affaires par an (2026-2028).`;};
+  ['d-rev','d-fr','d-cg','d-nf','d-reg'].forEach(i=>$(i).addEventListener('input',tjm));tjm();
+
+  // bfr
+  const bfr=()=>{const ca=n('f-ca'),ac=n('f-ac');const cl=ca*n('f-dc')/365,stk=ac*n('f-st')/365,fo=ac*n('f-df')/365;const b=cl+stk-fo;
+    const e=$('f-bfr');e.textContent=eur(b);e.classList.toggle('neg',false);
+    $('f-msg').textContent=b>0?`C'est la somme à financer en permanence, soit ${Math.round(b/Math.max(1,ca)*365)} jours de chiffre d'affaires.`:'Vos fournisseurs financent votre cycle : pas de besoin à financer.';
+    const mx=Math.max(cl,stk,fo,1);
+    $('f-bars').innerHTML=[['Argent que me doivent mes clients',cl,'var(--deep)'],['Argent immobilisé dans le stock',stk,'var(--deep)'],['Argent que je dois à mes fournisseurs',-fo,'#5FB3BF']].map(([l,v,c])=>`<div class="sp"><div><span>${l}</span><b>${v<0?'− ':''}${eur(Math.abs(v))}</b></div><div class="t"><i style="width:${(Math.abs(v)/mx*100).toFixed(1)}%;background:${c}"></i></div></div>`).join('');
+    const gain=ca*10/365;$('f-tip').textContent=`Chaque tranche de 10 jours gagnée sur le délai de vos clients libère environ ${eur(gain)} de trésorerie.`;};
+  ['f-ca','f-ac','f-dc','f-df','f-st'].forEach(i=>$(i).addEventListener('input',bfr));bfr();
+
+  // financement
+  const PB=[['pb1','Matériel, véhicule, outillage',8000],['pb2','Travaux, aménagement',3000],['pb3','Frais de création, dépôt de marque, site',1200],['pb4','Stock de départ',2500],['pb5','Besoin en fonds de roulement',4000],['pb6','Trésorerie de sécurité (3 mois de charges)',6000]];
+  const PR=[['pr1','Apport personnel',5000],['pr2','Prêt d\'honneur',8000],['pr3','Prêt bancaire',10000],['pr4','Subventions, aides',2000],['pr5','Autres (famille, financement participatif)',0]];
+  $('pf-b').innerHTML=PB.map(line).join('');$('pf-r').innerHTML=PR.map(line).join('');
+  const pf=()=>{const tb=PB.reduce((a,[i])=>a+n(i),0),tr=PR.reduce((a,[i])=>a+n(i),0),d=tr-tb;
+    const e=$('pf-eq');e.textContent=(d>0?'+':'')+eur(d);e.classList.toggle('neg',d<0);
+    $('pf-lbl').textContent=d<0?'Il manque':d>0?'Excédent':'Équilibre';
+    $('pf-msg').textContent=d<0?`Vos ressources ne couvrent pas vos besoins. Il faut trouver ${eur(-d)} ou réduire certains besoins.`:d>0?`Vos ressources dépassent vos besoins de ${eur(d)}, qui viennent renforcer votre trésorerie.`:'Besoins et ressources sont équilibrés.';
+    const mx=Math.max(tb,tr,1);$('pf-vb').style.width=tb/mx*100+'%';$('pf-vr').style.width=tr/mx*100+'%';$('pf-tb').textContent=eur(tb);$('pf-tr').textContent=eur(tr);
+    $('pf-ap').textContent=tr?pct(n('pr1')/tr*100):'–';$('pf-em').textContent=tr?pct((n('pr2')+n('pr3'))/tr*100):'–';$('pf-tre').textContent=eur(n('pb6')+Math.max(0,d));};
+  [...PB,...PR].forEach(([id])=>$(id).addEventListener('input',()=>{store[id]=$(id).value;save();pf()}));pf();
+
+  // pret pro
+  const pret=()=>{const P=n('k-m'),r=n('k-t')/100/12,y=n('k-d'),df=Math.min(n('k-df'),y*12-1);$('k-do').textContent=y;const N=y*12-df;
+    const m=r?P*r/(1-Math.pow(1+r,-N)):P/N;let cap=P,rows=[],tot=0,ti=0;
+    for(let k=1;k<=y*12;k++){const it=cap*r;let pay,pr;if(k<=df){pay=it;pr=0}else{pay=m;pr=m-it}cap=Math.max(0,cap-pr);tot+=pay;ti+=it;
+      if(k%12===0){rows.push([k/12,tot,ti,cap]);tot=0;ti=0}}
+    const c2=x=>(Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+    $('k-mens').textContent=c2(m);const all=rows.reduce((a,r)=>a+r[2],0);
+    $('k-msg').textContent=(df?`Pendant le différé : ${c2(P*r)} par mois (intérêts seuls). `:'')+`Coût total du crédit : ${eur(all)}.`;
+    $('k-tab').innerHTML=rows.map(([a,v,i,c])=>`<tr><td>${a}</td><td>${eur(v)}</td><td>${eur(i)}</td><td>${eur(c)}</td></tr>`).join('');};
+  ['k-m','k-t','k-d','k-df'].forEach(i=>$(i).addEventListener('input',pret));pret();
+
 }
 </script>
 <script>{const b=document.getElementById('burger'),nv=b.closest('nav');b.addEventListener('click',()=>{const o=nv.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});nv.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');b.setAttribute('aria-expanded','false')}))}</script>
