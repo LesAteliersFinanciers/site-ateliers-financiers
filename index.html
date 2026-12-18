@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Ateliers Financiers</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="Site vitrine d'une association d'éducation financière gratuite et indépendante basée à La Réunion. On y découvre la mission, les trois publics, les ateliers et formations sur mesure, les ambitions, les offres de partenariat, un simulateur de budget 50/30/20, les vidéos pédagogiques, un formulaire de demande d'intervention pour lycées et partenaires et un espace de dons avec simulation de la réduction d'impôt. Style illustré moderne bleu lagon, jaune curcuma et crème, avec un paysage animé de montagne et de lagon en ouverture , un défilement fluide, une typographie géante et un bandeau de thèmes défilant.">
+<meta name="description" content="Les Ateliers Financiers : éducation financière gratuite et indépendante à La Réunion, pour les lycéens, les entrepreneurs et les personnes confrontées à une perte de revenus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6EC,#0A2A33);
+--bg2:light-dark(#F1E6D0,#0D3440);
+--card:light-dark(#FFFFFF,#123F4C);
+--ink:light-dark(#1B2430,#FBF6EC);
+--soft:light-dark(#4F5966,#B9CFD3);
+--lagon:light-dark(#0F4C5C,#7FC3CF);
+--deep:#0F4C5C;--deeper:#0A3540;--cur:#F2B134;--cor:#E4572E;--cream:#FBF6EC;--ecume:#D7E8EA;
+--line:light-dark(#E6DAC2,#1E5563)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
+h3{font-size:22px;line-height:1.15}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cur);outline-offset:3px}
+.b1{background:var(--cur);color:#1B2430}
+.b2{background:transparent;border-color:currentColor}
+.todo{display:inline-block;background:#FFF1C9;color:#6B4A00;border:1.5px dashed #C98A00;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.logo span{display:grid;line-height:1}
+.logo small{font-size:13px;color:var(--soft);font-weight:500}
+.logo b{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;font-weight:800}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:16px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--lagon)}
+nav .btn{min-height:44px;padding:8px 18px}
+@media(max-width:980px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0;background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{color:var(--ink)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.hero .cta .b2{color:var(--lagon)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 clamp(36px,5vw,64px);list-style:none}
+.pills li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.pills li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cur)}
+.art{border-radius:28px 28px 0 0;overflow:hidden;align-self:end}
+.art svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{margin-inline:calc(-1*max(5vw,16px));border-radius:0}}
+
+/* mission band */
+.mission{background:var(--deep);color:var(--cream)}
+.mission .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.mission blockquote{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.08}
+.mission blockquote em{font-style:normal;color:var(--cur)}
+.mission .lead{color:var(--ecume)}
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eng div{background:var(--deeper);border-radius:20px;padding:20px}
+.eng h3{color:var(--cur);font-size:19px;margin-bottom:.35em}
+.eng p{margin:0;color:var(--ecume);font-size:15.5px}
+@media(max-width:860px){.mission .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.eng{grid-template-columns:minmax(0,1fr)}}
+
+/* publics */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.head h2{margin:0;max-width:18ch}
+.head .lead{margin:0;max-width:52ch}
+.pub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.pc .ill{height:150px;display:block}
+.pc .in{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.pc .who{font-weight:700;color:var(--lagon);font-size:15px;margin-bottom:6px}
+.pc ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pc li{padding-left:24px;position:relative;font-size:16px}
+.pc li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:4px;background:var(--cur)}
+@media(max-width:900px){.pub{grid-template-columns:minmax(0,1fr)}.pc{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr)}.pc .ill{height:100%;min-height:180px}}
+@media(max-width:560px){.pc{display:flex}.pc .ill{height:140px;min-height:0}}
+
+/* ateliers */
+.ateliers{background:var(--bg2)}
+.fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:56px}
+.fmt div{background:var(--card);border-radius:22px;padding:22px;border:1px solid var(--line)}
+.fmt svg{width:44px;height:44px;margin-bottom:14px}
+.fmt h3{font-size:20px}
+.fmt p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:980px){.fmt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fmt{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.steps div{padding:0 18px 0 0;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--deep);color:var(--cream);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;margin-bottom:14px;position:relative;z-index:1}
+.steps div::after{content:"";position:absolute;top:25px;left:52px;right:0;height:3px;background:var(--cur)}
+.steps div:last-child::after{display:none}
+.steps h3{font-size:19px;margin-bottom:.3em}
+.steps p{font-size:15.5px;color:var(--soft);margin:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps div{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;padding:0}.steps div::before{grid-row:span 2;margin:0}.steps div::after{top:52px;left:25px;width:3px;height:calc(100% - 30px);right:auto}}
+
+/* sur mesure */
+.mesure{margin-top:56px;background:var(--deep);color:var(--cream);border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.mesure h3{font-size:clamp(26px,3vw,34px);line-height:1.08}
+.mesure p{color:var(--ecume)}
+.mesure .btn{margin-top:6px}
+.adapt{display:grid;gap:12px}
+.adapt div{background:var(--deeper);border-radius:18px;padding:16px 18px}
+.adapt b{color:var(--cur);display:block;font-size:16px}
+.adapt span{color:var(--ecume);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(251,246,236,.1);border:1px solid rgba(251,246,236,.25);border-radius:999px;padding:6px 12px;font-size:14.5px}
+@media(max-width:860px){.mesure{grid-template-columns:minmax(0,1fr)}}
+
+/* ambitions */
+.amb .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.amb .list>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0;border-top:2px solid var(--line)}
+.amb svg{width:56px;height:56px}
+.amb h3{font-size:21px;margin-bottom:.3em}
+.amb p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:760px){.amb .list{grid-template-columns:minmax(0,1fr)}}
+
+/* partenaires */
+.part{background:var(--bg2)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pgrid div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.pgrid h3{font-size:20px}
+.pgrid p{margin:0;color:var(--soft);font-size:15.5px}
+.pgrid i{display:block;width:40px;height:8px;border-radius:4px;background:var(--cur);margin-bottom:16px}
+.fasc{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px)}
+.fasc svg{width:92px;height:116px}
+.fasc h3{margin-bottom:.25em}
+.fasc p{margin:0;color:var(--soft)}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fasc{grid-template-columns:minmax(0,1fr)}.fasc svg{display:none}}
+@media(max-width:480px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:12px;align-items:center;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;accent-color:#0F4C5C;flex:none}
+
+/* videos */
+.videos{background:var(--deep);color:var(--cream);overflow:hidden}
+.videos .lead{color:var(--ecume)}
+.videos .head .btn{color:var(--cream)}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.reel a{flex:0 0 clamp(170px,19vw,220px);scroll-snap-align:start;text-decoration:none}
+.reel img{border-radius:18px;aspect-ratio:9/16;width:100%;height:auto;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.reel span{display:block;font-size:15px;margin-top:10px;color:var(--ecume);line-height:1.35}
+.rnav{display:flex;gap:10px;margin-top:14px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ecume);background:transparent;color:var(--cream);font-size:20px;cursor:pointer}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.who-list{display:grid;gap:12px;margin:22px 0}
+.who-list div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.who-list b{display:block}
+.who-list i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--ecume);color:var(--deep);font-style:normal;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+.coord p{margin:.3em 0;font-size:16px}
+form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.seg legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.seg label{display:block;font-weight:500}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.seg input:checked+span{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.seg input:focus-visible+span{outline:3px solid var(--cur);outline-offset:2px}
+.small{font-size:14px;color:var(--soft);font-weight:400}
+#ok{display:none;grid-column:1/-1;background:var(--ecume);color:#0A3540;border-radius:16px;padding:16px 18px}
+#ok.on{display:block}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* dons */
+.dons{background:var(--cur);color:#1B2430}
+.dons .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.dons .lead{color:#3A3320}
+.use{display:grid;gap:12px;margin-top:20px}
+.use div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.use b{font-size:16px}
+.use small{font-size:15px;color:#3A3320}
+.fisc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.fisc div{background:rgba(255,255,255,.55);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.fisc strong{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;line-height:1;color:#0F4C5C}
+.fisc span{font-size:15px;color:#3A3320}
+.fisc b{display:block;color:#1B2430;font-size:16px}
+.src{font-size:14px;color:#3A3320;margin:12px 0 0}
+@media(max-width:480px){.fisc{grid-template-columns:minmax(0,1fr)}}
+.cost{background:#F1E6D0;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:15.5px;color:#1B2430}
+.cost b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:#0F4C5C}
+.give{background:#FBF6EC;border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 40px rgba(90,60,0,.18)}
+.give h3{font-size:26px}
+.amt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.amt button{min-height:56px;border-radius:16px;border:2px solid #E6DAC2;background:#fff;font:inherit;font-weight:800;font-size:20px;color:#0F4C5C;cursor:pointer;font-family:"Bricolage Grotesque",sans-serif}
+.amt button[aria-pressed=true]{background:#0F4C5C;color:#FBF6EC;border-color:#0F4C5C}
+.give .btn{width:100%;justify-content:center;background:#0F4C5C;color:#FBF6EC;font-size:18px;min-height:56px}
+.give .note{font-size:14px;color:#4F5966;margin:14px 0 0}
+.give .todo{margin-top:10px}
+#give-msg{display:none;margin-top:12px;font-size:15px;color:#0A3540;background:#D7E8EA;border-radius:12px;padding:12px 14px}
+#give-msg.on{display:block}
+@media(max-width:860px){.dons .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--deeper);color:var(--ecume);font-size:15.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--cream);font-family:"Bricolage Grotesque",sans-serif;font-size:18px;margin:0 0 10px}
+footer a{text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:var(--cur)}
+footer .logo b,footer .logo small{color:var(--cream)}
+.legal{border-top:1px solid #1E5563;margin-top:36px;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.sun{animation:glow 6s ease-in-out infinite alternate}
+.wave{animation:drift 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateY(-8px)}}
+@keyframes drift{to{transform:translateX(-24px)}}
+
+/* ---- dynamic layer ---- */
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#F2B134,#E4572E);z-index:20}
+nav{transition:box-shadow .3s}
+nav.sc{box-shadow:0 8px 30px rgba(10,53,64,.12)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--cur);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.rot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(18px,1.8vw,22px);font-weight:500;margin:-6px 0 18px}
+.rot span{display:inline-grid;height:1.6em;overflow:hidden;background:var(--deep);color:var(--cream);border-radius:12px;padding:0 14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+.rot span i{font-style:normal;line-height:1.6em;grid-area:1/1;transform:translateY(110%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.rot span i.on{transform:translateY(0)}
+.rot span i.out{transform:translateY(-110%)}
+.hero{position:relative;overflow:hidden}
+.blob{position:absolute;width:46vw;height:46vw;max-width:640px;max-height:640px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(242,177,52,.45),rgba(242,177,52,0) 65%);right:-8vw;top:-12vw;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.blob.b2{background:radial-gradient(circle at 50% 50%,rgba(95,179,191,.35),rgba(95,179,191,0) 65%);left:-14vw;right:auto;top:auto;bottom:-20vw;animation-duration:18s}
+@keyframes float{to{transform:translate(-40px,40px) scale(1.08)}}
+.hero .wrap{position:relative}
+.art .lay{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.bar1,.bar2,.bar3{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.bar2{animation-delay:.15s}.bar3{animation-delay:.3s}
+@keyframes rise{from{transform:scaleY(.15)}}
+.fill{transform-box:fill-box;transform-origin:0 50%;animation:fillx 3.2s cubic-bezier(.6,0,.2,1) infinite alternate}
+.fill.f2{animation-delay:.4s}.fill.f3{animation-delay:.8s}
+@keyframes fillx{0%{transform:scaleX(.35)}100%{transform:scaleX(1)}}
+.coin{animation:bob 3.5s ease-in-out infinite alternate}
+.coin.c2{animation-delay:-1.2s}.coin.c3{animation-delay:-2.4s}
+@keyframes bob{to{transform:translateY(-14px)}}
+.card-f{animation:bob 5s ease-in-out infinite alternate}
+.marq{background:var(--deeper);color:var(--cream);overflow:hidden;padding:18px 0;border-block:1px solid #1E5563}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq:hover div{animation-play-state:paused}
+.marq span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,30px);padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--cur)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pc,.fmt>div,.pgrid>div,.eng>div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pc:hover,.fmt>div:hover,.pgrid>div:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,53,64,.14)}
+.eng>div:hover{transform:translateY(-4px)}
+.pc .ill{transition:transform .6s}
+.pc:hover .ill{transform:scale(1.06)}
+.reel a img{transition:transform .4s}
+.reel a:hover img{transform:translateY(-6px) rotate(-1.5deg)}
+.btn{position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::before{transform:translateX(120%)}
+@supports (animation-timeline:view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rv{from{opacity:.25;transform:translateY(46px)}}
+  .steps>div::after{transform-origin:left;animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  @keyframes draw{from{transform:scaleX(0)}}
+  #prog{animation:pg linear both;animation-timeline:scroll(root)}
+  @keyframes pg{to{transform:scaleX(1)}}
+}
+/* simulator */
+.sim{background:var(--bg)}
+.sim .box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sim .ctl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.sim output{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--lagon);margin:6px 0 16px}
+.sim input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;accent-color:#0F4C5C}
+.bars{display:grid;gap:18px}
+.bars .row{display:grid;gap:8px}
+.bars .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bars .top b{font-size:18px}
+.bars .top strong{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;color:var(--ink)}
+.bars .trk{height:22px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.bars .trk i{display:block;height:100%;border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bars small{color:var(--soft);font-size:15px}
+@media(max-width:860px){.sim .box{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- level up ---- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+#pre{position:fixed;inset:0;z-index:100;background:#0F4C5C;display:grid;place-items:center;animation:preout .6s ease 2.4s forwards}
+#pre svg{width:96px;height:96px}
+#pre rect{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+#pre rect:nth-child(2){animation-delay:.12s}#pre rect:nth-child(3){animation-delay:.24s}
+#pre circle{animation:popin .5s .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes popin{from{transform:scale(0)}}
+@keyframes preout{to{opacity:0;visibility:hidden}}
+#pre.done{animation:preout .5s ease forwards}
+h1.xxl{font-size:clamp(46px,7vw,108px);line-height:.95;letter-spacing:-.035em;margin-bottom:.32em}
+h1.xxl .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1.xxl .l>span{display:inline-block}
+h1.xxl em{font-style:normal;color:var(--lagon)}
+h1.xxl .dot{color:var(--cur)}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.sw>span{display:inline-block}
+.mission blockquote{font-size:clamp(34px,5.2vw,72px);line-height:1}
+.scrub .w{transition:none}
+.hz-on #publics{overflow:hidden}
+.hz-on #publics .pub{display:flex;gap:28px;width:max-content;grid-template-columns:none}
+.hz-on #publics .pc{width:min(560px,40vw);display:flex}
+.hz-on #publics .pc .ill{height:260px}
+.hz-on #publics .pc h3{font-size:30px}
+.pc.end{display:none}
+.hz-on #publics .pc.end{display:flex;background:var(--deep);color:var(--cream);border:0;justify-content:center;padding:44px}
+.pc.end h3{font-size:clamp(34px,3.4vw,52px)!important;line-height:1}
+.pc.end p{color:var(--ecume)}
+.mega{grid-column:1/-1;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(52px,13.5vw,200px);line-height:.88;letter-spacing:-.045em;color:var(--cream);margin:56px 0 0}
+.mega span{display:block}
+.mega i{font-style:normal;color:var(--cur)}
+.fisc strong{font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><svg viewBox="10 4 100 110"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg></div>
+<div id="prog" aria-hidden="true"></div>
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Les Ateliers Financiers, accueil">
+      <svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#0F4C5C"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#0F4C5C"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#0F4C5C"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg>
+      <span><small>les ateliers</small><b>Financiers</b></span>
+    </a>
+    <div class="links">
+      <a href="#mission">Mission</a>
+      <a href="#publics">Publics</a>
+      <a href="#ateliers">Ateliers</a>
+      <a href="#ambitions">Ambitions</a>
+      <a href="#partenaires">Partenaires</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="#dons">Faire un don</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1 class="xxl" aria-label="Comprendre l'argent pour mieux décider."><span class="l"><span>Comprendre</span></span><span class="l"><span>l'argent</span></span><span class="l"><span><em>pour mieux</em></span></span><span class="l"><span>décider<span class="dot">.</span></span></span></h1>
+      <p class="rot">Des ateliers gratuits pour <span id="rot"><i class="on">les lycéens</i><i>les entrepreneurs</i><i>les familles</i><i>les salariés</i><i>toute l'île</i></span></p>
+      <p class="lead">Association d'éducation financière née à La Réunion. Des ateliers gratuits et indépendants pour les lycéens, les entrepreneurs et les personnes qui traversent une perte de revenus.</p>
+      <div class="cta">
+        <a class="btn b1" href="#contact">Faire intervenir l'association</a>
+        <a class="btn b2" href="#ateliers">Découvrir les ateliers</a>
+      </div>
+      <ul class="pills">
+        <li>Gratuit pour les participants</li>
+        <li>Aucun produit à vendre</li>
+        <li>Ancré à La Réunion</li>
+      </ul>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 640 520" role="img">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98B"/><stop offset="1" stop-color="#FBEFD6"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FB3BF"/><stop offset="1" stop-color="#0F4C5C"/></linearGradient>
+          <linearGradient id="lag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AD3D8"/><stop offset="1" stop-color="#5FB3BF"/></linearGradient>
+          <clipPath id="c"><rect width="640" height="520"/></clipPath>
+        </defs>
+        <g clip-path="url(#c)">
+          <rect width="640" height="520" fill="url(#sky)"/>
+          <g class="lay" data-d="6">
+          <g class="sun"><circle cx="470" cy="118" r="62" fill="#F2B134"/><circle cx="470" cy="118" r="86" fill="#F2B134" opacity=".18"/></g>
+          </g><g class="lay" data-d="10"><!-- far peaks -->
+          <path d="M-20 330 C40 300 70 250 120 236 C150 228 170 190 205 160 C222 146 240 150 254 168 C280 200 300 236 340 250 C380 262 410 240 450 250 C500 262 540 300 660 300 L660 360 L-20 360Z" fill="#9DC4C8"/>
+          <path d="M205 160 C222 146 240 150 254 168 C262 178 268 188 272 196 C250 186 230 184 205 160Z" fill="#B9D7D9"/>
+          </g><g class="lay" data-d="16"><!-- mid ridge -->
+          <path d="M-20 360 C60 330 110 300 170 300 C230 300 250 268 300 262 C350 256 380 292 430 300 C490 310 560 290 660 320 L660 400 L-20 400Z" fill="#3E8794"/>
+          <path d="M170 300 C230 300 250 268 300 262 C285 280 250 300 210 312Z" fill="#5B9FAA"/>
+          </g><g class="lay" data-d="22"><!-- near cliffs -->
+          <path d="M-20 400 C40 372 100 362 150 370 C190 376 200 392 240 396 L240 440 L-20 440Z" fill="#0F4C5C"/>
+          </g><!-- lagoon + sea -->
+          <rect y="392" width="640" height="128" fill="url(#sea)"/>
+          <path d="M220 398 C320 388 470 386 660 398 L660 430 C470 420 330 420 220 430Z" fill="url(#lag)" opacity=".9"/>
+          <g class="wave" fill="none" stroke="#FBF6EC" stroke-width="4" stroke-linecap="round" opacity=".7">
+            <path d="M260 452 q20 -10 40 0 t40 0"/><path d="M420 472 q20 -10 40 0 t40 0"/><path d="M560 446 q20 -10 40 0 t40 0"/>
+          </g>
+          <!-- rising bars, brand motif -->
+          <g class="lay" data-d="30">
+            <g class="bar1"><rect x="34" y="334" width="62" height="220" rx="31" fill="#0A3540"/>
+            <rect x="34" y="334" width="20" height="220" rx="10" fill="#1E6273"/></g>
+            <g class="bar2"><rect x="112" y="286" width="62" height="270" rx="31" fill="#0A3540"/>
+            <rect x="112" y="286" width="20" height="270" rx="10" fill="#1E6273"/></g>
+            <g class="bar3"><rect x="190" y="226" width="62" height="330" rx="31" fill="#0A3540"/>
+            <rect x="190" y="226" width="20" height="330" rx="10" fill="#1E6273"/></g>
+            <circle class="coin" cx="221" cy="196" r="17" fill="#F2B134"/>
+          </g>
+          <!-- palm -->
+          <g class="lay" data-d="26"><g transform="translate(560 330)">
+            <path d="M0 0 C-6 40 -4 80 6 130" stroke="#0A3540" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M0 0 C-30 -20 -64 -10 -80 14 C-50 0 -26 2 0 0Z" fill="#0A3540"/>
+            <path d="M0 0 C30 -26 66 -18 82 6 C52 -6 26 -4 0 0Z" fill="#0A3540"/>
+            <path d="M0 0 C-14 -34 -2 -60 22 -70 C8 -46 4 -24 0 0Z" fill="#0A3540"/>
+            <path d="M0 0 C-40 4 -60 30 -60 54 C-40 30 -22 16 0 0Z" fill="#0A3540"/>
+            <path d="M0 0 C36 8 52 34 50 58 C34 34 18 18 0 0Z" fill="#0A3540"/>
+          </g>
+          </g><!-- coins -->
+          <g class="lay" data-d="40"><circle class="coin c2" cx="292" cy="300" r="12" fill="#F2B134" stroke="#C98A00" stroke-width="3"/><circle class="coin c3" cx="610" cy="210" r="9" fill="#F2B134" stroke="#C98A00" stroke-width="3"/><circle class="coin" cx="150" cy="200" r="8" fill="#F2B134" stroke="#C98A00" stroke-width="3"/></g>
+          <!-- floating budget card -->
+          <g class="lay" data-d="36"><g class="card-f"><g transform="translate(300 116)">
+            <rect x="4" y="8" width="196" height="118" rx="20" fill="#0A3540" opacity=".18"/>
+            <rect width="196" height="118" rx="20" fill="#FBF6EC"/>
+            <text x="18" y="32" font-family="DM Sans,sans-serif" font-size="14" fill="#4F5966">Mon budget du mois</text>
+            <rect x="18" y="48" width="160" height="12" rx="6" fill="#E6DAC2"/><rect class="fill" x="18" y="48" width="80" height="12" rx="6" fill="#0F4C5C"/>
+            <rect x="18" y="68" width="160" height="12" rx="6" fill="#E6DAC2"/><rect class="fill f2" x="18" y="68" width="48" height="12" rx="6" fill="#5FB3BF"/>
+            <rect x="18" y="88" width="160" height="12" rx="6" fill="#E6DAC2"/><rect class="fill f3" x="18" y="88" width="32" height="12" rx="6" fill="#F2B134"/>
+          </g></g></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>Budget</span><span>Banque</span><span>Crédit</span><span>Épargne</span><span>Impôts</span><span>Arnaques</span><span>Trésorerie</span><span>Premier salaire</span><span>Inflation</span><span>Retraite</span><span>Budget</span><span>Banque</span><span>Crédit</span><span>Épargne</span><span>Impôts</span><span>Arnaques</span><span>Trésorerie</span><span>Premier salaire</span><span>Inflation</span><span>Retraite</span></div></div>
+
+<section class="band mission" id="mission">
+  <div class="wrap">
+    <div>
+      <blockquote>Donner à chacun les bases pour <em>décider de son argent.</em></blockquote>
+      <p class="lead scrub" style="margin-top:22px">Budget, banque, crédit, épargne, impôts, arnaques : ces sujets touchent tout le monde, mais personne ne les apprend vraiment. Nous expliquons les mécanismes avec des exemples concrets d'ici, pour que chacun puisse faire ses propres choix, sans pression et sans jugement.</p>
+    </div>
+    <div class="rv eng">
+      <div><h3>Gratuit</h3><p>Nos ateliers ne coûtent rien aux participants, aux élèves ni aux familles.</p></div>
+      <div><h3>Indépendant</h3><p>Nous ne vendons aucun produit financier et ne recommandons aucune banque.</p></div>
+      <div><h3>Fiable</h3><p>Nos contenus s'appuient sur des sources officielles : Banque de France, IEDOM, INSEE, Service-Public.fr.</p></div>
+      <div><h3>Sans jugement</h3><p>Chacun avance à son rythme, quelle que soit sa situation de départ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publics">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>Trois publics, un même objectif</h2>
+      <p class="lead">Chaque atelier part des situations réelles que vivent les habitants de l'île.</p>
+    </div>
+    <div class="pub">
+      <article class="pc">
+        <svg class="ill" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#D7E8EA"/><circle cx="330" cy="40" r="26" fill="#F2B134"/><rect x="60" y="70" width="190" height="110" rx="14" fill="#0F4C5C"/><rect x="74" y="84" width="162" height="70" rx="8" fill="#FBF6EC"/><path d="M90 140 L130 112 L160 126 L214 96" stroke="#E4572E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 40 L230 62 L150 84 L70 62Z" fill="#0A3540"/><path d="M110 74 L110 96 C130 108 170 108 190 96 L190 74" fill="#1E6273"/><path d="M230 62 L230 92" stroke="#F2B134" stroke-width="4"/><circle cx="230" cy="96" r="6" fill="#F2B134"/></svg>
+        <div class="in">
+          <div class="who">Lycéens</div>
+          <h3>Comprendre l'argent avant le premier salaire</h3>
+          <ul><li>Construire et tenir un budget</li><li>Utiliser une banque et éviter les frais</li><li>Épargner, comprendre le crédit et les impôts</li><li>Repérer les arnaques en ligne</li></ul>
+        </div>
+      </article>
+      <article class="pc">
+        <svg class="ill" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#F1E6D0"/><rect x="40" y="60" width="150" height="100" rx="10" fill="#0F4C5C"/><path d="M30 64 L115 22 L200 64Z" fill="#E4572E"/><rect x="60" y="90" width="40" height="70" rx="6" fill="#F2B134"/><rect x="118" y="84" width="54" height="36" rx="6" fill="#D7E8EA"/><g fill="#0F4C5C"><rect x="240" y="104" width="26" height="46" rx="8"/><rect x="276" y="80" width="26" height="70" rx="8"/><rect x="312" y="56" width="26" height="94" rx="8"/></g><circle cx="325" cy="36" r="10" fill="#F2B134"/></svg>
+        <div class="in">
+          <div class="who">Entrepreneurs</div>
+          <h3>Piloter son activité avec des repères clairs</h3>
+          <ul><li>Financer un projet et gérer sa trésorerie</li><li>Lire un bilan sans être comptable</li><li>Séparer finances perso et pro</li><li>Anticiper les difficultés et la transmission</li></ul>
+        </div>
+      </article>
+      <article class="pc">
+        <svg class="ill" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#0F4C5C"/><path d="M0 120 C80 100 140 130 220 112 C300 94 340 110 400 100 L400 150 L0 150Z" fill="#0A3540"/><path d="M60 118 C110 60 170 40 230 52 C280 62 310 40 340 24" stroke="#F2B134" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="340" cy="24" r="12" fill="#F2B134"/><rect x="70" y="56" width="90" height="56" rx="10" fill="#FBF6EC"/><rect x="82" y="70" width="60" height="8" rx="4" fill="#0F4C5C"/><rect x="82" y="86" width="40" height="8" rx="4" fill="#5FB3BF"/></svg>
+        <div class="in">
+          <div class="who">Perte de revenus</div>
+          <h3>Reprendre la main sur son budget</h3>
+          <ul><li>Faire le point sur ses charges</li><li>Connaître ses droits et les aides existantes</li><li>Éviter le surendettement</li><li>Retrouver une stabilité, pas à pas</li></ul>
+        </div>
+      </article>
+      <article class="pc end"><h3>Et vous, quelle est votre question sur l'argent ?</h3><p>Chaque atelier commence par là. Dites-nous ce qui compte pour votre public.</p><a class="btn b1" href="#contact" style="align-self:flex-start">Nous écrire</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band ateliers" id="ateliers">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>Des ateliers qui viennent à vous</h2>
+      <p class="lead">Nous intervenons dans les établissements et les structures de toute l'île. Le contenu est construit avec vous, selon votre public et vos objectifs.</p>
+    </div>
+    <div class="fmt">
+      <div>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0F4C5C"/><path d="M10 18 L22 12 L34 18 L22 24Z" fill="#F2B134"/><path d="M15 21 V28 C19 31 25 31 29 28 V21" stroke="#FBF6EC" stroke-width="2.5" fill="none"/></svg>
+        <h3>En classe</h3>
+        <p>Interventions en lycée, en lien avec les professeurs et l'équipe éducative.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0F4C5C"/><rect x="11" y="24" width="6" height="10" rx="2" fill="#FBF6EC"/><rect x="19" y="18" width="6" height="16" rx="2" fill="#FBF6EC"/><rect x="27" y="12" width="6" height="22" rx="2" fill="#F2B134"/></svg>
+        <h3>Pour les entrepreneurs</h3>
+        <p>Ateliers pratiques avec les réseaux d'accompagnement, couveuses et tiers-lieux.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0F4C5C"/><circle cx="17" cy="18" r="5" fill="#FBF6EC"/><circle cx="28" cy="18" r="5" fill="#F2B134"/><path d="M9 33 C10 26 24 26 25 33M20 33 C21 26 35 26 36 33" stroke="#FBF6EC" stroke-width="2.5" fill="none"/></svg>
+        <h3>Avec les structures sociales</h3>
+        <p>Séances en petit groupe avec les associations, CCAS et acteurs de l'insertion.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#0F4C5C"/><rect x="15" y="9" width="14" height="26" rx="3" fill="#FBF6EC"/><path d="M20 18 L26 22 L20 26Z" fill="#E4572E"/></svg>
+        <h3>En ligne</h3>
+        <p>Des vidéos courtes chaque semaine sur Instagram, pour apprendre à son rythme.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:26px;margin-bottom:22px">Comment se passe une intervention</h3>
+    <div class="steps rv">
+      <div><h3>Vous nous écrivez</h3><p>Via le formulaire ci-dessous : votre public, vos dates, vos attentes.</p></div>
+      <div><h3>On prépare ensemble</h3><p>Un échange pour adapter les thèmes, la durée et le niveau.</p></div>
+      <div><h3>On intervient</h3><p>Un atelier vivant, avec des exemples concrets et des mises en situation.</p></div>
+      <div><h3>Les outils restent</h3><p>Chaque participant repart avec des ressources gratuites, comme notre tableau de budget.</p></div>
+    </div>
+
+    <div class="rv mesure" id="sur-mesure">
+      <div>
+        <h3>Des formations sur mesure, à la demande</h3>
+        <p>Votre public a des besoins précis ? Nous construisons une formation rien que pour lui, à partir de vos questions et de votre réalité de terrain.</p>
+        <ul class="chips">
+          <li>Budget et dépenses</li><li>Banque et frais</li><li>Crédit et découvert</li><li>Épargne</li><li>Impôts</li><li>Arnaques</li><li>Trésorerie</li><li>Création d'entreprise</li><li>Perte de revenus</li><li>Retraite</li>
+        </ul>
+        <a class="btn b1" href="#contact" data-demande="Formation sur mesure" style="margin-top:22px">Demander une formation sur mesure</a>
+      </div>
+      <div class="adapt">
+        <div><b>Pour qui</b><span>Une classe, une équipe de salariés, un groupe d'entrepreneurs, des bénéficiaires d'une structure sociale.</span></div>
+        <div><b>Quels thèmes</b><span>Vous choisissez les sujets qui comptent pour votre public, nous les assemblons en un parcours cohérent.</span></div>
+        <div><b>Quel format</b><span>Une séance unique ou un cycle de plusieurs ateliers, en présentiel dans vos locaux, partout sur l'île.</span></div>
+        <div><b>Quel niveau</b><span>Des premières notions aux questions plus avancées, toujours expliquées simplement et sans jargon.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sim" id="simulateur">
+  <div class="wrap box">
+    <div>
+      <h2>Essayez : la règle 50/30/20</h2>
+      <p class="lead">Un repère simple pour répartir ses revenus. Faites glisser le curseur pour voir ce que ça donne avec votre salaire.</p>
+      <div class="ctl">
+        <label for="rev" style="font-weight:700">Revenu net mensuel</label>
+        <output id="revo" for="rev">1 600 €</output>
+        <input type="range" id="rev" min="600" max="5000" step="50" value="1600">
+        <p class="small" style="margin:10px 0 0">Un repère pédagogique, pas une règle : chaque situation est différente.</p>
+      </div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="band amb" id="ambitions">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>Nos ambitions pour La Réunion</h2>
+      <p class="lead">Devenir la référence locale de l'éducation financière, avec une communauté qui nous fait confiance.</p>
+    </div>
+    <div class="list rv">
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#D7E8EA"/><path d="M14 24 L28 17 L42 24 L28 31Z" fill="#0F4C5C"/><path d="M20 28 V36 C25 40 31 40 36 36 V28" stroke="#0F4C5C" stroke-width="3" fill="none"/><circle cx="42" cy="34" r="4" fill="#F2B134"/></svg>
+        <div><h3>Former chaque lycéen avant son premier salaire</h3><p>Intervenir dans les lycées de toute l'île, du Nord au Sud, des Hauts au littoral.</p></div>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#D7E8EA"/><rect x="14" y="30" width="7" height="12" rx="3" fill="#0F4C5C"/><rect x="24" y="23" width="7" height="19" rx="3" fill="#0F4C5C"/><rect x="34" y="16" width="7" height="26" rx="3" fill="#F2B134"/></svg>
+        <div><h3>Donner aux entrepreneurs des repères solides</h3><p>Aider les porteurs de projet à piloter leur trésorerie et à anticiper les coups durs.</p></div>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#D7E8EA"/><path d="M14 38 C20 26 28 22 42 18" stroke="#0F4C5C" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="18" r="5" fill="#F2B134"/></svg>
+        <div><h3>Prévenir le surendettement</h3><p>Accompagner les personnes qui perdent des revenus pour qu'elles retrouvent vite une stabilité.</p></div>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#D7E8EA"/><rect x="18" y="12" width="20" height="32" rx="4" fill="#0F4C5C"/><path d="M25 23 L33 28 L25 33Z" fill="#F2B134"/></svg>
+        <div><h3>Créer une bibliothèque de ressources gratuites</h3><p>Des vidéos, fiches et outils vérifiés, accessibles à tous, à tout moment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band videos" id="videos">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>La finance expliquée en moins d'une minute</h2>
+      <a class="btn b2" href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Suivre @lesateliersfinanciers</a>
+    </div>
+    <div class="reel" id="reel" aria-label="Exemples de vidéos"></div>
+    <div class="rnav"><button type="button" id="prev" aria-label="Vidéos précédentes">←</button><button type="button" id="next" aria-label="Vidéos suivantes">→</button></div>
+  </div>
+</section>
+
+<section class="band part" id="partenaires">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>Devenez partenaire de l'association</h2>
+      <p class="lead">Entreprises, collectivités, fondations, établissements : associez-vous à une action utile et concrète pour les habitants de l'île, en toute indépendance.</p>
+    </div>
+    <div class="pgrid">
+      <div><i></i><h3>Soutien financier</h3><p>Financer des ateliers gratuits dans les lycées et les structures de l'île. 60 % du don est déductible de l'impôt de l'entreprise.</p></div>
+      <div><i></i><h3>Mécénat de compétences</h3><p>Mettre l'expertise de vos équipes au service de nos contenus et de nos interventions.</p></div>
+      <div><i></i><h3>Partenaire de terrain</h3><p>Nous ouvrir vos locaux, vos réseaux et vos publics pour aller au plus près des besoins.</p></div>
+      <div><i></i><h3>Partenaire de diffusion</h3><p>Relayer nos vidéos et nos ressources auprès de votre communauté.</p></div>
+    </div>
+    <div class="rv fasc">
+      <svg viewBox="0 0 92 116" aria-hidden="true"><rect x="8" y="8" width="80" height="106" rx="10" fill="#0A3540" opacity=".18"/><rect width="80" height="106" rx="10" fill="#0F4C5C"/><rect x="12" y="62" width="9" height="14" rx="3" fill="#FBF6EC"/><rect x="24" y="54" width="9" height="22" rx="3" fill="#FBF6EC"/><rect x="36" y="44" width="9" height="32" rx="3" fill="#FBF6EC"/><circle cx="40.5" cy="36" r="4" fill="#F2B134"/><rect x="12" y="86" width="52" height="6" rx="3" fill="#F2B134"/><rect x="12" y="96" width="36" height="5" rx="2.5" fill="#D7E8EA"/></svg>
+      <div>
+        <h3>Recevez notre fascicule de partenariat</h3>
+        <p>Il présente nos actions, nos différentes offres de partenariat et ce que chacune permet de financer.</p>
+      </div>
+      <a class="btn b1" href="#contact" data-demande="Partenariat" data-fasc="1">Recevoir le fascicule</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Faites venir les Ateliers Financiers</h2>
+      <p class="lead">Intervention, formation sur mesure ou partenariat : lycée, collectivité, association, réseau d'entrepreneurs ou entreprise, parlons de votre projet. Nous répondons à chaque demande.</p>
+      <div class="who-list">
+        <div><i>L</i><p style="margin:0"><b>Établissements scolaires</b>Proviseurs, CPE, professeurs principaux et de SES.</p></div>
+        <div><i>P</i><p style="margin:0"><b>Partenaires</b>Collectivités, associations, CCAS, missions locales, fondations.</p></div>
+        <div><i>E</i><p style="margin:0"><b>Entreprises et réseaux</b>Pour vos salariés ou vos porteurs de projet.</p></div>
+      </div>
+      <div class="coord">
+        <p><b>E-mail :</b> <span class="todo">adresse à compléter</span></p>
+        <p><b>Téléphone :</b> <a href="tel:+262692019385">06 92 01 93 85</a></p>
+        <p><b>Instagram :</b> <a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">@lesateliersfinanciers</a></p>
+      </div>
+    </div>
+
+    <form class="rv" id="form" novalidate>
+      <fieldset class="seg full">
+        <legend>Vous êtes</legend>
+        <label><input type="radio" name="type" id="t1" value="Établissement scolaire" checked><span>Un lycée</span></label>
+        <label><input type="radio" name="type" id="t2" value="Partenaire"><span>Un partenaire</span></label>
+        <label><input type="radio" name="type" id="t3" value="Entreprise ou réseau"><span>Une entreprise</span></label>
+        <label><input type="radio" name="type" id="t4" value="Particulier"><span>Un particulier</span></label>
+      </fieldset>
+      <label class="full">Votre demande concerne
+        <select id="objet" name="objet">
+          <option>Intervention en classe</option><option>Formation sur mesure</option><option>Partenariat</option><option>Autre demande</option>
+        </select>
+      </label>
+      <label class="check full" id="fasc-row"><input type="checkbox" id="fasc" name="fasc"> Je souhaite recevoir le fascicule de partenariat</label>
+      <label>Nom et prénom<input id="nom" name="nom" autocomplete="name" required></label>
+      <label>Structure<input id="structure" name="structure" placeholder="Ex. lycée, association…"></label>
+      <label>E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+      <label>Commune<input id="commune" name="commune" placeholder="Saint-Denis, Saint-Pierre…"></label>
+      <label>Public concerné
+        <select id="public" name="public">
+          <option>Lycéens</option><option>Entrepreneurs</option><option>Personnes en perte de revenus</option><option>Salariés</option><option>Autre</option>
+        </select>
+      </label>
+      <label class="full">Votre message<textarea id="msg" name="msg" required placeholder="Nombre de participants, période souhaitée, thèmes qui vous intéressent…"></textarea></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <button class="btn b1" type="submit">Envoyer la demande</button>
+        <span class="small">Vos informations servent uniquement à vous répondre.</span>
+      </div>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band dons" id="dons">
+  <div class="wrap">
+    <div>
+      <h2>Soutenez l'éducation financière à La Réunion</h2>
+      <p class="lead">Nos ateliers sont gratuits et le resteront. Vos dons nous permettent d'aller dans plus d'établissements et d'aider plus de familles.</p>
+      <div class="use">
+        <div><b>Des supports pour chaque participant</b><small>Fiches, tableaux de budget, supports imprimés.</small></div>
+        <div><b>Des interventions dans toute l'île</b><small>Déplacements vers les lycées et structures, des Hauts jusqu'au littoral.</small></div>
+        <div><b>Des vidéos pédagogiques</b><small>Création de contenus gratuits et vérifiés, accessibles à tous.</small></div>
+      </div>
+      <div class="fisc">
+        <div><strong>66 %</strong><span><b>Particuliers</b>de votre don déduit de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable.</span></div>
+        <div><strong>60 %</strong><span><b>Entreprises</b>de votre don déduit de l'impôt sur les sociétés ou sur le revenu, dans la limite de 20 000 € ou 0,5 % du chiffre d'affaires HT si ce montant est plus élevé.</span></div>
+      </div>
+      <p class="src">Un reçu fiscal vous est remis pour chaque don. L'excédent éventuel est reportable sur 5 ans. Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F426" target="_blank" rel="noopener">Service-Public.fr</a>, <a href="https://www.economie.gouv.fr/entreprises/mecenat-dons-entreprise" target="_blank" rel="noopener">economie.gouv.fr</a>.</p>
+    </div>
+    <div class="rv give">
+      <h3>Faire un don</h3>
+      <p style="margin:0;color:#4F5966">Choisissez un montant, ponctuel ou mensuel.</p>
+      <div class="seg" style="margin-top:14px">
+        <label><input type="radio" name="freq" id="f1" value="une fois" checked><span>Une fois</span></label>
+        <label><input type="radio" name="freq" id="f2" value="chaque mois"><span>Chaque mois</span></label>
+      </div>
+      <div class="amt" id="amt"></div>
+      <label style="margin-bottom:16px">Autre montant (€)<input id="autre" type="number" min="1" step="1" inputmode="numeric" placeholder="Montant libre"></label>
+      <div class="cost" id="cost"></div>
+      <button class="btn" type="button" id="donner">Je donne</button>
+      <div id="give-msg" role="status"></div>
+      <p class="note">Paiement sécurisé via une plateforme dédiée aux associations.</p>
+      <span class="todo">Lien de la plateforme de dons à connecter</span>
+
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" aria-label="Retour en haut">
+        <svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg>
+        <span><small>les ateliers</small><b>Financiers</b></span>
+      </a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion.</p>
+    </div>
+    <div><h4>L'association</h4><a href="#mission">Notre mission</a><a href="#publics">Nos publics</a><a href="#ateliers">Nos ateliers</a><a href="#ambitions">Nos ambitions</a></div>
+    <div><h4>Agir</h4><a href="#contact">Demander une intervention</a><a href="#sur-mesure">Formation sur mesure</a><a href="#partenaires">Devenir partenaire</a><a href="#dons">Faire un don</a></div>
+    <div><h4>Suivre</h4><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="#videos">Nos vidéos</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap"><div class="mega" aria-hidden="true"><span>Les Ateliers</span><span>Financiers<i>.</i></span></div></div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé.</span>
+    <span><span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  const vids=[
+    ['vie-chere',"Pourquoi tout est plus cher à La Réunion ?"],
+    ['brut-ou-net',"Ton premier salaire : brut ou net ?"],
+    ['decouvert-cout',"Le découvert autorisé n'est pas gratuit"],
+    ['epargne-precaution',"Épargne de précaution : combien et où ?"],
+    ['faux-conseiller',"Faux conseiller bancaire : la phrase à dire"],
+    ['perte-emploi',"Perte d'emploi : les 5 premiers réflexes"],
+    ['tresorerie-delais-paiement',"Ton client paie à 60 jours. Et toi ?"],
+    ['paiement-4-fois',"Le paiement en 4 fois, comment ça marche ?"]
+  ];
+  const reel=document.getElementById('reel');
+  reel.innerHTML=vids.map(([f,t])=>`<a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="" loading="lazy" width="360" height="640"><span>${t}</span></a>`).join('');
+  const step=d=>reel.scrollBy({left:d*reel.clientWidth*.8,behavior:'smooth'});
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  reel.tabIndex=0;
+  reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+  // Contact form: no server yet, so the request is summarised for the visitor.
+  const form=document.getElementById('form'),ok=document.getElementById('ok');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    if(!v('nom')||!v('email')||!v('msg')){ok.className='on';ok.textContent="Merci d'indiquer votre nom, votre e-mail et votre demande.";return}
+    ok.className='on';
+    ok.textContent=`Merci ${v('nom')} ! Votre demande (${objet.value}${fasc.checked?', avec envoi du fascicule':''}) est prête. Sur le site en ligne, elle sera envoyée directement à l'association (envoi à connecter).`;
+    form.reset();
+  });
+
+  // Buttons that pre-fill the form (custom training, partnership brochure)
+  const objet=document.getElementById('objet'),fasc=document.getElementById('fasc');
+  document.querySelectorAll('[data-demande]').forEach(a=>a.addEventListener('click',()=>{
+    objet.value=a.dataset.demande==='Partenariat'?'Partenariat':'Formation sur mesure';
+    if(a.dataset.fasc)fasc.checked=true;
+    if(a.dataset.demande==='Partenariat')document.getElementById('t2').checked=true;
+  }));
+
+  // Donations
+  const amts=[10,20,50,100];let pick=20;
+  const box=document.getElementById('amt'),autre=document.getElementById('autre'),gm=document.getElementById('give-msg');
+  const cost=document.getElementById('cost');
+  const eur=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
+  const draw=()=>{box.innerHTML=amts.map(a=>`<button type="button" data-a="${a}" aria-pressed="${a===pick&&!autre.value}">${a} €</button>`).join('');
+    const m=autre.value?Math.max(0,+autre.value):pick;
+    cost.innerHTML=m?`Un don de ${eur(m)} vous revient à <b>${eur(Math.round(m*34)/100)}</b> après réduction d'impôt (particulier imposable, 66 %).`:'';};
+  draw();
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.a;autre.value='';draw()});
+  autre.addEventListener('input',draw);
+  document.getElementById('donner').addEventListener('click',()=>{
+    const m=autre.value?+autre.value:pick;
+    const f=document.querySelector('input[name=freq]:checked').value;
+    gm.className='on';
+    gm.textContent=`Merci ! Don de ${m} € ${f}. Sur le site en ligne, ce bouton ouvrira la page de paiement sécurisé de l'association.`;
+  });
+  // rotating words
+  const rw=[...document.querySelectorAll('#rot i')];let ri=0;
+  const rmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rmo)setInterval(()=>{const a=rw[ri];ri=(ri+1)%rw.length;const b=rw[ri];a.className='out';b.className='on';setTimeout(()=>{if(a.className==='out')a.className=''},650)},2200);
+  // parallax on hero art
+  const art=document.querySelector('.art'),lays=[...document.querySelectorAll('.lay')];
+  if(!rmo&&art)document.querySelector('.hero').addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-x*d}px,${-y*d*.6}px)`})});
+  // nav shadow + active link
+  const nav=document.querySelector('nav'),navLinks=[...document.querySelectorAll('.links a')];
+  const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+  const onScroll=()=>{nav.classList.toggle('sc',scrollY>10);let cur=-1;secs.forEach((sec,i)=>{if(sec&&sec.getBoundingClientRect().top<120)cur=i});navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // 50/30/20 simulator
+  const rev=document.getElementById('rev'),revo=document.getElementById('revo'),bars=document.getElementById('bars');
+  const parts=[['Besoins',50,'#0F4C5C','Logement, courses, transport, factures'],['Envies',30,'#5FB3BF','Sorties, loisirs, petits plaisirs'],['Épargne',20,'#F2B134','Épargne de précaution, projets']];
+  const fm=x=>Math.round(x).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0€';
+  bars.innerHTML=parts.map(([n,p,c,d])=>`<div class="row"><div class="top"><b>${n} · ${p} %</b><strong data-p="${p}"></strong></div><div class="trk"><i style="background:${c};width:0"></i></div><small>${d}</small></div>`).join('');
+  const sim=()=>{const v=+rev.value;revo.textContent=fm(v);bars.querySelectorAll('.row').forEach((r,i)=>{const p=parts[i][1];r.querySelector('strong').textContent=fm(v*p/100);r.querySelector('i').style.width=Math.max(3,v*p/100/2500*100).toFixed(1)+'%'})};
+  rev.addEventListener('input',sim);requestAnimationFrame(sim);
+}
+</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+  const pre=document.getElementById('pre');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hide=()=>pre&&pre.classList.add('done');
+  if(reduce||!window.gsap){hide()}
+  else{
+  document.documentElement.classList.add('fx');
+  gsap.registerPlugin(ScrollTrigger);
+  // smooth scroll
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(!t&&id!=='#top')return;e.preventDefault();if(lenis)lenis.scrollTo(id==='#top'?0:t,{offset:-72,duration:1.4});else (t||document.body).scrollIntoView({behavior:'smooth'})}));
+  // intro
+  const tl=gsap.timeline({delay:.9,onStart:hide});
+  tl.from('h1.xxl .l>span',{yPercent:115,duration:1.1,stagger:.09,ease:'expo.out'})
+    .from('.hero .rot,.hero .lead,.hero .cta,.hero .pills',{y:30,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.75')
+    .from('.art',{clipPath:'inset(100% 0 0 0 round 28px)',duration:1.3,ease:'expo.inOut'},'-=1.2')
+    .from('nav',{y:-80,duration:.8,ease:'power3.out'},'-=1');
+  // hero art drifts on scroll
+  gsap.to('.art svg',{scale:1.15,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // split headings into words that rise
+  const split=(el)=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="sw"><span>${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></span>`).join(' ');return el.querySelectorAll('.sw>span')};
+  document.querySelectorAll('h2, .mesure>div>h3, .fasc h3').forEach(h=>{const w=split(h);gsap.from(w,{yPercent:110,duration:1,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+  // mission text lights up while scrolling
+  document.querySelectorAll('.scrub').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');gsap.fromTo(p.querySelectorAll('.w'),{opacity:.28},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:p,start:'top 82%',end:'bottom 50%',scrub:true}})});
+  gsap.from('.mission blockquote',{y:60,opacity:.2,ease:'none',scrollTrigger:{trigger:'.mission',start:'top 90%',end:'top 35%',scrub:true}});
+  // marquee reacts to scroll speed and direction
+  const mq=document.querySelector('.marq div');
+  if(mq){mq.style.animation='none';const tw=gsap.to(mq,{xPercent:-50,duration:34,ease:'none',repeat:-1});let dir=1;
+    ScrollTrigger.create({onUpdate:self=>{dir=self.direction;const v=Math.min(6,1+Math.abs(self.getVelocity())/300);gsap.to(tw,{timeScale:v*dir,duration:.25,overwrite:true});gsap.to(tw,{timeScale:dir,duration:1.2,delay:.25})}})}
+  // publics cards rise in sequence
+  gsap.from('#publics .pc:not(.end)',{y:80,opacity:0,duration:1.1,stagger:.15,ease:'expo.out',scrollTrigger:{trigger:'#publics .pub',start:'top 85%'}});
+  // count-up figures
+  document.querySelectorAll('.fisc strong').forEach(el=>{const n=parseInt(el.textContent);const o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(o.v)+' %'})});
+  // footer wordmark
+  gsap.from('.mega span',{yPercent:60,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.mega',start:'top 98%'}});
+  // magnetic buttons
+  if(matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.btn,.rnav button').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.38,duration:.4,ease:'power3'})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+  }
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
