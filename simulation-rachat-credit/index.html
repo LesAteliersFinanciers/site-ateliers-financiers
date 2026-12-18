@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation rachat de crédits : mensualité et vrai coût | Ateliers Financiers</title>
+<meta name="description" content="Comparez mensualité, durée et surtout coût total avant et après un rachat de crédits, indemnités et frais compris. Simulateur indépendant, sans démarchage.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/simulation-rachat-credit/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Rachat de crédits : la mensualité baisse, mais le coût total ?">
+<meta property="og:description" content="Comparez mensualité, durée et surtout coût total avant et après un rachat de crédits, indemnités et frais compris. Simulateur indépendant, sans démarchage.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/simulation-rachat-credit/">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://les-ateliers-financiers.netlify.app/"},{"@type":"ListItem","position":2,"name":"Simulateurs","item":"https://les-ateliers-financiers.netlify.app/simulateurs/"},{"@type":"ListItem","position":3,"name":"Rachat de crédits","item":"https://les-ateliers-financiers.netlify.app/simulation-rachat-credit/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de rachat de crédits","url":"https://les-ateliers-financiers.netlify.app/simulation-rachat-credit/","description":"Comparez mensualité, durée et surtout coût total avant et après un rachat de crédits, indemnités et frais compris. Simulateur indépendant, sans démarchage.","applicationCategory":"FinanceApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"NGO","name":"Les Ateliers Financiers","url":"https://les-ateliers-financiers.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Un rachat de crédits fait-il faire des économies ?","acceptedAnswer":{"@type":"Answer","text":"Il fait presque toujours baisser la mensualité, parce que la durée s'allonge. Mais le coût total augmente le plus souvent : on rembourse plus longtemps, avec des frais en plus. Il n'y a une vraie économie que si le nouveau taux est nettement plus bas que ceux des crédits regroupés, sans allonger beaucoup la durée."}},{"@type":"Question","name":"Quels frais prévoir pour un rachat de crédits ?","acceptedAnswer":{"@type":"Answer","text":"Les indemnités de remboursement anticipé des anciens crédits, les frais de dossier du nouveau prêt, les frais de garantie (caution ou hypothèque si un crédit immobilier est inclus), l'assurance emprunteur et, le cas échéant, les frais d'un intermédiaire. Tous doivent figurer dans l'offre."}},{"@type":"Question","name":"Combien coûtent les indemnités de remboursement anticipé ?","acceptedAnswer":{"@type":"Answer","text":"Pour un crédit immobilier : au plus 6 mois d'intérêts sur la somme remboursée, dans la limite de 3 % du capital restant dû. Pour un crédit à la consommation à taux fixe : au plus 1 % de la somme remboursée s'il reste plus d'un an, 0,5 % sinon, et rien si le remboursement ne dépasse pas 10 000 € sur 12 mois. Le simulateur applique ces plafonds par défaut ; votre contrat peut prévoir moins."}},{"@type":"Question","name":"Le rachat de crédits est-il une solution au surendettement ?","acceptedAnswer":{"@type":"Answer","text":"Pas toujours. Si les difficultés viennent d'un budget durablement déséquilibré, un nouveau crédit plus long peut retarder le problème sans le régler. La procédure de surendettement est gratuite et peut être plus adaptée ; à La Réunion, le dossier se dépose auprès de l'IEDOM, qui tient la commission de surendettement. L'association peut vous aider à faire le point, gratuitement."}},{"@type":"Question","name":"Faut-il passer par un intermédiaire ?","acceptedAnswer":{"@type":"Answer","text":"Ce n'est pas obligatoire : vous pouvez demander directement à des banques. Un intermédiaire en opérations de banque doit être immatriculé à l'ORIAS et ne peut pas vous réclamer d'argent avant le déblocage des fonds. Vérifiez son immatriculation sur orias.fr."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="var(--lagon)"/><rect x="47" y="56" width="25" height="54" rx="7" fill="var(--lagon)"/><rect x="78" y="34" width="25" height="76" rx="7" fill="var(--lagon)"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+    <div class="links" id="menu">
+      <a href="/#mission">L'association</a>
+      <a href="/#ateliers">Ateliers</a>
+      <a href="/simulateurs/" class="on" aria-current="page">Simulateurs</a>
+      <a href="/outils.html">Outils budget et entreprise</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="/#dons">Faire un don</a>
+    <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</nav>
+<main id="contenu">
+
+<header class="band shero">
+  <div class="wrap">
+    <ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li><a href="/simulateurs/">Simulateurs</a></li><li><span aria-current="page">Rachat de crédits</span></li></ol>
+    <p class="eyebrow">Simulateur indépendant · Rachat de crédits</p>
+    <h1>Simulation de rachat de crédits</h1>
+    <p class="lead">Regrouper ses crédits fait baisser la mensualité. Mais combien cela coûte-t-il au total ? Entrez vos crédits : le simulateur compare honnêtement les deux situations.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Résultat instantané</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vos chiffres restent dans votre navigateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z M4 19a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Formules et hypothèses publiées</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit, sans inscription, sans démarchage</li>
+    </ul>
+  </div>
+</header>
+
+<section class="band simu" aria-label="Simulateur">
+  <div class="wrap sgrid">
+    <form class="card" id="sim" novalidate onsubmit="return false">
+      <fieldset class="fs"><legend><i>1</i>Vos crédits en cours</legend>
+        <p class="help" style="margin:-6px 0 14px;font-size:14.5px;color:var(--soft)">Les montants figurent sur vos relevés ou votre tableau d'amortissement. Les indemnités de remboursement anticipé sont estimées au plafond légal ; corrigez-les si votre contrat prévoit moins.</p>
+        <div class="loans" id="loans"></div>
+        <button type="button" class="add" id="add" style="margin-top:14px">+ Ajouter un crédit</button>
+      </fieldset>
+      <fieldset class="fs"><legend><i>2</i>Le regroupement envisagé</legend>
+        <div class="row">
+          <div class="f">
+  <label for="rc-taux">Taux nominal annuel <small>hypothèse</small></label>
+  <div class="inp"><input id="rc-taux" name="rc-taux" type="text" inputmode="decimal" data-n value="6" data-dec="2" data-min="0" data-max="25" aria-describedby="rc-taux-h rc-taux-e"><span class="u" aria-hidden="true">%</span></div>
+  <input type="range" data-for="rc-taux" min="0" max="12" step="0.05" aria-label="Taux nominal annuel (curseur)" tabindex="-1">
+  <p class="help" id="rc-taux-h">Prenez le taux de l'offre reçue.</p>
+  <p class="err" id="rc-taux-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-dur">Durée</label>
+  <div class="inp"><input id="rc-dur" name="rc-dur" type="text" inputmode="decimal" data-n value="84" data-min="6" data-max="420" aria-describedby="rc-dur-e"><span class="u" aria-hidden="true">mois</span></div>
+  <input type="range" data-for="rc-dur" min="12" max="300" step="6" aria-label="Durée (curseur)" tabindex="-1">
+  
+  <p class="err" id="rc-dur-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-ass">Taux d'assurance annuel</label>
+  <div class="inp"><input id="rc-ass" name="rc-ass" type="text" inputmode="decimal" data-n value="0" data-dec="3" data-min="0" data-max="5" data-optional="1" aria-describedby="rc-ass-h rc-ass-e"><span class="u" aria-hidden="true">%</span></div>
+  
+  <p class="help" id="rc-ass-h">Sur le capital emprunté.</p>
+  <p class="err" id="rc-ass-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-tre">Trésorerie supplémentaire</label>
+  <div class="inp"><input id="rc-tre" name="rc-tre" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="rc-tre-h rc-tre-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="rc-tre-h">Somme en plus demandée pour un projet.</p>
+  <p class="err" id="rc-tre-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-fd">Frais de dossier</label>
+  <div class="inp"><input id="rc-fd" name="rc-fd" type="text" inputmode="decimal" data-n value="800" data-min="0" data-max="100000" data-optional="1" aria-describedby="rc-fd-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="rc-fd-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-fg">Frais de garantie</label>
+  <div class="inp"><input id="rc-fg" name="rc-fg" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="100000" data-optional="1" aria-describedby="rc-fg-h rc-fg-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="rc-fg-h">Caution ou hypothèque, surtout si un crédit immobilier est inclus.</p>
+  <p class="err" id="rc-fg-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-fi">Frais d'intermédiaire</label>
+  <div class="inp"><input id="rc-fi" name="rc-fi" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="100000" data-optional="1" aria-describedby="rc-fi-h rc-fi-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="rc-fi-h">Jamais payables avant le déblocage des fonds.</p>
+  <p class="err" id="rc-fi-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="rc-rev">Revenus mensuels du foyer <small>facultatif</small></label>
+  <div class="inp"><input id="rc-rev" name="rc-rev" type="text" inputmode="decimal" data-n value="2200" data-min="0" data-max="1000000" data-optional="1" aria-describedby="rc-rev-h rc-rev-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="rc-rev-h">Pour comparer le taux d'endettement.</p>
+  <p class="err" id="rc-rev-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="card result" aria-labelledby="r-title" aria-live="polite">
+      <p class="r-k" id="r-title">Nouvelle mensualité estimée</p>
+      <p class="r-big" id="r-mens">–</p>
+      <p class="r-sub" id="r-sub"></p>
+      <p class="r-alert" id="r-alert"></p>
+      <div class="r-grid">
+        <div><span>Gain de trésorerie mensuel</span><b id="r-gain">–</b></div>
+        <div><span>Différence de coût total</span><b id="r-cost">–</b></div>
+        <div><span>Capital regroupé</span><b id="r-fin">–</b></div>
+        <div><span>Durée</span><b id="r-dur">–</b></div>
+        <div><span>Indemnités et frais</span><b id="r-fees">–</b></div>
+        <div><span>Taux d'endettement</span><b id="r-ratio">–</b></div>
+      </div>
+      <div class="r-actions">
+  <button type="button" class="btn b1 sm" id="act-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copier le lien</button>
+  <button type="button" class="btn b2 sm" id="act-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Imprimer ou PDF</button>
+</div>
+<p class="r-note">Le lien contient vos chiffres : partagez-le seulement avec qui vous voulez. <a href="#accompagnement" style="color:var(--cur)">Poser une question à l'association</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band ana" aria-label="Comparaison détaillée">
+  <div class="wrap">
+    <div class="card">
+      <div class="ch"><div><h2>Avant et après, côte à côte</h2><p>Deux questions différentes : combien je paie chaque mois, et combien je paie en tout.</p></div></div>
+      <div class="cmp">
+        <div><h3>Aujourd'hui</h3><dl id="cmp-before"></dl></div>
+        <div class="after"><h3>Après regroupement</h3><dl id="cmp-after"></dl></div>
+      </div>
+      <div class="verdict">
+        <div class="v1" id="v-month"><span>Chaque mois</span><b>–</b><p></p></div>
+        <div class="v2" id="v-total"><span>Au total</span><b>–</b><p></p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>Vos mensualités dans le temps</h2><p>Aujourd'hui, vos crédits s'arrêtent les uns après les autres. Après regroupement, une seule mensualité, plus longtemps.</p></div>
+        <ul class="legend"><li><i class="line" style="background:var(--cor)"></i>Situation actuelle</li><li><i class="line" style="background:var(--deep)"></i>Après regroupement</li></ul></div>
+      <div class="chart" id="c-time"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>Détail de vos crédits</h2><p>Ce qu'il reste à payer sur chaque crédit, et l'indemnité retenue.</p></div></div>
+      <div class="scroll"><table class="amort" id="detail"></table></div>
+    </div>
+    <div style="margin-top:22px"><div class="disc" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Simulation indicative et non contractuelle.</strong> Les taux proposés par défaut sont des hypothèses à remplacer par ceux de votre offre : ce ne sont pas des taux de marché. Seule une étude de votre dossier par un établissement de crédit peut dire ce qui est réellement possible. Cette comparaison ne remplace pas l'offre de prêt, qui doit indiquer le coût total, le TAEG et la durée.</p></div></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Guide">
+  <div class="wrap guide">
+    <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><ol><li><a href="#principe">Le principe du regroupement de crédits</a></li><li><a href="#exemple">Exemple : la mensualité baisse, le coût monte</a></li><li><a href="#quand">Quand un regroupement peut avoir du sens</a></li><li><a href="#alternatives">Les autres pistes à regarder d'abord</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+    <div class="prose">
+      <section id="principe"><h2>Le principe du regroupement de crédits</h2>
+      <p>Un nouveau prêt rembourse d'un coup tous vos crédits en cours. Il ne reste qu'une seule mensualité, en général plus basse, car elle est étalée sur une durée plus longue.</p>
+      <p>C'est utile pour soulager un budget trop tendu. Mais <strong>une mensualité plus basse n'est pas une économie</strong> : il faut regarder ce que vous paierez au total.</p></section>
+<section id="exemple"><h2>Exemple : la mensualité baisse, le coût monte</h2>
+      <div class="ex"><h3>Trois crédits regroupés</h3>
+        <p>Un crédit auto (12 000 € restant dus, 350 € par mois pendant 38 mois), un crédit renouvelable (4 000 €, 150 € par mois pendant 30 mois) et un prêt personnel (8 000 €, 250 € par mois pendant 36 mois). Hypothèse de regroupement : 6 % sur 7 ans, 800 € de frais.</p>
+        <div class="scroll"><table><thead><tr><th></th><th class="n">Aujourd'hui</th><th class="n">Regroupé sur 7 ans</th><th class="n">Regroupé sur 5 ans</th></tr></thead><tbody>
+          <tr><td>Mensualité</td><td class="n">750 €</td><td class="n">364 €</td><td class="n">482 €</td></tr>
+          <tr><td>Durée</td><td class="n">38 mois</td><td class="n">84 mois</td><td class="n">60 mois</td></tr>
+          <tr><td>Total restant à payer</td><td class="n">26 800 €</td><td class="n">30 580 €</td><td class="n">28 906 €</td></tr>
+          <tr><td>Différence de coût</td><td class="n">–</td><td class="n"><strong>+3 780 €</strong></td><td class="n"><strong>+2 106 €</strong></td></tr>
+        </tbody></table></div>
+        <p style="margin:0">Sur 7 ans, la mensualité baisse de 386 €, mais l'opération coûte 3 780 € de plus. Dans cet exemple, il faudrait une durée de 28 mois au plus pour ne pas payer davantage qu'aujourd'hui.</p>
+      </div></section>
+<section id="quand"><h2>Quand un regroupement peut avoir du sens</h2>
+      <ul>
+        <li>Vos mensualités vous empêchent de payer vos charges courantes, et vous préférez payer plus au total pour retrouver de l'air chaque mois.</li>
+        <li>Vos crédits actuels ont des taux élevés (crédit renouvelable notamment) et le nouveau taux est nettement plus bas, sur une durée proche.</li>
+        <li>Vous voulez simplifier : une seule échéance, une seule date.</li>
+      </ul>
+      <div class="callout"><p>Avant de signer, comparez toujours trois chiffres de l'offre : la nouvelle mensualité, la nouvelle durée et le <strong>coût total du crédit</strong> (avec le TAEG). Notre simulateur les met côte à côte.</p></div></section>
+<section id="alternatives"><h2>Les autres pistes à regarder d'abord</h2>
+      <ul>
+        <li><strong>Négocier avec vos prêteurs</strong> : report d'échéances, modulation, renégociation du taux.</li>
+        <li><strong>Solder le crédit le plus cher</strong> avec une épargne disponible, souvent un crédit renouvelable.</li>
+        <li><strong>Revoir le budget</strong> avec notre outil <a href="/outils.html#budget">Mon budget du mois</a>.</li>
+        <li><strong>En cas de difficultés durables</strong>, le dossier de surendettement est gratuit (à La Réunion, il se dépose auprès de l'IEDOM), et des structures sociales comme les Points conseil budget accompagnent gratuitement.</li>
+      </ul></section>
+      <section id="faq" class="faq"><h2>Questions fréquentes</h2><details><summary>Un rachat de crédits fait-il faire des économies ?</summary><div><p>Il fait presque toujours baisser la mensualité, parce que la durée s'allonge. Mais le coût total augmente le plus souvent : on rembourse plus longtemps, avec des frais en plus. Il n'y a une vraie économie que si le nouveau taux est nettement plus bas que ceux des crédits regroupés, sans allonger beaucoup la durée.</p></div></details><details><summary>Quels frais prévoir pour un rachat de crédits ?</summary><div><p>Les indemnités de remboursement anticipé des anciens crédits, les frais de dossier du nouveau prêt, les frais de garantie (caution ou hypothèque si un crédit immobilier est inclus), l'assurance emprunteur et, le cas échéant, les frais d'un intermédiaire. Tous doivent figurer dans l'offre.</p></div></details><details><summary>Combien coûtent les indemnités de remboursement anticipé ?</summary><div><p>Pour un crédit immobilier : au plus 6 mois d'intérêts sur la somme remboursée, dans la limite de 3 % du capital restant dû. Pour un crédit à la consommation à taux fixe : au plus 1 % de la somme remboursée s'il reste plus d'un an, 0,5 % sinon, et rien si le remboursement ne dépasse pas 10 000 € sur 12 mois. Le simulateur applique ces plafonds par défaut ; votre contrat peut prévoir moins.</p></div></details><details><summary>Le rachat de crédits est-il une solution au surendettement ?</summary><div><p>Pas toujours. Si les difficultés viennent d'un budget durablement déséquilibré, un nouveau crédit plus long peut retarder le problème sans le régler. La procédure de surendettement est gratuite et peut être plus adaptée ; à La Réunion, le dossier se dépose auprès de l'IEDOM, qui tient la commission de surendettement. L'association peut vous aider à faire le point, gratuitement.</p></div></details><details><summary>Faut-il passer par un intermédiaire ?</summary><div><p>Ce n'est pas obligatoire : vous pouvez demander directement à des banques. Un intermédiaire en opérations de banque doit être immatriculé à l'ORIAS et ne peut pas vous réclamer d'argent avant le déblocage des fonds. Vérifiez son immatriculation sur orias.fr.</p></div></details></section>
+      <section id="sources" class="srcs"><h2>Sources</h2><ul>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1669" rel="noopener">Service-Public.fr : remboursement anticipé d'un crédit immobilier</a></li>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2440" rel="noopener">Service-Public.fr : remboursement anticipé d'un crédit à la consommation</a> (règles des contrats signés avant le 20 novembre 2026 ; une réforme s'applique aux offres émises depuis cette date)</li>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2900" rel="noopener">Service-Public.fr : déposer un dossier de surendettement</a></li>
+    <li><a href="https://www.orias.fr/" rel="noopener">ORIAS : registre des intermédiaires</a></li>
+    <li><a href="/docs/hypotheses-de-calcul/">Nos hypothèses et formules de calcul</a></li>
+  </ul></section>
+    </div>
+  </div>
+</section>
+<section class="band rel-band" aria-labelledby="rel-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="rel-t" style="font-size:clamp(24px,2.6vw,32px)">Aller plus loin</h2>
+    <div class="rel"><a class="tile" href="/calcul-taux-endettement/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 17 4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Taux d'endettement</h3><p>Calculer la part de vos revenus consacrée aux crédits, avant et après un nouveau prêt.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/outils.html#budget"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Mon budget du mois</h3><p>Faire le point sur ce qui rentre et ce qui sort, et voir son reste à vivre.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/calcul-capacite-emprunt/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Capacité d'emprunt</h3><p>Combien emprunter selon vos revenus, vos charges et la règle des 35 %.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-credit-immobilier/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>Simulation de crédit immobilier</h3><p>Mensualité, coût total, assurance, TAEG estimé et tableau d'amortissement.</p><span class="go">Ouvrir →</span></a></div>
+  </div>
+</section>
+<section class="band help-band" id="accompagnement" aria-labelledby="acc-t">
+  <div class="wrap hgrid">
+    <div>
+      <p class="eyebrow">Accompagnement gratuit</p>
+      <h2 id="acc-t">Une question sur votre simulation ? On vous aide à y voir clair.</h2>
+      <p class="lead">L'association ne vend pas de crédit et ne touche aucune commission. Nous vous aidons à comprendre votre situation, à préparer vos questions pour la banque et à éviter les pièges.</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un échange pédagogique, gratuit et sans engagement.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos coordonnées ne sont jamais transmises à une banque, un courtier ou un partenaire commercial.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous choisissez si vous joignez ou non le résumé de votre simulation.</span></li>
+      </ul>
+    </div>
+    <form class="hform" id="hform" name="accompagnement" method="POST" data-netlify="true" netlify-honeypot="site-web" action="/merci/">
+      <input type="hidden" name="form-name" value="accompagnement">
+      <input type="hidden" name="page" value="Simulation rachat de crédits">
+      <p hidden><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <label>Vous êtes
+        <select name="profil"><option>Un particulier</option><option>Un entrepreneur ou porteur de projet</option><option>Une structure (lycée, association, entreprise)</option></select>
+      </label>
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone <span style="font-weight:400;color:var(--soft)">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
+      <label class="full">Votre question<textarea name="message" required placeholder="Ex. : je ne comprends pas l'écart entre le taux et le TAEG de mon offre."></textarea></label>
+      <label class="check full" id="h-join-row"><input type="checkbox" id="h-join">Joindre le résumé de ma simulation (montants uniquement, aucune donnée d'identité)</label>
+      <pre class="full" id="h-preview" hidden></pre>
+      <input type="hidden" name="resume" id="h-resume">
+      <label class="check full"><input type="checkbox" name="consentement" value="oui" required>J'accepte que l'association utilise ces informations uniquement pour me répondre, sans les transmettre à qui que ce soit. <a href="/confidentialite/">En savoir plus</a></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn b1" type="submit">Envoyer ma question</button><span class="small">Réponse par e-mail ou téléphone.</span></div>
+      <p class="status" id="h-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion. Nous ne vendons aucun produit financier.</p>
+    </div>
+    <div><h2>Simulateurs</h2><a href="/simulation-credit-immobilier/">Crédit immobilier</a><a href="/calcul-capacite-emprunt/">Capacité d'emprunt</a><a href="/simulation-rachat-credit/">Rachat de crédits</a><a href="/simulation-credit-professionnel/">Crédit professionnel</a><a href="/calcul-taux-endettement/">Taux d'endettement</a></div>
+    <div><h2>Outils</h2><a href="/outils.html#budget">Mon budget du mois</a><a href="/outils.html#epargne">Épargne de précaution</a><a href="/outils.html#rentabilite">Seuil de rentabilité</a><a href="/outils.html#tresorerie">Trésorerie sur 12 mois</a><a href="/outils.html#micro">Cotisations micro-entreprise</a></div>
+    <div><h2>L'association</h2><a href="/#mission">Notre mission</a><a href="/#ateliers">Nos ateliers</a><a href="/#contact">Demander une intervention</a><a href="/#dons">Faire un don</a><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé. Les simulations sont indicatives et non contractuelles.</span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales à compléter</span></span>
+  </div>
+</footer>
+<script type="module" src="/js/sim-rachat.js"></script>
+</body>
+</html>

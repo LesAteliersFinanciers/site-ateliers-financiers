@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypothèses et formules de calcul des simulateurs | Les Ateliers Financiers</title>
+<meta name="description" content="Formules, conventions et hypothèses utilisées par les simulateurs de crédit des Ateliers Financiers : échéance, assurance, TAEG, capacité d'emprunt, rachat de crédits.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/docs/hypotheses-de-calcul/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Hypothèses et formules de calcul des simulateurs | Les Ateliers Financiers">
+<meta property="og:description" content="Formules, conventions et hypothèses utilisées par les simulateurs de crédit des Ateliers Financiers : échéance, assurance, TAEG, capacité d'emprunt, rachat de crédits.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/docs/hypotheses-de-calcul/">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://les-ateliers-financiers.netlify.app/"},{"@type":"ListItem","position":2,"name":"Simulateurs","item":"https://les-ateliers-financiers.netlify.app/simulateurs/"},{"@type":"ListItem","position":3,"name":"Hypothèses et formules","item":"https://les-ateliers-financiers.netlify.app/docs/hypotheses-de-calcul/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="var(--lagon)"/><rect x="47" y="56" width="25" height="54" rx="7" fill="var(--lagon)"/><rect x="78" y="34" width="25" height="76" rx="7" fill="var(--lagon)"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+    <div class="links" id="menu">
+      <a href="/#mission">L'association</a>
+      <a href="/#ateliers">Ateliers</a>
+      <a href="/simulateurs/" class="on" aria-current="page">Simulateurs</a>
+      <a href="/outils.html">Outils budget et entreprise</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="/#dons">Faire un don</a>
+    <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</nav>
+<main id="contenu">
+<section class="band"><div class="wrap"><ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li><a href="/simulateurs/">Simulateurs</a></li><li><span aria-current="page">Hypothèses et formules</span></li></ol>
+  <div class="prose">
+  <p class="eyebrow">Transparence</p>
+  <h1 style="font-size:clamp(34px,4.4vw,54px)">Hypothèses et formules de calcul</h1>
+  <p class="lead">Tout ce que font nos simulateurs, expliqué. Les calculs sont vérifiés par des tests automatisés.</p>
+  <h2>Conventions générales</h2>
+  <ul>
+    <li><strong>Taux périodique</strong> : taux nominal annuel ÷ nombre d'échéances par an (taux proportionnel), convention des prêts amortissables en France.</li>
+    <li><strong>Échéance constante</strong> : E = C × t ÷ (1 − (1 + t)<sup>−n</sup>), où C est le capital, t le taux périodique et n le nombre d'échéances. Si le taux est nul, E = C ÷ n.</li>
+    <li><strong>Intérêts d'une échéance</strong> : capital restant dû au début de la période × t. La part de capital remboursée est l'échéance moins ces intérêts. La dernière échéance solde exactement le capital.</li>
+    <li><strong>Arrondis</strong> : aucun arrondi intermédiaire ; l'affichage est arrondi à l'euro ou au centime. Une banque arrondit chaque échéance au centime : des écarts de quelques centimes sont normaux.</li>
+  </ul>
+  <h2>Assurance emprunteur</h2>
+  <ul>
+    <li>Sur capital initial : cotisation constante = capital emprunté × taux annuel ÷ nombre d'échéances par an.</li>
+    <li>Sur capital restant dû : cotisation = capital restant dû au début de la période × taux annuel ÷ nombre d'échéances par an.</li>
+  </ul>
+  <h2>Différé et prêt in fine</h2>
+  <ul>
+    <li>Différé partiel : pendant le différé, seuls les intérêts et l'assurance sont payés ; le capital est ensuite amorti sur la durée restante.</li>
+    <li>Prêt in fine : intérêts payés à chaque échéance, capital remboursé en totalité à la dernière.</li>
+  </ul>
+  <h2>TAEG estimé</h2>
+  <p>Méthode actuarielle : on cherche le taux périodique i tel que le montant réellement mis à disposition (capital − frais de dossier − frais de garantie) égale la somme des échéances (assurance comprise) actualisées au taux i. TAEG = (1 + i)<sup>p</sup> − 1, où p est le nombre d'échéances par an. Résolution par dichotomie. Le TAEG officiel est celui de l'offre de prêt.</p>
+  <h2>Capacité d'emprunt et taux d'endettement</h2>
+  <ul>
+    <li>Taux d'endettement = mensualités de crédit (assurance comprise) et pensions versées ÷ revenus mensuels retenus × 100.</li>
+    <li>Mensualité maximale = revenus × taux d'endettement maximal (35 % par défaut, règle du HCSF) − charges de crédit existantes.</li>
+    <li>Capital empruntable = mensualité maximale ÷ (facteur d'annuité + taux d'assurance mensuel), l'assurance étant supposée calculée sur le capital initial.</li>
+    <li>Budget d'achat = (capital empruntable + apport) ÷ (1 + frais de notaire en %).</li>
+  </ul>
+  <h2>Rachat de crédits</h2>
+  <ul>
+    <li>Reste à payer d'un crédit = mensualité actuelle × nombre de mensualités restantes. Les intérêts restants sont ce montant moins le capital restant dû.</li>
+    <li>Indemnités de remboursement anticipé, plafonds légaux appliqués par défaut : crédit immobilier, min(6 mois d'intérêts au taux du prêt ; 3 % du capital restant dû) ; crédit à la consommation à taux fixe, 1 % du capital remboursé s'il reste plus d'un an, 0,5 % sinon, et rien si le remboursement ne dépasse pas 10 000 € (règles des contrats antérieurs au 20 novembre 2026). Crédit renouvelable et autres dettes : 0 par défaut, modifiable.</li>
+    <li>Capital du nouveau prêt = capitaux restant dus + indemnités + frais + trésorerie supplémentaire.</li>
+    <li>Différence de coût = total des nouvelles échéances − total restant à payer aujourd'hui − trésorerie supplémentaire reçue.</li>
+    <li>Durée d'équilibre = durée la plus longue pour laquelle la différence de coût reste nulle ou négative.</li>
+  </ul>
+  <h2>Crédit professionnel</h2>
+  <ul>
+    <li>Montant emprunté = coût du projet − apport + frais de dossier + frais de garantie.</li>
+    <li>Périodicités mensuelle, trimestrielle, semestrielle ou annuelle, avec taux proportionnel.</li>
+    <li>Couverture = capacité d'autofinancement annuelle ÷ annuités d'emprunt (nouveau prêt et prêts en cours).</li>
+  </ul>
+  <h2>Ce que les simulateurs ne font pas</h2>
+  <ul>
+    <li>Ils ne connaissent pas les taux du marché : les taux préremplis sont des hypothèses.</li>
+    <li>Ils ne calculent pas les frais de notaire au barème : un pourcentage modifiable est utilisé.</li>
+    <li>Ils ne tiennent pas compte de la fiscalité, des aides (PTZ, prêts aidés) ni des taux variables.</li>
+    <li>Ils ne remplacent pas l'étude d'un dossier par un établissement de crédit.</li>
+  </ul>
+  <h2>Tests automatisés</h2>
+  <p>Les fonctions de calcul (<code>js/finance.js</code>) sont couvertes par des tests (<code>tests/finance.test.js</code>) : échéances sur des cas de référence calculés indépendamment en précision étendue, soldes finaux nuls, cohérence des fonctions inverses, assurance, différés, prêt in fine, TAEG, capacité d'emprunt, plafonds d'indemnités, rachat de crédits et cas limites (taux nul, durée nulle, saisies invalides).</p>
+  <p><a href="/simulateurs/">← Retour aux simulateurs</a></p>
+  </div></div></section>
+</main>
+<footer class="foot band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion. Nous ne vendons aucun produit financier.</p>
+    </div>
+    <div><h2>Simulateurs</h2><a href="/simulation-credit-immobilier/">Crédit immobilier</a><a href="/calcul-capacite-emprunt/">Capacité d'emprunt</a><a href="/simulation-rachat-credit/">Rachat de crédits</a><a href="/simulation-credit-professionnel/">Crédit professionnel</a><a href="/calcul-taux-endettement/">Taux d'endettement</a></div>
+    <div><h2>Outils</h2><a href="/outils.html#budget">Mon budget du mois</a><a href="/outils.html#epargne">Épargne de précaution</a><a href="/outils.html#rentabilite">Seuil de rentabilité</a><a href="/outils.html#tresorerie">Trésorerie sur 12 mois</a><a href="/outils.html#micro">Cotisations micro-entreprise</a></div>
+    <div><h2>L'association</h2><a href="/#mission">Notre mission</a><a href="/#ateliers">Nos ateliers</a><a href="/#contact">Demander une intervention</a><a href="/#dons">Faire un don</a><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé. Les simulations sont indicatives et non contractuelles.</span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales à compléter</span></span>
+  </div>
+</footer>
+<script type="module">import{initNav}from'/js/ui.js';initNav()</script>
+</body>
+</html>
