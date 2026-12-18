@@ -852,7 +852,7 @@ h1.xxl .dot{color:var(--cur)}
   if(!rmo&&art)document.querySelector('.hero').addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-x*d}px,${-y*d*.6}px)`})});
   // nav shadow + active link
   const nav=document.querySelector('nav'),navLinks=[...document.querySelectorAll('.links a')];
-  const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+  const secs=navLinks.map(a=>{const h=a.getAttribute('href');return document.querySelector(h.startsWith('#')?h:'#outils')});
   const onScroll=()=>{nav.classList.toggle('sc',scrollY>10);let cur=-1;secs.forEach((sec,i)=>{if(sec&&sec.getBoundingClientRect().top<120)cur=i});navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur))};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   // 50/30/20 simulator
