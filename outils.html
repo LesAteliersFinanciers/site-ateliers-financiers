@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outils gratuits : budget, épargne, crédit, création d'entreprise | Les Ateliers Financiers</title>
-<meta name="claude:search" content="Page d'outils gratuits d'une association d'éducation financière à La Réunion. On y calcule son budget, ce qu'on peut dépenser par jour, son épargne de précaution, le coût d'entrée dans un logement et d'un crédit ; et pour les entrepreneurs : prix de vente avec TVA locale, tarif journalier, seuil de rentabilité, plan de financement, besoin en fonds de roulement, trésorerie, prêt et cotisations micro-entreprise. Calculateurs en onglets aux couleurs bleu lagon, curcuma et crème.">
 <meta name="description" content="Calculateurs gratuits pour étudiants, demandeurs d'emploi et créateurs d'entreprise à La Réunion : budget, épargne de précaution, coût d'un crédit, seuil de rentabilité, trésorerie, cotisations micro-entreprise.">
 <link rel="canonical" href="https://les-ateliers-financiers.netlify.app/outils.html">
 <meta property="og:type" content="website">
@@ -16,9 +15,10 @@
 <meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<meta name="theme-color" content="#0F4C5C">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#FBF6EC,#0A2A33);
@@ -182,8 +182,8 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
       <a href="index.html#mission">Mission</a>
       <a href="index.html#publics">Publics</a>
       <a href="index.html#ateliers">Ateliers</a>
-      <a href="index.html#ambitions">Ambitions</a>
       <a href="index.html#partenaires">Partenaires</a>
+      <a href="/simulateurs/">Simulateurs</a>
       <a href="outils.html" class="on" aria-current="page">Outils gratuits</a>
       <a href="index.html#contact">Contact</a>
     </div>
@@ -201,7 +201,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
       <div class="grp">
         <h2>Gérer mon budget</h2>
         <p>Étudiants, jeunes actifs, demandeurs d'emploi.</p>
-        <div class="tabs" role="tablist">
+        <div class="tabs">
           <a href="#budget" data-t="budget">Mon budget du mois</a>
           <a href="#jour" data-t="jour" class="n">Combien par jour</a>
           <a href="#epargne" data-t="epargne">Mon épargne de précaution</a>
@@ -212,7 +212,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
       <div class="grp dark">
         <h2>Créer mon entreprise</h2>
         <p>Porteurs de projet et jeunes entrepreneurs.</p>
-        <div class="tabs" role="tablist">
+        <div class="tabs">
           <a href="#prix" data-t="prix" class="n">Mon prix de vente</a>
           <a href="#tjm" data-t="tjm" class="n">Mon tarif journalier minimum</a>
           <a href="#rentabilite" data-t="rentabilite">Mon seuil de rentabilité</a>
@@ -269,7 +269,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
 
   <!-- CREDIT -->
   <section class="tool" id="t-credit">
-    <div class="th"><h2>Le vrai coût d'un crédit</h2><p>Crédit à la consommation, achat en plusieurs fois, crédit auto : voyez ce que vous remboursez vraiment.</p></div>
+    <div class="th"><h2>Le vrai coût d'un crédit</h2><p>Crédit à la consommation, achat en plusieurs fois, crédit auto : voyez ce que vous remboursez vraiment. Pour un projet immobilier, utilisez le <a href="/simulation-credit-immobilier/" style="color:var(--lagon)">simulateur de crédit immobilier complet</a>.</p></div>
     <div class="tg">
       <div class="panel">
         <label>Montant emprunté (€)<input id="c-m" type="number" min="0" step="50" value="3000" inputmode="decimal"></label>
@@ -503,7 +503,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
 
   <!-- PRET -->
   <section class="tool" id="t-pret">
-    <div class="th"><h2>Le remboursement de mon prêt professionnel</h2><p>Mensualité, coût total et tableau de remboursement année par année, avec un éventuel différé au démarrage.</p></div>
+    <div class="th"><h2>Le remboursement de mon prêt professionnel</h2><p>Mensualité, coût total et tableau de remboursement année par année, avec un éventuel différé au démarrage. Échéances trimestrielles, apport et capacité de remboursement : voir le <a href="/simulation-credit-professionnel/" style="color:var(--lagon)">simulateur de crédit professionnel complet</a>.</p></div>
     <div class="tg">
       <div class="panel">
         <label>Montant emprunté (€)<input id="k-m" type="number" min="0" step="1000" value="30000" inputmode="decimal"></label>
@@ -546,12 +546,12 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
       <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion.</p>
     </div>
     <div><h4>L'association</h4><a href="index.html#mission">Notre mission</a><a href="index.html#publics">Nos publics</a><a href="index.html#ateliers">Nos ateliers</a><a href="index.html#ambitions">Nos ambitions</a></div>
-    <div><h4>Agir</h4><a href="index.html#contact">Demander une intervention</a><a href="index.html#sur-mesure">Formation sur mesure</a><a href="index.html#partenaires">Devenir partenaire</a><a href="index.html#dons">Faire un don</a><a href="outils.html">Nos outils gratuits</a></div>
+    <div><h4>Agir</h4><a href="index.html#contact">Demander une intervention</a><a href="index.html#sur-mesure">Formation sur mesure</a><a href="index.html#partenaires">Devenir partenaire</a><a href="index.html#dons">Faire un don</a><a href="outils.html">Nos outils gratuits</a><a href="/simulateurs/">Simulateurs de crédit</a></div>
     <div><h4>Suivre</h4><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="index.html#videos">Nos vidéos</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
   </div>
   <div class="wrap legal">
     <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé.</span>
-    <span><span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
   </div>
 </footer>
 <script>

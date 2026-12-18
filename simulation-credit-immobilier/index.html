@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation crédit immobilier : mensualité, coût total, TAEG | Ateliers Financiers</title>
+<meta name="description" content="Simulateur de prêt immobilier gratuit : mensualité avec et sans assurance, coût total, TAEG estimé, tableau d'amortissement et scénarios de taux et de durée.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/simulation-credit-immobilier/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Simulation de crédit immobilier gratuite et pédagogique">
+<meta property="og:description" content="Simulateur de prêt immobilier gratuit : mensualité avec et sans assurance, coût total, TAEG estimé, tableau d'amortissement et scénarios de taux et de durée.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/simulation-credit-immobilier/">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://les-ateliers-financiers.netlify.app/"},{"@type":"ListItem","position":2,"name":"Simulateurs","item":"https://les-ateliers-financiers.netlify.app/simulateurs/"},{"@type":"ListItem","position":3,"name":"Crédit immobilier","item":"https://les-ateliers-financiers.netlify.app/simulation-credit-immobilier/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de crédit immobilier","url":"https://les-ateliers-financiers.netlify.app/simulation-credit-immobilier/","description":"Simulateur de prêt immobilier gratuit : mensualité avec et sans assurance, coût total, TAEG estimé, tableau d'amortissement et scénarios de taux et de durée.","applicationCategory":"FinanceApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"NGO","name":"Les Ateliers Financiers","url":"https://les-ateliers-financiers.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment calculer la mensualité d'un prêt immobilier ?","acceptedAnswer":{"@type":"Answer","text":"Pour un prêt à mensualités constantes, la mensualité hors assurance vaut : capital × t ÷ (1 − (1 + t)−n), où t est le taux annuel divisé par 12 et n le nombre de mensualités. Pour 200 000 € à 3,5 % sur 20 ans, cela donne 1 159,92 € par mois, hors assurance."}},{"@type":"Question","name":"Quelle différence entre le taux nominal et le TAEG ?","acceptedAnswer":{"@type":"Answer","text":"Le taux nominal sert à calculer les intérêts. Le TAEG (taux annuel effectif global) ajoute tous les frais obligatoires pour obtenir le crédit : assurance exigée, frais de dossier, frais de garantie… C'est le TAEG qu'il faut comparer entre deux offres."}},{"@type":"Question","name":"Le simulateur donne-t-il les taux actuels du marché ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le taux proposé au départ est une hypothèse pour faire tourner le calcul. Remplacez-le par le taux de votre offre ou de votre devis. Les taux varient selon les banques, les profils et les périodes ; nous ne publions pas de « meilleur taux »."}},{"@type":"Question","name":"Quelle durée maximale pour un crédit immobilier ?","acceptedAnswer":{"@type":"Answer","text":"Depuis la décision du Haut Conseil de stabilité financière (HCSF), les banques doivent en principe limiter la durée à 25 ans, ou 27 ans dans certains cas où l'entrée dans le logement est différée (achat sur plan, construction, gros travaux). Elles disposent d'une petite marge de dérogation."}},{"@type":"Question","name":"L'assurance emprunteur est-elle obligatoire ?","acceptedAnswer":{"@type":"Answer","text":"La loi ne l'impose pas, mais les banques l'exigent presque toujours pour un prêt immobilier. Vous pouvez choisir une autre assurance que celle de la banque si elle offre des garanties équivalentes, et en changer en cours de prêt."}},{"@type":"Question","name":"Puis-je rembourser mon prêt plus tôt ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Des indemnités de remboursement anticipé peuvent être prévues au contrat, mais elles sont plafonnées : au maximum 6 mois d'intérêts sur la somme remboursée, dans la limite de 3 % du capital restant dû. Dans certains cas (vente liée à une mutation, un licenciement ou un décès), elles ne sont pas dues."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="var(--lagon)"/><rect x="47" y="56" width="25" height="54" rx="7" fill="var(--lagon)"/><rect x="78" y="34" width="25" height="76" rx="7" fill="var(--lagon)"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+    <div class="links" id="menu">
+      <a href="/#mission">L'association</a>
+      <a href="/#ateliers">Ateliers</a>
+      <a href="/simulateurs/" class="on" aria-current="page">Simulateurs</a>
+      <a href="/outils.html">Outils budget et entreprise</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="/#dons">Faire un don</a>
+    <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</nav>
+<main id="contenu">
+
+<header class="band shero">
+  <div class="wrap">
+    <ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li><a href="/simulateurs/">Simulateurs</a></li><li><span aria-current="page">Crédit immobilier</span></li></ol>
+    <p class="eyebrow">Simulateur gratuit · Crédit immobilier</p>
+    <h1>Simulation de crédit immobilier</h1>
+    <p class="lead">Calculez votre mensualité, le coût réel de votre prêt et voyez, année après année, ce que vous remboursez en capital, en intérêts et en assurance.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Résultat instantané</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vos chiffres restent dans votre navigateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z M4 19a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Formules et hypothèses publiées</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit, sans inscription, sans démarchage</li>
+    </ul>
+  </div>
+</header>
+
+<section class="band simu" aria-label="Simulateur">
+  <div class="wrap sgrid">
+    <form class="card" id="sim" novalidate onsubmit="return false">
+      <fieldset class="fs"><legend><i>1</i>Votre projet</legend>
+        <div class="row">
+          <div class="f">
+  <label for="im-prix">Prix du bien</label>
+  <div class="inp"><input id="im-prix" name="im-prix" type="text" inputmode="decimal" data-n value="250000" data-min="0" data-max="20000000" aria-describedby="im-prix-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="im-prix" min="20000" max="1000000" step="5000" aria-label="Prix du bien (curseur)" tabindex="-1">
+  
+  <p class="err" id="im-prix-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="im-trav">Travaux</label>
+  <div class="inp"><input id="im-trav" name="im-trav" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="5000000" data-optional="1" aria-describedby="im-trav-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="im-trav-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="im-not">Frais de notaire</label>
+  <div class="inp"><input id="im-not" name="im-not" type="text" inputmode="decimal" data-n value="8" data-dec="2" data-min="0" data-max="20" aria-describedby="im-not-h im-not-e"><span class="u" aria-hidden="true">%</span></div>
+  
+  <p class="help" id="im-not-h">Ordre de grandeur souvent cité : 7 à 8 % dans l'ancien, 2 à 3 % dans le neuf. <span id="im-not-eur"></span></p>
+  <p class="err" id="im-not-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="im-app">Apport personnel</label>
+  <div class="inp"><input id="im-app" name="im-app" type="text" inputmode="decimal" data-n value="30000" data-min="0" data-max="20000000" aria-describedby="im-app-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="im-app" min="0" max="300000" step="1000" aria-label="Apport personnel (curseur)" tabindex="-1">
+  
+  <p class="err" id="im-app-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>2</i>Votre crédit</legend>
+        <div class="row">
+          <div class="f">
+  <label for="im-dur">Durée</label>
+  <div class="inp"><input id="im-dur" name="im-dur" type="text" inputmode="decimal" data-n value="20" data-min="1" data-max="35" aria-describedby="im-dur-h im-dur-e"><span class="u" aria-hidden="true">ans</span></div>
+  <input type="range" data-for="im-dur" min="5" max="30" step="1" aria-label="Durée (curseur)" tabindex="-1">
+  <p class="help" id="im-dur-h">Les banques se limitent en principe à 25 ans.</p>
+  <p class="err" id="im-dur-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="im-taux">Taux nominal annuel <small>hypothèse</small></label>
+  <div class="inp"><input id="im-taux" name="im-taux" type="text" inputmode="decimal" data-n value="3.5" data-dec="2" data-min="0" data-max="25" aria-describedby="im-taux-h im-taux-e"><span class="u" aria-hidden="true">%</span></div>
+  <input type="range" data-for="im-taux" min="0" max="8" step="0.05" aria-label="Taux nominal annuel (curseur)" tabindex="-1">
+  <p class="help" id="im-taux-h">Remplacez-le par le taux de votre offre.</p>
+  <p class="err" id="im-taux-e" role="alert"></p>
+</div>
+          <div class="f full"><span class="lbl" id="im-type-l">Type de prêt</span>
+  <div class="seg" role="radiogroup" aria-labelledby="im-type-l"><label><input type="radio" name="im-type" value="amortizing" checked><span>Amortissable</span></label><label><input type="radio" name="im-type" value="deferral"><span>Avec différé</span></label><label><input type="radio" name="im-type" value="infine"><span>In fine</span></label></div></div>
+          <div class="f full" id="im-df-wrap" hidden>
+  <label for="im-df">Durée du différé partiel</label>
+  <div class="inp"><input id="im-df" name="im-df" type="text" inputmode="decimal" data-n value="12" data-min="1" data-max="60" aria-describedby="im-df-h im-df-e"><span class="u" aria-hidden="true">mois</span></div>
+  
+  <p class="help" id="im-df-h">Pendant le différé, vous ne payez que les intérêts et l'assurance.</p>
+  <p class="err" id="im-df-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>3</i>Assurance et frais bancaires</legend>
+        <div class="row">
+          <div class="f">
+  <label for="im-ass">Taux d'assurance annuel</label>
+  <div class="inp"><input id="im-ass" name="im-ass" type="text" inputmode="decimal" data-n value="0.3" data-dec="3" data-min="0" data-max="5" aria-describedby="im-ass-h im-ass-e"><span class="u" aria-hidden="true">%</span></div>
+  <input type="range" data-for="im-ass" min="0" max="1" step="0.01" aria-label="Taux d'assurance annuel (curseur)" tabindex="-1">
+  <p class="help" id="im-ass-h">Pour l'ensemble des emprunteurs.</p>
+  <p class="err" id="im-ass-e" role="alert"></p>
+</div>
+          <div class="f full"><span class="lbl" id="im-base-l">Calculée sur</span>
+  <div class="seg" role="radiogroup" aria-labelledby="im-base-l"><label><input type="radio" name="im-base" value="initial" checked><span>Le capital emprunté</span></label><label><input type="radio" name="im-base" value="remaining"><span>Le capital restant dû</span></label></div></div>
+          <div class="f">
+  <label for="im-gar">Frais de garantie <small>caution ou hypothèque</small></label>
+  <div class="inp"><input id="im-gar" name="im-gar" type="text" inputmode="decimal" data-n value="2500" data-min="0" data-max="200000" data-optional="1" aria-describedby="im-gar-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="im-gar-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="im-dos">Frais de dossier</label>
+  <div class="inp"><input id="im-dos" name="im-dos" type="text" inputmode="decimal" data-n value="1000" data-min="0" data-max="50000" data-optional="1" aria-describedby="im-dos-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="im-dos-e" role="alert"></p>
+</div>
+          <div class="f full">
+  <label for="im-aut">Autres frais financés</label>
+  <div class="inp"><input id="im-aut" name="im-aut" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="500000" data-optional="1" aria-describedby="im-aut-h im-aut-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="im-aut-h">Frais d'intermédiaire, mobilier…</p>
+  <p class="err" id="im-aut-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="card result" aria-labelledby="r-title" aria-live="polite">
+      <p class="r-k" id="r-title">Mensualité assurance comprise</p>
+      <p class="r-big" id="r-mens">–</p>
+      <p class="r-sub" id="r-sub"></p>
+      <p class="r-alert" id="r-alert"></p>
+      <div class="r-grid">
+        <div><span>Montant emprunté</span><b id="r-cap">–</b></div>
+        <div><span>Coût total du crédit</span><b id="r-cout">–</b></div>
+        <div><span>Intérêts</span><b id="r-int">–</b></div>
+        <div><span>Assurance</span><b id="r-ass">–</b></div>
+        <div><span>TAEG estimé</span><b id="r-taeg">–</b></div>
+        <div><span>Total remboursé</span><b id="r-tot">–</b></div>
+      </div>
+      <div class="donut" id="r-donut"></div>
+      <div class="r-actions">
+  <button type="button" class="btn b1 sm" id="act-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copier le lien</button>
+  <button type="button" class="btn b2 sm" id="act-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Imprimer ou PDF</button>
+</div>
+<p class="r-note">Le lien contient vos chiffres : partagez-le seulement avec qui vous voulez. <a href="#accompagnement" style="color:var(--cur)">Poser une question à l'association</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band ana" aria-label="Analyse détaillée">
+  <div class="wrap">
+    <div class="card">
+      <div class="ch"><div><h2>Ce que vous remboursez chaque année</h2><p>Survolez une barre pour le détail. La courbe montre le capital qui reste à rembourser.</p></div>
+        <ul class="legend"><li><i style="background:var(--deep)"></i>Capital</li><li><i style="background:var(--cor)"></i>Intérêts</li><li><i style="background:var(--cur)"></i>Assurance</li><li><i class="line" style="background:var(--sea)"></i>Capital restant dû</li></ul></div>
+      <div class="chart" id="c-years"></div>
+    </div>
+    <div class="card scen-band">
+      <div class="ch"><div><h2>Comparer d'autres taux et d'autres durées</h2><p>Mensualité assurance comprise et coût total du crédit (intérêts, assurance et frais bancaires). Cliquez sur une case pour l'appliquer.</p></div></div>
+      <div class="scroll"><table class="scen" id="scen"></table></div>
+    </div>
+    <div class="card">
+      <div class="tbar"><div class="ch" style="margin:0"><div><h2>Tableau d'amortissement</h2><p id="t-cap"></p></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="seg" role="radiogroup" aria-label="Affichage du tableau"><label><input type="radio" name="t-view" value="y" checked><span>Par année</span></label><label><input type="radio" name="t-view" value="m"><span>Par mois</span></label></div>
+          <button type="button" class="btn b2 sm" id="t-csv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger (CSV)</button>
+        </div></div>
+      <div class="tscroll"><table class="amort" id="amort"></table></div>
+    </div>
+    <div style="margin-top:22px"><div class="disc" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Simulation indicative et non contractuelle.</strong> Les taux proposés par défaut sont des hypothèses à remplacer par ceux de votre offre : ce ne sont pas des taux de marché. Seule une étude de votre dossier par un établissement de crédit peut dire ce qui est réellement possible. Les frais de notaire, de garantie et de dossier sont des hypothèses : demandez-en le montant exact au notaire et à la banque.</p></div></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Guide">
+  <div class="wrap guide">
+    <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><ol><li><a href="#calcul">Comment le simulateur calcule votre crédit</a></li><li><a href="#taeg">Taux nominal, assurance, TAEG : trois chiffres à ne pas confondre</a></li><li><a href="#assurance">Assurance sur capital initial ou sur capital restant dû</a></li><li><a href="#banque">Ce que la banque regarde avant d'accepter</a></li><li><a href="#types">Prêt amortissable, différé, in fine</a></li><li><a href="#reunion">Acheter à La Réunion : les bons interlocuteurs</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+    <div class="prose">
+      <section id="calcul"><h2>Comment le simulateur calcule votre crédit</h2>
+      <p>Le simulateur part du coût total de votre projet : prix du bien, travaux, frais de notaire, frais de garantie et de dossier. Il retire votre apport : le reste, c'est le montant à emprunter.</p>
+      <p>Il calcule ensuite une mensualité constante avec la formule des prêts amortissables utilisée par les banques. Chaque mensualité contient une part d'intérêts, calculée sur le capital qui reste à rembourser, et une part de capital. Au début, les intérêts pèsent lourd ; à la fin, presque tout sert à rembourser le capital.</p>
+      <div class="ex"><h3>Exemple chiffré</h3>
+      <p>200 000 € empruntés à 3,5 % sur 20 ans, avec une assurance à 0,30 % par an sur le capital initial :</p>
+      <table><tbody>
+        <tr><td>Mensualité hors assurance</td><td class="n">1 159,92 €</td></tr>
+        <tr><td>Assurance par mois</td><td class="n">50,00 €</td></tr>
+        <tr><td>Mensualité assurance comprise</td><td class="n"><strong>1 209,92 €</strong></td></tr>
+        <tr><td>Intérêts sur 20 ans</td><td class="n">78 381 €</td></tr>
+        <tr><td>Assurance sur 20 ans</td><td class="n">12 000 €</td></tr>
+        <tr><td>Intérêts de la première mensualité</td><td class="n">583,33 €</td></tr>
+        <tr><td>Intérêts de la dernière mensualité</td><td class="n">3,37 €</td></tr>
+      </tbody></table>
+      <p style="margin:0">Le même prêt sur 25 ans fait baisser la mensualité à 1 051,25 €, mais le coût des intérêts et de l'assurance passe de 90 381 € à 115 374 €.</p></div>
+      <p>Ces chiffres sont des exemples : ils ne décrivent pas les conditions d'une banque en particulier.</p></section>
+<section id="taeg"><h2>Taux nominal, assurance, TAEG : trois chiffres à ne pas confondre</h2>
+      <ul>
+        <li><strong>Le taux nominal</strong> sert à calculer les intérêts. Le simulateur utilise le taux mensuel proportionnel (taux annuel ÷ 12), comme les banques pour les prêts immobiliers.</li>
+        <li><strong>Le taux d'assurance</strong> s'applique soit au capital emprunté au départ (la cotisation est la même chaque mois), soit au capital restant dû (elle diminue avec le temps).</li>
+        <li><strong>Le TAEG</strong> regroupe tout ce que coûte le crédit : intérêts, assurance exigée, frais de dossier, frais de garantie. C'est le seul taux qui permet de comparer deux offres.</li>
+      </ul>
+      <p>Dans l'exemple ci-dessus, avec 1 000 € de frais de dossier et 2 500 € de frais de garantie, le TAEG estimé atteint 4,27 % pour un taux nominal de 3,5 %. Le simulateur le calcule par la méthode actuarielle : il cherche le taux qui égalise l'argent reçu et l'ensemble des mensualités versées.</p>
+      <div class="callout"><p>Le TAEG affiché ici est une estimation. Le TAEG officiel figure sur l'offre de prêt et sur la fiche d'information standardisée européenne (FISE) remise par la banque.</p></div></section>
+<section id="assurance"><h2>Assurance sur capital initial ou sur capital restant dû</h2>
+      <p>À taux égal, une assurance calculée sur le capital restant dû coûte moins cher au total, car la base diminue. Pour 200 000 € sur 20 ans à 0,30 % : 12 000 € sur le capital initial, contre 6 718 € sur le capital restant dû.</p>
+      <p>Comparez donc le coût total de l'assurance en euros, pas seulement son taux. Vous avez le droit de choisir une assurance externe à garanties équivalentes et d'en changer à tout moment.</p></section>
+<section id="banque"><h2>Ce que la banque regarde avant d'accepter</h2>
+      <p>Les banques appliquent les règles du Haut Conseil de stabilité financière (HCSF) :</p>
+      <ul>
+        <li>les mensualités de tous vos crédits, assurance comprise, ne doivent pas dépasser <strong>35 % de vos revenus nets avant impôt</strong> ;</li>
+        <li>la durée ne doit pas dépasser <strong>25 ans</strong> (27 ans dans certains cas d'achat sur plan, de construction ou de gros travaux) ;</li>
+        <li>une part limitée des dossiers peut déroger à ces règles, en priorité pour la résidence principale et les primo-accédants.</li>
+      </ul>
+      <p>Elles regardent aussi votre <strong>reste à vivre</strong>, votre apport, la stabilité de vos revenus et la tenue de vos comptes. Pour estimer ce que vous pouvez emprunter, utilisez notre <a href="/calcul-capacite-emprunt/">calcul de capacité d'emprunt</a>.</p></section>
+<section id="types"><h2>Prêt amortissable, différé, in fine</h2>
+      <p><strong>Amortissable</strong> : la mensualité est constante et rembourse un peu de capital chaque mois. C'est le cas le plus courant pour une résidence principale.</p>
+      <p><strong>Avec différé partiel</strong> : pendant quelques mois (par exemple le temps d'une construction), vous ne payez que les intérêts et l'assurance. Le capital est ensuite remboursé sur la durée restante, ce qui augmente le coût total.</p>
+      <p><strong>In fine</strong> : vous ne payez que les intérêts chaque mois et remboursez tout le capital à la fin. Ce montage coûte beaucoup plus cher en intérêts et suppose de disposer du capital à l'échéance ; il est surtout utilisé pour certains investissements.</p></section>
+<section id="reunion"><h2>Acheter à La Réunion : les bons interlocuteurs</h2>
+      <p>Avant de signer, vous pouvez faire relire votre projet gratuitement par l'<a href="https://www.anil.org/adil-974/" rel="noopener">ADIL de La Réunion</a>, qui donne des conseils juridiques, financiers et fiscaux neutres sur le logement.</p>
+      <p>Les aides à l'accession (prêt à taux zéro, prêts des collectivités ou d'Action Logement…) ont des conditions qui changent régulièrement : vérifiez-les sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10871" rel="noopener">Service-Public.fr</a> ou auprès de l'ADIL avant de les intégrer à votre plan de financement.</p>
+      <p>Pour les frais de notaire, demandez une estimation au notaire. Le simulateur utilise un pourcentage que vous pouvez modifier.</p></section>
+      <section id="faq" class="faq"><h2>Questions fréquentes</h2><details><summary>Comment calculer la mensualité d'un prêt immobilier ?</summary><div><p>Pour un prêt à mensualités constantes, la mensualité hors assurance vaut : capital × t ÷ (1 − (1 + t)<sup>−n</sup>), où t est le taux annuel divisé par 12 et n le nombre de mensualités. Pour 200 000 € à 3,5 % sur 20 ans, cela donne 1 159,92 € par mois, hors assurance.</p></div></details><details><summary>Quelle différence entre le taux nominal et le TAEG ?</summary><div><p>Le taux nominal sert à calculer les intérêts. Le TAEG (taux annuel effectif global) ajoute tous les frais obligatoires pour obtenir le crédit : assurance exigée, frais de dossier, frais de garantie… C'est le TAEG qu'il faut comparer entre deux offres.</p></div></details><details><summary>Le simulateur donne-t-il les taux actuels du marché ?</summary><div><p>Non. Le taux proposé au départ est une hypothèse pour faire tourner le calcul. Remplacez-le par le taux de votre offre ou de votre devis. Les taux varient selon les banques, les profils et les périodes ; nous ne publions pas de « meilleur taux ».</p></div></details><details><summary>Quelle durée maximale pour un crédit immobilier ?</summary><div><p>Depuis la décision du Haut Conseil de stabilité financière (HCSF), les banques doivent en principe limiter la durée à 25 ans, ou 27 ans dans certains cas où l'entrée dans le logement est différée (achat sur plan, construction, gros travaux). Elles disposent d'une petite marge de dérogation.</p></div></details><details><summary>L'assurance emprunteur est-elle obligatoire ?</summary><div><p>La loi ne l'impose pas, mais les banques l'exigent presque toujours pour un prêt immobilier. Vous pouvez choisir une autre assurance que celle de la banque si elle offre des garanties équivalentes, et en changer en cours de prêt.</p></div></details><details><summary>Puis-je rembourser mon prêt plus tôt ?</summary><div><p>Oui. Des indemnités de remboursement anticipé peuvent être prévues au contrat, mais elles sont plafonnées : au maximum 6 mois d'intérêts sur la somme remboursée, dans la limite de 3 % du capital restant dû. Dans certains cas (vente liée à une mutation, un licenciement ou un décès), elles ne sont pas dues.</p></div></details></section>
+      <section id="sources" class="srcs"><h2>Sources</h2><ul>
+    <li><a href="https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers" rel="noopener">Haut Conseil de stabilité financière : mesure relative à l'octroi de crédits immobiliers</a></li>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1669" rel="noopener">Service-Public.fr : rembourser un crédit immobilier par anticipation</a></li>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10871" rel="noopener">Service-Public.fr : prêt à taux zéro (PTZ)</a></li>
+    <li><a href="https://www.anil.org/adil-974/" rel="noopener">ADIL de La Réunion</a></li>
+    <li><a href="/docs/hypotheses-de-calcul/">Nos hypothèses et formules de calcul</a></li>
+  </ul></section>
+    </div>
+  </div>
+</section>
+<section class="band rel-band" aria-labelledby="rel-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="rel-t" style="font-size:clamp(24px,2.6vw,32px)">Aller plus loin</h2>
+    <div class="rel"><a class="tile" href="/calcul-capacite-emprunt/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Capacité d'emprunt</h3><p>Combien emprunter selon vos revenus, vos charges et la règle des 35 %.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/calcul-taux-endettement/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 17 4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Taux d'endettement</h3><p>Calculer la part de vos revenus consacrée aux crédits, avant et après un nouveau prêt.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-rachat-credit/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Rachat de crédits</h3><p>Comparer la mensualité et surtout le coût total avant et après un regroupement.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/outils.html#budget"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Mon budget du mois</h3><p>Faire le point sur ce qui rentre et ce qui sort, et voir son reste à vivre.</p><span class="go">Ouvrir →</span></a></div>
+  </div>
+</section>
+<section class="band help-band" id="accompagnement" aria-labelledby="acc-t">
+  <div class="wrap hgrid">
+    <div>
+      <p class="eyebrow">Accompagnement gratuit</p>
+      <h2 id="acc-t">Une question sur votre simulation ? On vous aide à y voir clair.</h2>
+      <p class="lead">L'association ne vend pas de crédit et ne touche aucune commission. Nous vous aidons à comprendre votre situation, à préparer vos questions pour la banque et à éviter les pièges.</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un échange pédagogique, gratuit et sans engagement.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos coordonnées ne sont jamais transmises à une banque, un courtier ou un partenaire commercial.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous choisissez si vous joignez ou non le résumé de votre simulation.</span></li>
+      </ul>
+    </div>
+    <form class="hform" id="hform" name="accompagnement" method="POST" data-netlify="true" netlify-honeypot="site-web" action="/merci/">
+      <input type="hidden" name="form-name" value="accompagnement">
+      <input type="hidden" name="page" value="Simulation crédit immobilier">
+      <p hidden><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <label>Vous êtes
+        <select name="profil"><option>Un particulier</option><option>Un entrepreneur ou porteur de projet</option><option>Une structure (lycée, association, entreprise)</option></select>
+      </label>
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone <span style="font-weight:400;color:var(--soft)">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
+      <label class="full">Votre question<textarea name="message" required placeholder="Ex. : je ne comprends pas l'écart entre le taux et le TAEG de mon offre."></textarea></label>
+      <label class="check full" id="h-join-row"><input type="checkbox" id="h-join">Joindre le résumé de ma simulation (montants uniquement, aucune donnée d'identité)</label>
+      <pre class="full" id="h-preview" hidden></pre>
+      <input type="hidden" name="resume" id="h-resume">
+      <label class="check full"><input type="checkbox" name="consentement" value="oui" required>J'accepte que l'association utilise ces informations uniquement pour me répondre, sans les transmettre à qui que ce soit. <a href="/confidentialite/">En savoir plus</a></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn b1" type="submit">Envoyer ma question</button><span class="small">Réponse par e-mail ou téléphone.</span></div>
+      <p class="status" id="h-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion. Nous ne vendons aucun produit financier.</p>
+    </div>
+    <div><h2>Simulateurs</h2><a href="/simulation-credit-immobilier/">Crédit immobilier</a><a href="/calcul-capacite-emprunt/">Capacité d'emprunt</a><a href="/simulation-rachat-credit/">Rachat de crédits</a><a href="/simulation-credit-professionnel/">Crédit professionnel</a><a href="/calcul-taux-endettement/">Taux d'endettement</a></div>
+    <div><h2>Outils</h2><a href="/outils.html#budget">Mon budget du mois</a><a href="/outils.html#epargne">Épargne de précaution</a><a href="/outils.html#rentabilite">Seuil de rentabilité</a><a href="/outils.html#tresorerie">Trésorerie sur 12 mois</a><a href="/outils.html#micro">Cotisations micro-entreprise</a></div>
+    <div><h2>L'association</h2><a href="/#mission">Notre mission</a><a href="/#ateliers">Nos ateliers</a><a href="/#contact">Demander une intervention</a><a href="/#dons">Faire un don</a><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé. Les simulations sont indicatives et non contractuelles.</span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales à compléter</span></span>
+  </div>
+</footer>
+<script type="module" src="/js/sim-immo.js"></script>
+</body>
+</html>

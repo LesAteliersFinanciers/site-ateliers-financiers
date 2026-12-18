@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul du taux d'endettement : formule et simulateur | Ateliers Financiers</title>
+<meta name="description" content="Calculez votre taux d'endettement : part de vos revenus consacrée aux crédits, marge avant 35 % et effet d'un nouveau prêt. Formule expliquée et exemple.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/calcul-taux-endettement/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Calculer son taux d'endettement en 30 secondes">
+<meta property="og:description" content="Calculez votre taux d'endettement : part de vos revenus consacrée aux crédits, marge avant 35 % et effet d'un nouveau prêt. Formule expliquée et exemple.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/calcul-taux-endettement/">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://les-ateliers-financiers.netlify.app/"},{"@type":"ListItem","position":2,"name":"Simulateurs","item":"https://les-ateliers-financiers.netlify.app/simulateurs/"},{"@type":"ListItem","position":3,"name":"Taux d'endettement","item":"https://les-ateliers-financiers.netlify.app/calcul-taux-endettement/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calcul du taux d'endettement","url":"https://les-ateliers-financiers.netlify.app/calcul-taux-endettement/","description":"Calculez votre taux d'endettement : part de vos revenus consacrée aux crédits, marge avant 35 % et effet d'un nouveau prêt. Formule expliquée et exemple.","applicationCategory":"FinanceApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"NGO","name":"Les Ateliers Financiers","url":"https://les-ateliers-financiers.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la formule du taux d'endettement ?","acceptedAnswer":{"@type":"Answer","text":"Taux d'endettement = total des mensualités de crédit (assurance comprise) ÷ revenus nets mensuels avant impôt × 100. Avec 700 € de mensualités pour 2 000 € de revenus, le taux est de 35 %."}},{"@type":"Question","name":"Le loyer compte-t-il dans le taux d'endettement ?","acceptedAnswer":{"@type":"Answer","text":"Pour un achat de résidence principale, le loyer actuel disparaît après l'achat : il n'entre pas dans le calcul. Les pensions versées, en revanche, sont généralement comptées comme des charges. Les méthodes varient selon les banques."}},{"@type":"Question","name":"Quel taux d'endettement maximum ?","acceptedAnswer":{"@type":"Answer","text":"Pour les crédits immobiliers, les banques appliquent la règle du Haut Conseil de stabilité financière : 35 % maximum, assurance comprise, avec une marge de dérogation limitée. Pour un crédit à la consommation, il n'y a pas de seuil réglementaire chiffré, mais le prêteur doit vérifier votre solvabilité."}},{"@type":"Question","name":"Comment baisser son taux d'endettement ?","acceptedAnswer":{"@type":"Answer","text":"Solder un petit crédit, éviter les nouveaux achats à crédit (y compris le paiement fractionné), allonger une durée ou regrouper des crédits. Attention : allonger la durée réduit la mensualité mais augmente presque toujours le coût total."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="var(--lagon)"/><rect x="47" y="56" width="25" height="54" rx="7" fill="var(--lagon)"/><rect x="78" y="34" width="25" height="76" rx="7" fill="var(--lagon)"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+    <div class="links" id="menu">
+      <a href="/#mission">L'association</a>
+      <a href="/#ateliers">Ateliers</a>
+      <a href="/simulateurs/" class="on" aria-current="page">Simulateurs</a>
+      <a href="/outils.html">Outils budget et entreprise</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="/#dons">Faire un don</a>
+    <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</nav>
+<main id="contenu">
+
+<header class="band shero">
+  <div class="wrap">
+    <ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li><a href="/simulateurs/">Simulateurs</a></li><li><span aria-current="page">Taux d'endettement</span></li></ol>
+    <p class="eyebrow">Simulateur gratuit · Taux d'endettement</p>
+    <h1>Calculer son taux d'endettement</h1>
+    <p class="lead">Quelle part de vos revenus part dans vos crédits ? Calculez-la, voyez votre marge avant 35 % et testez l'effet d'un nouveau prêt.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Résultat instantané</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vos chiffres restent dans votre navigateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z M4 19a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Formules et hypothèses publiées</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit, sans inscription, sans démarchage</li>
+    </ul>
+  </div>
+</header>
+<section class="band simu" aria-label="Simulateur">
+  <div class="wrap sgrid">
+    <form class="card" id="sim" novalidate onsubmit="return false">
+      <fieldset class="fs"><legend><i>1</i>Vos revenus mensuels</legend>
+        <div class="row">
+          <div class="f">
+  <label for="ed-rev">Revenus nets du foyer <small>avant impôt</small></label>
+  <div class="inp"><input id="ed-rev" name="ed-rev" type="text" inputmode="decimal" data-n value="2400" data-min="0" data-max="1000000" aria-describedby="ed-rev-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="ed-rev" min="500" max="10000" step="50" aria-label="Revenus nets du foyer (curseur)" tabindex="-1">
+  
+  <p class="err" id="ed-rev-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-rev2">Autres revenus réguliers</label>
+  <div class="inp"><input id="ed-rev2" name="ed-rev2" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-rev2-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="ed-rev2-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>2</i>Vos mensualités actuelles</legend>
+        <div class="row">
+          <div class="f">
+  <label for="ed-c1">Crédit immobilier</label>
+  <div class="inp"><input id="ed-c1" name="ed-c1" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-c1-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="ed-c1-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-c2">Crédit auto ou prêt personnel</label>
+  <div class="inp"><input id="ed-c2" name="ed-c2" type="text" inputmode="decimal" data-n value="280" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-c2-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="ed-c2-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-c3">Crédit renouvelable</label>
+  <div class="inp"><input id="ed-c3" name="ed-c3" type="text" inputmode="decimal" data-n value="90" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-c3-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="ed-c3-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-c4">Paiements fractionnés, autres</label>
+  <div class="inp"><input id="ed-c4" name="ed-c4" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-c4-h ed-c4-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="ed-c4-h">Achats en 3 ou 4 fois, location avec option d'achat…</p>
+  <p class="err" id="ed-c4-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-pens">Pensions versées</label>
+  <div class="inp"><input id="ed-pens" name="ed-pens" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-pens-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="ed-pens-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="ed-max">Seuil de référence</label>
+  <div class="inp"><input id="ed-max" name="ed-max" type="text" inputmode="decimal" data-n value="35" data-dec="1" data-min="1" data-max="100" aria-describedby="ed-max-e"><span class="u" aria-hidden="true">%</span></div>
+  
+  
+  <p class="err" id="ed-max-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>3</i>Un nouveau crédit ?</legend>
+        <div class="row">
+          <div class="f full">
+  <label for="ed-new">Mensualité envisagée</label>
+  <div class="inp"><input id="ed-new" name="ed-new" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="1000000" data-optional="1" aria-describedby="ed-new-h ed-new-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="ed-new" min="0" max="3000" step="10" aria-label="Mensualité envisagée (curseur)" tabindex="-1">
+  <p class="help" id="ed-new-h">Assurance comprise. Laissez 0 pour voir votre situation actuelle.</p>
+  <p class="err" id="ed-new-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+    </form>
+    <aside class="card result" aria-labelledby="r-title" aria-live="polite">
+      <p class="r-k" id="r-title">Taux d'endettement actuel</p>
+      <p class="r-big" id="r-ratio">–</p>
+      <p class="r-sub" id="r-sub"></p>
+      <div class="gauge" id="r-gauge" aria-hidden="true"><em id="r-gl"></em><i></i><small style="left:70%">35 %</small></div>
+      <p class="r-alert" id="r-alert"></p>
+      <div class="r-grid">
+        <div><span>Mensualités actuelles</span><b id="r-ch">–</b></div>
+        <div><span>Marge avant le seuil</span><b id="r-marge">–</b></div>
+        <div><span>Taux avec le nouveau crédit</span><b id="r-after">–</b></div>
+        <div><span>Reste après crédits</span><b id="r-rest">–</b></div>
+      </div>
+      <div class="r-actions">
+  <button type="button" class="btn b1 sm" id="act-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copier le lien</button>
+  <button type="button" class="btn b2 sm" id="act-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Imprimer ou PDF</button>
+</div>
+<p class="r-note">Le lien contient vos chiffres : partagez-le seulement avec qui vous voulez. <a href="#accompagnement" style="color:var(--cur)">Poser une question à l'association</a></p>
+    </aside>
+  </div>
+</section>
+<section class="band ana" style="padding-bottom:0"><div class="wrap"><div class="disc" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Simulation indicative et non contractuelle.</strong> Les taux proposés par défaut sont des hypothèses à remplacer par ceux de votre offre : ce ne sont pas des taux de marché. Seule une étude de votre dossier par un établissement de crédit peut dire ce qui est réellement possible. Chaque banque a sa propre méthode pour retenir les revenus et les charges.</p></div></div></section>
+<section class="band" aria-label="Guide">
+  <div class="wrap guide">
+    <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><ol><li><a href="#formule">La formule, simplement</a></li><li><a href="#limites">Ce que ce chiffre ne dit pas</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+    <div class="prose">
+      <section id="formule"><h2>La formule, simplement</h2>
+      <p>Le taux d'endettement mesure la part de vos revenus qui part chaque mois dans des remboursements de crédit.</p>
+      <div class="callout"><p><strong>Taux d'endettement = mensualités de crédit ÷ revenus nets avant impôt × 100</strong></p></div>
+      <div class="ex"><h3>Exemple</h3><p>Revenus : 2 400 € par mois. Crédit auto : 280 €. Crédit renouvelable : 90 €. Total des mensualités : 370 €. Taux d'endettement : 370 ÷ 2 400 = 15,4 %. Marge avant 35 % : 470 € de mensualité.</p></div></section>
+<section id="limites"><h2>Ce que ce chiffre ne dit pas</h2>
+      <p>Deux foyers au même taux d'endettement peuvent vivre des situations très différentes. Avec des revenus modestes, il reste peu une fois les crédits payés. Regardez aussi votre <strong>reste à vivre</strong>, et faites le point avec <a href="/outils.html#budget">Mon budget du mois</a>.</p>
+      <p>Si vos mensualités deviennent trop lourdes, n'attendez pas les incidents de paiement : parlez-en à votre banque, et sachez qu'un dossier de surendettement peut être déposé gratuitement : à La Réunion, la commission de surendettement est tenue par l'IEDOM (Institut d'émission des départements d'outre-mer), qui joue ce rôle à la place de la Banque de France. Vous pouvez aussi nous écrire : l'association vous aide gratuitement à y voir clair.</p></section>
+      <section id="faq" class="faq"><h2>Questions fréquentes</h2><details><summary>Quelle est la formule du taux d'endettement ?</summary><div><p>Taux d'endettement = total des mensualités de crédit (assurance comprise) ÷ revenus nets mensuels avant impôt × 100. Avec 700 € de mensualités pour 2 000 € de revenus, le taux est de 35 %.</p></div></details><details><summary>Le loyer compte-t-il dans le taux d'endettement ?</summary><div><p>Pour un achat de résidence principale, le loyer actuel disparaît après l'achat : il n'entre pas dans le calcul. Les pensions versées, en revanche, sont généralement comptées comme des charges. Les méthodes varient selon les banques.</p></div></details><details><summary>Quel taux d'endettement maximum ?</summary><div><p>Pour les crédits immobiliers, les banques appliquent la règle du Haut Conseil de stabilité financière : 35 % maximum, assurance comprise, avec une marge de dérogation limitée. Pour un crédit à la consommation, il n'y a pas de seuil réglementaire chiffré, mais le prêteur doit vérifier votre solvabilité.</p></div></details><details><summary>Comment baisser son taux d'endettement ?</summary><div><p>Solder un petit crédit, éviter les nouveaux achats à crédit (y compris le paiement fractionné), allonger une durée ou regrouper des crédits. Attention : allonger la durée réduit la mensualité mais augmente presque toujours le coût total.</p></div></details></section>
+      <section id="sources" class="srcs"><h2>Sources</h2><ul>
+    <li><a href="https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers" rel="noopener">Haut Conseil de stabilité financière : mesure relative à l'octroi de crédits immobiliers</a></li>
+    <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2900" rel="noopener">Service-Public.fr : déposer un dossier de surendettement</a></li>
+    <li><a href="https://www.iedom.fr/" rel="noopener">IEDOM : commission de surendettement de La Réunion</a></li>
+  </ul></section>
+    </div>
+  </div>
+</section>
+<section class="band rel-band" aria-labelledby="rel-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="rel-t" style="font-size:clamp(24px,2.6vw,32px)">Aller plus loin</h2>
+    <div class="rel"><a class="tile" href="/calcul-capacite-emprunt/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Capacité d'emprunt</h3><p>Combien emprunter selon vos revenus, vos charges et la règle des 35 %.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-rachat-credit/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Rachat de crédits</h3><p>Comparer la mensualité et surtout le coût total avant et après un regroupement.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-credit-immobilier/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>Simulation de crédit immobilier</h3><p>Mensualité, coût total, assurance, TAEG estimé et tableau d'amortissement.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/outils.html#budget"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 13h2M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Mon budget du mois</h3><p>Faire le point sur ce qui rentre et ce qui sort, et voir son reste à vivre.</p><span class="go">Ouvrir →</span></a></div>
+  </div>
+</section>
+<section class="band help-band" id="accompagnement" aria-labelledby="acc-t">
+  <div class="wrap hgrid">
+    <div>
+      <p class="eyebrow">Accompagnement gratuit</p>
+      <h2 id="acc-t">Une question sur votre simulation ? On vous aide à y voir clair.</h2>
+      <p class="lead">L'association ne vend pas de crédit et ne touche aucune commission. Nous vous aidons à comprendre votre situation, à préparer vos questions pour la banque et à éviter les pièges.</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un échange pédagogique, gratuit et sans engagement.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos coordonnées ne sont jamais transmises à une banque, un courtier ou un partenaire commercial.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous choisissez si vous joignez ou non le résumé de votre simulation.</span></li>
+      </ul>
+    </div>
+    <form class="hform" id="hform" name="accompagnement" method="POST" data-netlify="true" netlify-honeypot="site-web" action="/merci/">
+      <input type="hidden" name="form-name" value="accompagnement">
+      <input type="hidden" name="page" value="Calcul taux d'endettement">
+      <p hidden><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <label>Vous êtes
+        <select name="profil"><option>Un particulier</option><option>Un entrepreneur ou porteur de projet</option><option>Une structure (lycée, association, entreprise)</option></select>
+      </label>
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone <span style="font-weight:400;color:var(--soft)">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
+      <label class="full">Votre question<textarea name="message" required placeholder="Ex. : je ne comprends pas l'écart entre le taux et le TAEG de mon offre."></textarea></label>
+      <label class="check full" id="h-join-row"><input type="checkbox" id="h-join">Joindre le résumé de ma simulation (montants uniquement, aucune donnée d'identité)</label>
+      <pre class="full" id="h-preview" hidden></pre>
+      <input type="hidden" name="resume" id="h-resume">
+      <label class="check full"><input type="checkbox" name="consentement" value="oui" required>J'accepte que l'association utilise ces informations uniquement pour me répondre, sans les transmettre à qui que ce soit. <a href="/confidentialite/">En savoir plus</a></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn b1" type="submit">Envoyer ma question</button><span class="small">Réponse par e-mail ou téléphone.</span></div>
+      <p class="status" id="h-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion. Nous ne vendons aucun produit financier.</p>
+    </div>
+    <div><h2>Simulateurs</h2><a href="/simulation-credit-immobilier/">Crédit immobilier</a><a href="/calcul-capacite-emprunt/">Capacité d'emprunt</a><a href="/simulation-rachat-credit/">Rachat de crédits</a><a href="/simulation-credit-professionnel/">Crédit professionnel</a><a href="/calcul-taux-endettement/">Taux d'endettement</a></div>
+    <div><h2>Outils</h2><a href="/outils.html#budget">Mon budget du mois</a><a href="/outils.html#epargne">Épargne de précaution</a><a href="/outils.html#rentabilite">Seuil de rentabilité</a><a href="/outils.html#tresorerie">Trésorerie sur 12 mois</a><a href="/outils.html#micro">Cotisations micro-entreprise</a></div>
+    <div><h2>L'association</h2><a href="/#mission">Notre mission</a><a href="/#ateliers">Nos ateliers</a><a href="/#contact">Demander une intervention</a><a href="/#dons">Faire un don</a><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé. Les simulations sont indicatives et non contractuelles.</span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales à compléter</span></span>
+  </div>
+</footer>
+<script type="module" src="/js/sim-endettement.js"></script>
+</body>
+</html>

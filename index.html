@@ -19,11 +19,11 @@
 {"@context":"https://schema.org","@type":"NGO","name":"Les Ateliers Financiers","alternateName":"Les Ateliers Financiers La Réunion","url":"https://les-ateliers-financiers.netlify.app/","logo":"https://les-ateliers-financiers.netlify.app/favicon.svg","image":"https://les-ateliers-financiers.netlify.app/og.png","description":"Association d'éducation financière gratuite et indépendante à La Réunion, pour les lycéens, les entrepreneurs et les personnes confrontées à une perte de revenus.","slogan":"Comprendre l'argent pour mieux décider.","telephone":"+262692019385","areaServed":{"@type":"AdministrativeArea","name":"La Réunion"},"address":{"@type":"PostalAddress","addressRegion":"La Réunion","addressCountry":"FR"},"sameAs":["https://www.instagram.com/lesateliersfinanciers/"],"knowsAbout":["Éducation financière","Budget","Épargne","Crédit","Création d'entreprise"]}
 </script>
 
-<meta name="claude:search" content="Site vitrine d'une association d'éducation financière gratuite et indépendante basée à La Réunion. On y découvre la mission, les trois publics, les ateliers et formations sur mesure, les ambitions, les offres de partenariat, un simulateur de budget 50/30/20, les vidéos pédagogiques, un formulaire de demande d'intervention pour lycées et partenaires et un espace de dons avec simulation de la réduction d'impôt. Style illustré moderne bleu lagon, jaune curcuma et crème, avec un paysage animé de montagne et de lagon en ouverture , un défilement fluide, une typographie géante et un bandeau de thèmes défilant.">
 <meta name="description" content="Les Ateliers Financiers : éducation financière gratuite et indépendante à La Réunion, pour les lycéens, les entrepreneurs et les personnes confrontées à une perte de revenus.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<meta name="theme-color" content="#0F4C5C">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#FBF6EC,#0A2A33);
@@ -257,6 +257,7 @@ footer .logo b,footer .logo small{color:var(--cream)}
 
 /* outils teaser */
 .otl{background:var(--bg)}
+.sims{background:var(--bg2)}
 .ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ogrid a{display:grid;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .ogrid a:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,53,64,.14)}
@@ -387,9 +388,9 @@ h1.xxl .dot{color:var(--cur)}
       <a href="#mission">Mission</a>
       <a href="#publics">Publics</a>
       <a href="#ateliers">Ateliers</a>
-      <a href="#ambitions">Ambitions</a>
       <a href="#partenaires">Partenaires</a>
-      <a href="outils.html" class="tl-out">Outils gratuits</a>
+      <a href="/simulateurs/" class="tl-out">Simulateurs</a>
+      <a href="outils.html">Outils gratuits</a>
       <a href="#contact">Contact</a>
     </div>
     <a class="btn b1" href="#dons">Faire un don</a>
@@ -628,6 +629,23 @@ h1.xxl .dot{color:var(--cur)}
   </div>
 </section>
 
+<section class="band sims" id="simulateurs">
+  <div class="wrap">
+    <div class="rv head">
+      <h2>Des simulateurs de crédit indépendants</h2>
+      <p class="lead">Mensualité, coût total, capacité d'emprunt, rachat de crédits : des calculs vérifiés, des explications claires, et aucun crédit à vous vendre.</p>
+    </div>
+    <div class="ogrid">
+      <a href="/simulation-credit-immobilier/" class="pro"><span>Projet immobilier</span><b>Simulation de crédit immobilier</b><small>Mensualité, assurance, TAEG estimé, tableau d'amortissement</small></a>
+      <a href="/calcul-capacite-emprunt/"><span>Projet immobilier</span><b>Combien puis-je emprunter ?</b><small>Règle des 35 %, reste à vivre, budget d'achat</small></a>
+      <a href="/simulation-rachat-credit/"><span>Crédits en cours</span><b>Rachat de crédits</b><small>La mensualité baisse, mais le coût total ?</small></a>
+      <a href="/simulation-credit-professionnel/" class="pro"><span>Entrepreneurs</span><b>Crédit professionnel</b><small>Création, reprise, matériel : échéances et capacité de remboursement</small></a>
+      <a href="/calcul-taux-endettement/"><span>Budget</span><b>Taux d'endettement</b><small>La part de vos revenus qui part dans les crédits</small></a>
+      <a href="/simulateurs/" class="all"><span>Tous les simulateurs</span><b>Simuler avant de signer</b><small>Hypothèses publiées, vos chiffres restent chez vous</small></a>
+    </div>
+  </div>
+</section>
+
 <section class="band otl" id="outils">
   <div class="wrap">
     <div class="rv head">
@@ -728,7 +746,7 @@ h1.xxl .dot{color:var(--cur)}
       <label class="full">Votre message<textarea id="msg" name="msg" required placeholder="Nombre de participants, période souhaitée, thèmes qui vous intéressent…"></textarea></label>
       <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
         <button class="btn b1" type="submit">Envoyer la demande</button>
-        <span class="small">Vos informations servent uniquement à vous répondre.</span>
+        <span class="small">Vos informations servent uniquement à vous répondre. <a href="/confidentialite/">Confidentialité</a></span>
       </div>
       <div id="ok" role="status"></div>
     </form>
@@ -780,13 +798,13 @@ h1.xxl .dot{color:var(--cur)}
       <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion.</p>
     </div>
     <div><h4>L'association</h4><a href="#mission">Notre mission</a><a href="#publics">Nos publics</a><a href="#ateliers">Nos ateliers</a><a href="#ambitions">Nos ambitions</a></div>
-    <div><h4>Agir</h4><a href="#contact">Demander une intervention</a><a href="#sur-mesure">Formation sur mesure</a><a href="#partenaires">Devenir partenaire</a><a href="#dons">Faire un don</a><a href="outils.html">Nos outils gratuits</a></div>
+    <div><h4>Agir</h4><a href="#contact">Demander une intervention</a><a href="#sur-mesure">Formation sur mesure</a><a href="#partenaires">Devenir partenaire</a><a href="#dons">Faire un don</a><a href="/simulateurs/">Simulateurs de crédit</a><a href="outils.html">Nos outils gratuits</a></div>
     <div><h4>Suivre</h4><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="#videos">Nos vidéos</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
   </div>
   <div class="wrap"><div class="mega" aria-hidden="true"><span>Les Ateliers</span><span>Financiers<i>.</i></span></div></div>
   <div class="wrap legal">
     <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé.</span>
-    <span><span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
   </div>
 </footer>
 
@@ -894,7 +912,7 @@ h1.xxl .dot{color:var(--cur)}
   if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(!t&&id!=='#top')return;e.preventDefault();if(lenis)lenis.scrollTo(id==='#top'?0:t,{offset:-72,duration:1.4});else (t||document.body).scrollIntoView({behavior:'smooth'})}));
   // intro
-  const tl=gsap.timeline({delay:.9,onStart:hide});
+  const tl=gsap.timeline({delay:.25,onStart:hide});
   tl.from('h1.xxl .l>span',{yPercent:115,duration:1.1,stagger:.09,ease:'expo.out'})
     .from('.hero .rot,.hero .lead,.hero .cta,.hero .pills',{y:30,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.75')
     .from('.art',{clipPath:'inset(100% 0 0 0 round 28px)',duration:1.3,ease:'expo.inOut'},'-=1.2')
@@ -925,7 +943,6 @@ h1.xxl .dot{color:var(--cur)}
   }
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const b=document.getElementById('burger'),nv=b.closest('nav');b.addEventListener('click',()=>{const o=nv.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});nv.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');b.setAttribute('aria-expanded','false')}))}</script>
 </body>
 </html>

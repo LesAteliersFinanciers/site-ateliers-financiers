@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://les-ateliers-financiers.netlify.app/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/simulateurs/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/simulation-credit-immobilier/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/calcul-capacite-emprunt/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/simulation-rachat-credit/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/simulation-credit-professionnel/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/calcul-taux-endettement/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://les-ateliers-financiers.netlify.app/outils.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/docs/hypotheses-de-calcul/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://les-ateliers-financiers.netlify.app/confidentialite/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

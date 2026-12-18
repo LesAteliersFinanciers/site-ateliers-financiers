@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation crédit professionnel : échéances et coût | Ateliers Financiers</title>
+<meta name="description" content="Prêt pro pour création, reprise, murs, matériel ou BFR : échéances mensuelles ou trimestrielles, différé, coût total et couverture par la CAF. Gratuit.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/simulation-credit-professionnel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Simulation de crédit professionnel pour entrepreneurs">
+<meta property="og:description" content="Prêt pro pour création, reprise, murs, matériel ou BFR : échéances mensuelles ou trimestrielles, différé, coût total et couverture par la CAF. Gratuit.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/simulation-credit-professionnel/">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://les-ateliers-financiers.netlify.app/"},{"@type":"ListItem","position":2,"name":"Simulateurs","item":"https://les-ateliers-financiers.netlify.app/simulateurs/"},{"@type":"ListItem","position":3,"name":"Crédit professionnel","item":"https://les-ateliers-financiers.netlify.app/simulation-credit-professionnel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de crédit professionnel","url":"https://les-ateliers-financiers.netlify.app/simulation-credit-professionnel/","description":"Prêt pro pour création, reprise, murs, matériel ou BFR : échéances mensuelles ou trimestrielles, différé, coût total et couverture par la CAF. Gratuit.","applicationCategory":"FinanceApplication","operatingSystem":"Tous navigateurs","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"provider":{"@type":"NGO","name":"Les Ateliers Financiers","url":"https://les-ateliers-financiers.netlify.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel apport pour un prêt professionnel ?","acceptedAnswer":{"@type":"Answer","text":"Il n'existe pas de règle fixe. Les banques attendent en général que le porteur de projet apporte une partie du financement, en fonds propres ou en quasi-fonds propres (prêt d'honneur, par exemple), pour partager le risque. L'apport attendu varie selon le projet, le secteur et les garanties."}},{"@type":"Question","name":"Sur quelle durée financer un investissement professionnel ?","acceptedAnswer":{"@type":"Answer","text":"Le principe est d'aligner la durée du prêt sur la durée d'utilisation du bien : quelques années pour du matériel ou un véhicule, plus longtemps pour un fonds de commerce ou des murs. Financer un bien sur une durée plus longue que sa vie utile oblige à rembourser un bien qui ne produit plus."}},{"@type":"Question","name":"Qu'est-ce que la capacité d'autofinancement (CAF) ?","acceptedAnswer":{"@type":"Answer","text":"C'est l'argent que l'activité dégage pour rembourser ses emprunts et investir : en simplifiant, le résultat net plus les dotations aux amortissements et provisions. Si l'annuité d'emprunt dépasse la CAF, l'entreprise doit puiser dans sa trésorerie pour rembourser."}},{"@type":"Question","name":"Qu'est-ce qu'un différé d'amortissement ?","acceptedAnswer":{"@type":"Answer","text":"Pendant les premiers mois, vous ne remboursez que les intérêts (différé partiel). Cela soulage la trésorerie au démarrage, le temps que l'activité monte en charge, mais le prêt coûte un peu plus cher au total."}},{"@type":"Question","name":"Échéances mensuelles ou trimestrielles : quelle différence ?","acceptedAnswer":{"@type":"Answer","text":"Avec des échéances trimestrielles, chaque paiement est plus gros et les intérêts sont un peu plus élevés, car le capital baisse moins vite. Pour 60 000 € à 5 % sur 7 ans : 11 235 € d'intérêts en mensuel, 11 482 € en trimestriel. Le trimestriel peut convenir à une activité saisonnière."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="var(--lagon)"/><rect x="47" y="56" width="25" height="54" rx="7" fill="var(--lagon)"/><rect x="78" y="34" width="25" height="76" rx="7" fill="var(--lagon)"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+    <div class="links" id="menu">
+      <a href="/#mission">L'association</a>
+      <a href="/#ateliers">Ateliers</a>
+      <a href="/simulateurs/" class="on" aria-current="page">Simulateurs</a>
+      <a href="/outils.html">Outils budget et entreprise</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="/#dons">Faire un don</a>
+    <button class="burger" type="button" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</nav>
+<main id="contenu">
+
+<header class="band shero">
+  <div class="wrap">
+    <ol class="crumb" aria-label="Fil d'Ariane"><li><a href="/">Accueil</a></li><li><a href="/simulateurs/">Simulateurs</a></li><li><span aria-current="page">Crédit professionnel</span></li></ol>
+    <p class="eyebrow">Simulateur gratuit · Entrepreneurs</p>
+    <h1>Simulation de crédit professionnel</h1>
+    <p class="lead">Création, reprise, murs, matériel ou besoin en fonds de roulement : calculez vos échéances, le coût du financement et vérifiez que votre activité peut rembourser.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Résultat instantané</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vos chiffres restent dans votre navigateur</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z M4 19a2 2 0 0 1 2-2h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Formules et hypothèses publiées</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit, sans inscription, sans démarchage</li>
+    </ul>
+  </div>
+</header>
+
+<section class="band simu" aria-label="Simulateur">
+  <div class="wrap sgrid">
+    <form class="card" id="sim" novalidate onsubmit="return false">
+      <fieldset class="fs"><legend><i>1</i>Votre projet</legend>
+        <div class="row">
+          <div class="f full"><span class="lbl" id="pr-obj-l">Objet du financement</span>
+  <div class="seg" role="radiogroup" aria-labelledby="pr-obj-l"><label><input type="radio" name="pr-obj" value="creation"><span>Création</span></label><label><input type="radio" name="pr-obj" value="fonds" checked><span>Fonds de commerce</span></label><label><input type="radio" name="pr-obj" value="murs"><span>Murs</span></label><label><input type="radio" name="pr-obj" value="immo"><span>Immobilier pro</span></label><label><input type="radio" name="pr-obj" value="materiel"><span>Travaux, matériel</span></label><label><input type="radio" name="pr-obj" value="bfr"><span>BFR</span></label></div></div>
+          <p class="help full" id="pr-obj-h" style="margin:-6px 0 0;font-size:13.5px;color:var(--soft)"></p>
+          <div class="f">
+  <label for="pr-mt">Coût du projet <small>HT</small></label>
+  <div class="inp"><input id="pr-mt" name="pr-mt" type="text" inputmode="decimal" data-n value="80000" data-min="0" data-max="50000000" aria-describedby="pr-mt-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="pr-mt" min="5000" max="1000000" step="1000" aria-label="Coût du projet (curseur)" tabindex="-1">
+  
+  <p class="err" id="pr-mt-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-app">Apport <small>fonds propres, prêt d'honneur</small></label>
+  <div class="inp"><input id="pr-app" name="pr-app" type="text" inputmode="decimal" data-n value="20000" data-min="0" data-max="50000000" aria-describedby="pr-app-e"><span class="u" aria-hidden="true">€</span></div>
+  <input type="range" data-for="pr-app" min="0" max="300000" step="1000" aria-label="Apport (curseur)" tabindex="-1">
+  
+  <p class="err" id="pr-app-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-fd">Frais de dossier</label>
+  <div class="inp"><input id="pr-fd" name="pr-fd" type="text" inputmode="decimal" data-n value="500" data-min="0" data-max="100000" data-optional="1" aria-describedby="pr-fd-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="pr-fd-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-fg">Frais de garantie</label>
+  <div class="inp"><input id="pr-fg" name="pr-fg" type="text" inputmode="decimal" data-n value="1000" data-min="0" data-max="100000" data-optional="1" aria-describedby="pr-fg-h pr-fg-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="pr-fg-h">Garantie d'un organisme, nantissement, hypothèque.</p>
+  <p class="err" id="pr-fg-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>2</i>Le prêt</legend>
+        <div class="row">
+          <div class="f">
+  <label for="pr-dur">Durée</label>
+  <div class="inp"><input id="pr-dur" name="pr-dur" type="text" inputmode="decimal" data-n value="7" data-min="1" data-max="30" aria-describedby="pr-dur-e"><span class="u" aria-hidden="true">ans</span></div>
+  <input type="range" data-for="pr-dur" min="1" max="25" step="1" aria-label="Durée (curseur)" tabindex="-1">
+  
+  <p class="err" id="pr-dur-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-taux">Taux nominal annuel <small>hypothèse</small></label>
+  <div class="inp"><input id="pr-taux" name="pr-taux" type="text" inputmode="decimal" data-n value="5" data-dec="2" data-min="0" data-max="25" aria-describedby="pr-taux-e"><span class="u" aria-hidden="true">%</span></div>
+  <input type="range" data-for="pr-taux" min="0" max="10" step="0.05" aria-label="Taux nominal annuel (curseur)" tabindex="-1">
+  
+  <p class="err" id="pr-taux-e" role="alert"></p>
+</div>
+          <div class="f full"><span class="lbl" id="pr-per-l">Échéances</span>
+  <div class="seg" role="radiogroup" aria-labelledby="pr-per-l"><label><input type="radio" name="pr-per" value="12" checked><span>Mensuelles</span></label><label><input type="radio" name="pr-per" value="4"><span>Trimestrielles</span></label><label><input type="radio" name="pr-per" value="2"><span>Semestrielles</span></label><label><input type="radio" name="pr-per" value="1"><span>Annuelles</span></label></div></div>
+          <div class="f">
+  <label for="pr-df">Différé partiel</label>
+  <div class="inp"><input id="pr-df" name="pr-df" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="36" data-optional="1" aria-describedby="pr-df-h pr-df-e"><span class="u" aria-hidden="true">mois</span></div>
+  
+  <p class="help" id="pr-df-h">Intérêts seuls au démarrage.</p>
+  <p class="err" id="pr-df-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-ass">Assurance emprunteur</label>
+  <div class="inp"><input id="pr-ass" name="pr-ass" type="text" inputmode="decimal" data-n value="0.3" data-dec="3" data-min="0" data-max="5" data-optional="1" aria-describedby="pr-ass-h pr-ass-e"><span class="u" aria-hidden="true">%</span></div>
+  
+  <p class="help" id="pr-ass-h">Taux annuel sur le capital emprunté.</p>
+  <p class="err" id="pr-ass-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+      <fieldset class="fs"><legend><i>3</i>Votre capacité de remboursement</legend>
+        <div class="row">
+          <div class="f">
+  <label for="pr-caf">Capacité d'autofinancement annuelle <small>prévisionnelle</small></label>
+  <div class="inp"><input id="pr-caf" name="pr-caf" type="text" inputmode="decimal" data-n value="25000" data-min="0" data-max="100000000" data-optional="1" aria-describedby="pr-caf-h pr-caf-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  <p class="help" id="pr-caf-h">Résultat net + dotations aux amortissements, d'après votre prévisionnel.</p>
+  <p class="err" id="pr-caf-e" role="alert"></p>
+</div>
+          <div class="f">
+  <label for="pr-ann">Annuités d'emprunts déjà en cours</label>
+  <div class="inp"><input id="pr-ann" name="pr-ann" type="text" inputmode="decimal" data-n value="0" data-min="0" data-max="100000000" data-optional="1" aria-describedby="pr-ann-e"><span class="u" aria-hidden="true">€</span></div>
+  
+  
+  <p class="err" id="pr-ann-e" role="alert"></p>
+</div>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="card result" aria-labelledby="r-title" aria-live="polite">
+      <p class="r-k" id="r-title">Échéance</p>
+      <p class="r-big" id="r-ech">–</p>
+      <p class="r-sub" id="r-sub"></p>
+      <p class="r-alert" id="r-alert"></p>
+      <div class="r-grid">
+        <div><span>Montant emprunté</span><b id="r-cap">–</b></div>
+        <div><span>Part d'apport</span><b id="r-app">–</b></div>
+        <div><span>Coût total du crédit</span><b id="r-cout">–</b></div>
+        <div><span>Annuité (1re année pleine)</span><b id="r-ann">–</b></div>
+        <div><span>Couverture par la CAF</span><b id="r-cov">–</b></div>
+        <div><span>TAEG estimé</span><b id="r-taeg">–</b></div>
+      </div>
+      <div class="donut" id="r-donut"></div>
+      <div class="r-actions">
+  <button type="button" class="btn b1 sm" id="act-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copier le lien</button>
+  <button type="button" class="btn b2 sm" id="act-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7v-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Imprimer ou PDF</button>
+</div>
+<p class="r-note">Le lien contient vos chiffres : partagez-le seulement avec qui vous voulez. <a href="#accompagnement" style="color:var(--cur)">Poser une question à l'association</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band ana" aria-label="Analyse détaillée">
+  <div class="wrap">
+    <div class="card">
+      <div class="ch"><div><h2>Vos remboursements année par année</h2><p>La courbe montre le capital restant dû en fin d'année.</p></div>
+        <ul class="legend"><li><i style="background:var(--deep)"></i>Capital</li><li><i style="background:var(--cor)"></i>Intérêts</li><li><i style="background:var(--cur)"></i>Assurance</li><li><i class="line" style="background:var(--sea)"></i>Capital restant dû</li></ul></div>
+      <div class="chart" id="c-years"></div>
+    </div>
+    <div class="card scen-band">
+      <div class="ch"><div><h2>Plusieurs scénarios de financement</h2><p>Échéance selon la durée et l'apport, au taux indiqué. Cliquez sur une case pour l'appliquer.</p></div></div>
+      <div class="scroll"><table class="scen" id="scen"></table></div>
+    </div>
+    <div class="card">
+      <div class="tbar"><div class="ch" style="margin:0"><div><h2>Tableau d'amortissement annuel</h2></div></div>
+        <button type="button" class="btn b2 sm" id="t-csv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger le détail (CSV)</button></div>
+      <div class="tscroll"><table class="amort" id="amort"></table></div>
+    </div>
+    <div style="margin-top:22px"><div class="disc" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Simulation indicative et non contractuelle.</strong> Les taux proposés par défaut sont des hypothèses à remplacer par ceux de votre offre : ce ne sont pas des taux de marché. Seule une étude de votre dossier par un établissement de crédit peut dire ce qui est réellement possible. Le taux, les garanties et la durée dépendent de votre dossier et de la banque.</p></div></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Guide">
+  <div class="wrap guide">
+    <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><ol><li><a href="#calcul">Ce que calcule le simulateur</a></li><li><a href="#banque">Ce que la banque regarde</a></li><li><a href="#reunion">Financer son projet à La Réunion</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#sources">Sources</a></li></ol></aside>
+    <div class="prose">
+      <section id="calcul"><h2>Ce que calcule le simulateur</h2>
+      <p>Le montant emprunté est le coût du projet moins votre apport, plus les frais de dossier et de garantie si vous choisissez de les financer. Le simulateur calcule ensuite l'échéance constante selon la périodicité choisie, avec un éventuel différé partiel, et compare l'annuité à la capacité d'autofinancement que vous prévoyez.</p>
+      <div class="ex"><h3>Exemple : reprise d'un petit commerce</h3>
+        <p>60 000 € empruntés à 5 % sur 7 ans (hypothèse) :</p>
+        <table><tbody>
+          <tr><td>Échéance mensuelle</td><td class="n">848 €</td></tr>
+          <tr><td>Annuité (12 échéances)</td><td class="n">10 176 €</td></tr>
+          <tr><td>Intérêts sur 7 ans</td><td class="n">11 235 €</td></tr>
+          <tr><td>Avec 6 mois de différé partiel</td><td class="n">11 901 € d'intérêts</td></tr>
+        </tbody></table>
+        <p style="margin:0">Si la CAF prévue est de 15 000 € par an, elle couvre 1,47 fois l'annuité : il reste peu de marge pour les imprévus ou la rémunération du dirigeant.</p>
+      </div></section>
+<section id="banque"><h2>Ce que la banque regarde</h2>
+      <ul>
+        <li><strong>La cohérence du prévisionnel</strong> : chiffre d'affaires réaliste, charges complètes, trésorerie de départ.</li>
+        <li><strong>L'apport et les fonds propres</strong> : la part du projet que vous financez vous-même.</li>
+        <li><strong>La capacité de remboursement</strong> : la CAF doit couvrir les annuités avec une marge.</li>
+        <li><strong>Les garanties</strong> : caution personnelle, nantissement du fonds de commerce, hypothèque sur des murs, garantie d'un organisme spécialisé.</li>
+        <li><strong>Votre expérience</strong> et la séparation claire entre finances personnelles et professionnelles.</li>
+      </ul></section>
+<section id="reunion"><h2>Financer son projet à La Réunion</h2>
+      <p>Avant d'aller voir la banque, renseignez-vous sur les prêts d'honneur, des prêts personnels à taux zéro qui renforcent l'apport, par exemple auprès d'<a href="https://les-aides.fr/aide/aFX9/initiative-reunion-entreprendre/pret-d-honneur-creation.html" rel="noopener">Initiative Réunion Entreprendre</a>. Les réseaux consulaires (CCI, Chambre de métiers) accompagnent aussi les créateurs.</p>
+      <p>Pour tester la rentabilité de votre projet, utilisez nos outils <a href="/outils.html#rentabilite">seuil de rentabilité</a>, <a href="/outils.html#financement">plan de financement</a>, <a href="/outils.html#bfr">besoin en fonds de roulement</a> et <a href="/outils.html#tresorerie">trésorerie sur 12 mois</a>.</p></section>
+      <section id="faq" class="faq"><h2>Questions fréquentes</h2><details><summary>Quel apport pour un prêt professionnel ?</summary><div><p>Il n'existe pas de règle fixe. Les banques attendent en général que le porteur de projet apporte une partie du financement, en fonds propres ou en quasi-fonds propres (prêt d'honneur, par exemple), pour partager le risque. L'apport attendu varie selon le projet, le secteur et les garanties.</p></div></details><details><summary>Sur quelle durée financer un investissement professionnel ?</summary><div><p>Le principe est d'aligner la durée du prêt sur la durée d'utilisation du bien : quelques années pour du matériel ou un véhicule, plus longtemps pour un fonds de commerce ou des murs. Financer un bien sur une durée plus longue que sa vie utile oblige à rembourser un bien qui ne produit plus.</p></div></details><details><summary>Qu'est-ce que la capacité d'autofinancement (CAF) ?</summary><div><p>C'est l'argent que l'activité dégage pour rembourser ses emprunts et investir : en simplifiant, le résultat net plus les dotations aux amortissements et provisions. Si l'annuité d'emprunt dépasse la CAF, l'entreprise doit puiser dans sa trésorerie pour rembourser.</p></div></details><details><summary>Qu'est-ce qu'un différé d'amortissement ?</summary><div><p>Pendant les premiers mois, vous ne remboursez que les intérêts (différé partiel). Cela soulage la trésorerie au démarrage, le temps que l'activité monte en charge, mais le prêt coûte un peu plus cher au total.</p></div></details><details><summary>Échéances mensuelles ou trimestrielles : quelle différence ?</summary><div><p>Avec des échéances trimestrielles, chaque paiement est plus gros et les intérêts sont un peu plus élevés, car le capital baisse moins vite. Pour 60 000 € à 5 % sur 7 ans : 11 235 € d'intérêts en mensuel, 11 482 € en trimestriel. Le trimestriel peut convenir à une activité saisonnière.</p></div></details></section>
+      <section id="sources" class="srcs"><h2>Sources</h2><ul>
+    <li><a href="https://bpifrance-creation.fr/" rel="noopener">Bpifrance Création : guides du financement de la création d'entreprise</a></li>
+    <li><a href="https://les-aides.fr/aide/aFX9/initiative-reunion-entreprendre/pret-d-honneur-creation.html" rel="noopener">Initiative Réunion Entreprendre : prêt d'honneur création (fiche les-aides.fr)</a></li>
+    <li><a href="/docs/hypotheses-de-calcul/">Nos hypothèses et formules de calcul</a></li>
+  </ul></section>
+    </div>
+  </div>
+</section>
+<section class="band rel-band" aria-labelledby="rel-t" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="rel-t" style="font-size:clamp(24px,2.6vw,32px)">Aller plus loin</h2>
+    <div class="rel"><a class="tile" href="/outils.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8h16M7 8l-3 7a3 3 0 0 0 6 0L7 8Zm10 0-3 7a3 3 0 0 0 6 0l-3-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>13 outils budget et entreprise</h3><p>Épargne de précaution, seuil de rentabilité, trésorerie, cotisations micro-entreprise…</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-credit-immobilier/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>Simulation de crédit immobilier</h3><p>Mensualité, coût total, assurance, TAEG estimé et tableau d'amortissement.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/calcul-taux-endettement/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m12 17 4-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Taux d'endettement</h3><p>Calculer la part de vos revenus consacrée aux crédits, avant et après un nouveau prêt.</p><span class="go">Ouvrir →</span></a><a class="tile" href="/simulation-rachat-credit/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Rachat de crédits</h3><p>Comparer la mensualité et surtout le coût total avant et après un regroupement.</p><span class="go">Ouvrir →</span></a></div>
+  </div>
+</section>
+<section class="band help-band" id="accompagnement" aria-labelledby="acc-t">
+  <div class="wrap hgrid">
+    <div>
+      <p class="eyebrow">Accompagnement gratuit</p>
+      <h2 id="acc-t">Une question sur votre simulation ? On vous aide à y voir clair.</h2>
+      <p class="lead">L'association ne vend pas de crédit et ne touche aucune commission. Nous vous aidons à comprendre votre situation, à préparer vos questions pour la banque et à éviter les pièges.</p>
+      <ul class="pts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un échange pédagogique, gratuit et sans engagement.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vos coordonnées ne sont jamais transmises à une banque, un courtier ou un partenaire commercial.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vous choisissez si vous joignez ou non le résumé de votre simulation.</span></li>
+      </ul>
+    </div>
+    <form class="hform" id="hform" name="accompagnement" method="POST" data-netlify="true" netlify-honeypot="site-web" action="/merci/">
+      <input type="hidden" name="form-name" value="accompagnement">
+      <input type="hidden" name="page" value="Simulation crédit professionnel">
+      <p hidden><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <label>Vous êtes
+        <select name="profil"><option>Un particulier</option><option>Un entrepreneur ou porteur de projet</option><option>Une structure (lycée, association, entreprise)</option></select>
+      </label>
+      <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone <span style="font-weight:400;color:var(--soft)">(facultatif)</span><input name="telephone" type="tel" autocomplete="tel"></label>
+      <label class="full">Votre question<textarea name="message" required placeholder="Ex. : je ne comprends pas l'écart entre le taux et le TAEG de mon offre."></textarea></label>
+      <label class="check full" id="h-join-row"><input type="checkbox" id="h-join">Joindre le résumé de ma simulation (montants uniquement, aucune donnée d'identité)</label>
+      <pre class="full" id="h-preview" hidden></pre>
+      <input type="hidden" name="resume" id="h-resume">
+      <label class="check full"><input type="checkbox" name="consentement" value="oui" required>J'accepte que l'association utilise ces informations uniquement pour me répondre, sans les transmettre à qui que ce soit. <a href="/confidentialite/">En savoir plus</a></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn b1" type="submit">Envoyer ma question</button><span class="small">Réponse par e-mail ou téléphone.</span></div>
+      <p class="status" id="h-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="foot band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/" aria-label="Les Ateliers Financiers, accueil"><svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg><span><small>les ateliers</small><b>Financiers</b></span></a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion. Nous ne vendons aucun produit financier.</p>
+    </div>
+    <div><h2>Simulateurs</h2><a href="/simulation-credit-immobilier/">Crédit immobilier</a><a href="/calcul-capacite-emprunt/">Capacité d'emprunt</a><a href="/simulation-rachat-credit/">Rachat de crédits</a><a href="/simulation-credit-professionnel/">Crédit professionnel</a><a href="/calcul-taux-endettement/">Taux d'endettement</a></div>
+    <div><h2>Outils</h2><a href="/outils.html#budget">Mon budget du mois</a><a href="/outils.html#epargne">Épargne de précaution</a><a href="/outils.html#rentabilite">Seuil de rentabilité</a><a href="/outils.html#tresorerie">Trésorerie sur 12 mois</a><a href="/outils.html#micro">Cotisations micro-entreprise</a></div>
+    <div><h2>L'association</h2><a href="/#mission">Notre mission</a><a href="/#ateliers">Nos ateliers</a><a href="/#contact">Demander une intervention</a><a href="/#dons">Faire un don</a><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé. Les simulations sont indicatives et non contractuelles.</span>
+    <span><a href="/confidentialite/">Confidentialité</a> · <span class="todo">Mentions légales à compléter</span></span>
+  </div>
+</footer>
+<script type="module" src="/js/sim-pro.js"></script>
+</body>
+</html>
