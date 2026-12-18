@@ -641,7 +641,9 @@ h1.xxl .dot{color:var(--cur)}
       </div>
     </div>
 
-    <form class="rv" id="form" novalidate>
+    <form class="rv" id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="site-web" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Ne pas remplir <input name="site-web" id="hp"></label></p>
       <fieldset class="seg full">
         <legend>Vous êtes</legend>
         <label><input type="radio" name="type" id="t1" value="Établissement scolaire" checked><span>Un lycée</span></label>
@@ -750,15 +752,22 @@ h1.xxl .dot{color:var(--cur)}
   reel.tabIndex=0;
   reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
-  // Contact form: no server yet, so the request is summarised for the visitor.
+  // Contact form: sent to Netlify Forms
   const form=document.getElementById('form'),ok=document.getElementById('ok');
-  form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     if(!v('nom')||!v('email')||!v('msg')){ok.className='on';ok.textContent="Merci d'indiquer votre nom, votre e-mail et votre demande.";return}
-    ok.className='on';
-    ok.textContent=`Merci ${v('nom')} ! Votre demande (${objet.value}${fasc.checked?', avec envoi du fascicule':''}) est prête. Sur le site en ligne, elle sera envoyée directement à l'association (envoi à connecter).`;
-    form.reset();
+    const btn=form.querySelector('button[type=submit]');btn.disabled=true;
+    ok.className='on';ok.textContent='Envoi en cours…';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+      if(!r.ok)throw new Error(r.status);
+      ok.textContent=`Merci ${v('nom')} ! Votre demande est bien envoyée. Nous vous répondons rapidement.`;
+      form.reset();
+    }catch(err){
+      ok.textContent="L'envoi n'a pas fonctionné. Vous pouvez nous appeler au 06 92 01 93 85 ou nous écrire sur Instagram @lesateliersfinanciers.";
+    }finally{btn.disabled=false}
   });
 
   // Buttons that pre-fill the form (custom training, partnership brochure)
