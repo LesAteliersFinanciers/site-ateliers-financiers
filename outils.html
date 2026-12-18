@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils gratuits : budget, épargne, crédit, création d'entreprise | Les Ateliers Financiers</title>
+<meta name="claude:search" content="Page d'outils gratuits d'une association d'éducation financière à La Réunion. On y calcule son budget du mois, son objectif d'épargne de précaution, le coût d'un crédit, son seuil de rentabilité, sa trésorerie sur douze mois et ses cotisations de micro-entrepreneur. Calculateurs en onglets aux couleurs bleu lagon, curcuma et crème.">
+<meta name="description" content="Calculateurs gratuits pour étudiants, demandeurs d'emploi et créateurs d'entreprise à La Réunion : budget, épargne de précaution, coût d'un crédit, seuil de rentabilité, trésorerie, cotisations micro-entreprise.">
+<link rel="canonical" href="https://les-ateliers-financiers.netlify.app/outils.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Ateliers Financiers">
+<meta property="og:title" content="Outils gratuits pour gérer son budget et créer son entreprise">
+<meta property="og:description" content="Budget, épargne, crédit, seuil de rentabilité, trésorerie, cotisations micro-entreprise à La Réunion.">
+<meta property="og:url" content="https://les-ateliers-financiers.netlify.app/outils.html">
+<meta property="og:image" content="https://les-ateliers-financiers.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6EC,#0A2A33);
+--bg2:light-dark(#F1E6D0,#0D3440);
+--card:light-dark(#FFFFFF,#123F4C);
+--ink:light-dark(#1B2430,#FBF6EC);
+--soft:light-dark(#4F5966,#B9CFD3);
+--lagon:light-dark(#0F4C5C,#7FC3CF);
+--deep:#0F4C5C;--deeper:#0A3540;--cur:#F2B134;--cor:#E4572E;--cream:#FBF6EC;--ecume:#D7E8EA;
+--line:light-dark(#E6DAC2,#1E5563)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
+h3{font-size:22px;line-height:1.15}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cur);outline-offset:3px}
+.b1{background:var(--cur);color:#1B2430}
+.b2{background:transparent;border-color:currentColor}
+.todo{display:inline-block;background:#FFF1C9;color:#6B4A00;border:1.5px dashed #C98A00;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.logo span{display:grid;line-height:1}
+.logo small{font-size:13px;color:var(--soft);font-weight:500}
+.logo b{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;font-weight:800}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:16px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--lagon)}
+nav .btn{min-height:44px;padding:8px 18px}
+@media(max-width:980px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* footer */
+footer{background:var(--deeper);color:var(--ecume);font-size:15.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--cream);font-family:"Bricolage Grotesque",sans-serif;font-size:18px;margin:0 0 10px}
+footer a{text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:var(--cur)}
+footer .logo b,footer .logo small{color:var(--cream)}
+.legal{border-top:1px solid #1E5563;margin-top:36px;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.sun{animation:glow 6s ease-in-out infinite alternate}
+.wave{animation:drift 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translateY(-8px)}}
+@keyframes drift{to{transform:translateX(-24px)}}
+
+.links a.on{color:var(--lagon);font-weight:700}
+.crumb{font-size:15px;color:var(--soft);margin-bottom:18px}.crumb a{color:var(--lagon)}
+.thero{padding-bottom:clamp(28px,4vw,48px)}
+.thero h1{font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.03em;max-width:16ch}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.grp.dark{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.grp h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:4px}
+.grp p{color:var(--soft);margin:0 0 14px}.grp.dark p{color:var(--ecume)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:500;font-size:15.5px;background:var(--bg)}
+.grp.dark .tabs a{background:transparent;border-color:rgba(251,246,236,.35);color:var(--cream)}
+.tabs a.on{background:var(--cur);border-color:var(--cur);color:#1B2430}
+@media(max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}}
+.tools{background:var(--bg2);padding-top:clamp(28px,4vw,56px)}
+.tool{display:none}.tool.on{display:block}
+.th{margin-bottom:22px}.th h2{margin-bottom:.3em}.th p{color:var(--soft);max-width:64ch;margin:0}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media(max-width:860px){.tg{grid-template-columns:minmax(0,1fr)}}
+.panel,.res{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px)}
+.res{position:sticky;top:90px}
+@media(max-width:860px){.res{position:static}}
+.panel label{display:grid;gap:6px;font-weight:700;font-size:15px;margin-bottom:16px}
+.panel label small{font-weight:400;color:var(--soft);font-size:14px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:48px;width:100%}
+input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-height:44px}
+.lines{display:grid;gap:8px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center}
+.ln span{font-size:15.5px}
+.ln input{text-align:right;min-height:44px;padding:8px 12px}
+.big{display:grid;gap:4px;margin-bottom:18px}
+.big span{font-weight:700;color:var(--soft);font-size:15px}
+.big strong{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--lagon);font-variant-numeric:tabular-nums}
+.big strong.neg{color:var(--cor)}
+.big small{font-size:15.5px;color:var(--ink)}
+.split{display:grid;gap:10px}
+.sp{display:grid;gap:4px}.sp div{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.sp .t{height:12px;border-radius:999px;background:var(--bg2);overflow:hidden}.sp .t i{display:block;height:100%;border-radius:999px;background:var(--deep);transition:width .5s}
+.prog{height:22px;border-radius:999px;background:var(--bg2);overflow:hidden}.prog i{display:block;height:100%;background:var(--cur);border-radius:999px;transition:width .5s}
+.stack2{display:flex;height:28px;border-radius:999px;overflow:hidden;background:var(--bg2)}
+.stack2 i{display:block;height:100%;transition:width .5s}#c-cap{background:var(--deep)}#c-int{background:var(--cor)}
+.legend2{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0 14px;font-size:15px}.legend2 b{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.sw1{background:var(--deep)}.sw2{background:var(--cor)}
+.warn{font-weight:700;background:#FFF1C9;color:#4A3500;border-radius:14px;padding:12px 14px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:var(--bg);border-radius:16px;padding:12px}.kpis span{display:block;font-size:13.5px;color:var(--soft)}.kpis b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px}
+.gauge{position:relative;height:26px;border-radius:999px;background:linear-gradient(90deg,#F6C7B8 0,#F6C7B8 var(--s,50%),#CFE8D8 var(--s,50%));margin:26px 0 8px}
+.gauge i{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--ink);left:var(--s,50%)}
+.gauge em{position:absolute;top:-26px;font-style:normal;font-size:13.5px;font-weight:700;transform:translateX(-50%);left:var(--s,50%);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:220px;align-items:stretch;margin:8px 0 30px;position:relative}
+.cols div{position:relative;display:flex;flex-direction:column}
+.cols .up,.cols .dn{display:flex;min-height:0}
+.cols .up{align-items:flex-end;border-bottom:2px solid var(--ink)}.cols .dn{align-items:flex-start}
+.cols i{display:block;width:100%;border-radius:6px;transition:height .5s}
+.cols .up i{background:var(--deep)}.cols .dn i{background:var(--cor)}
+.cols small{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--soft)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 6px}
+.steps3 div{border-radius:16px;padding:12px;background:var(--bg);border:2px solid transparent}
+.steps3 div.on{border-color:var(--cur);background:color-mix(in srgb,var(--cur) 16%,var(--card))}
+.steps3 span{display:block;font-size:13.5px;color:var(--soft)}.steps3 b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px}
+.note{font-size:14.5px;color:var(--soft);margin:12px 0 0}
+.link{background:none;border:0;color:var(--lagon);text-decoration:underline;font:inherit;cursor:pointer;padding:0;min-height:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 8px}
+.seg legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.seg label{display:block;font-weight:500;margin:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.seg input:checked+span{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.seg input:focus-visible+span{outline:3px solid var(--cur);outline-offset:2px}
+.srcs{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+.srcs ul{margin:0;padding-left:20px;font-size:15px}.srcs a{color:var(--lagon)}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Les Ateliers Financiers, accueil">
+      <svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#0F4C5C"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#0F4C5C"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#0F4C5C"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg>
+      <span><small>les ateliers</small><b>Financiers</b></span>
+    </a>
+    <div class="links">
+      <a href="index.html#mission">Mission</a>
+      <a href="index.html#publics">Publics</a>
+      <a href="index.html#ateliers">Ateliers</a>
+      <a href="index.html#ambitions">Ambitions</a>
+      <a href="index.html#partenaires">Partenaires</a>
+      <a href="outils.html" class="on" aria-current="page">Outils</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a class="btn b1" href="index.html#dons">Faire un don</a>
+  </div>
+</nav>
+
+<header class="band thero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Accueil</a> · Outils</p>
+    <h1>Des outils gratuits pour décider de son argent</h1>
+    <p class="lead">Des calculateurs simples, pour faire le point sur son budget ou tester son projet d'entreprise. Vos chiffres restent dans votre navigateur : rien n'est envoyé.</p>
+    <div class="groups">
+      <div class="grp">
+        <h2>Gérer mon budget</h2>
+        <p>Étudiants, jeunes actifs, demandeurs d'emploi.</p>
+        <div class="tabs" role="tablist">
+          <a href="#budget" data-t="budget">Mon budget du mois</a>
+          <a href="#epargne" data-t="epargne">Mon épargne de précaution</a>
+          <a href="#credit" data-t="credit">Le vrai coût d'un crédit</a>
+        </div>
+      </div>
+      <div class="grp dark">
+        <h2>Créer mon entreprise</h2>
+        <p>Porteurs de projet et jeunes entrepreneurs.</p>
+        <div class="tabs" role="tablist">
+          <a href="#rentabilite" data-t="rentabilite">Mon seuil de rentabilité</a>
+          <a href="#tresorerie" data-t="tresorerie">Ma trésorerie sur 12 mois</a>
+          <a href="#micro" data-t="micro">Mes cotisations en micro-entreprise</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band tools">
+  <div class="wrap">
+
+  <!-- BUDGET -->
+  <section class="tool" id="t-budget">
+    <div class="th"><h2>Mon budget du mois</h2><p>Notez ce qui rentre et ce qui sort chaque mois. Le reste à vivre apparaît tout de suite.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <h3>Ce qui rentre</h3>
+        <div class="lines" id="b-in"></div>
+        <h3 style="margin-top:22px">Ce qui sort</h3>
+        <div class="lines" id="b-out"></div>
+        <p class="note">Montants d'exemple pour un étudiant : remplacez-les par les vôtres. <button type="button" class="link" id="b-reset">Tout remettre à zéro</button></p>
+      </div>
+      <div class="res">
+        <div class="big"><span>Reste à vivre</span><strong id="b-rest">0 €</strong><small id="b-msg"></small></div>
+        <div class="split" id="b-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPARGNE -->
+  <section class="tool" id="t-epargne">
+    <div class="th"><h2>Mon épargne de précaution</h2><p>Un coussin pour faire face à un imprévu (panne, perte de revenus) sans découvert ni crédit. Fixez votre objectif en mois de dépenses essentielles.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Dépenses essentielles par mois (€)<input id="e-dep" type="number" min="0" step="10" value="900" inputmode="decimal"></label>
+        <label><span>Objectif : <b id="e-mo">3</b> mois de dépenses</span><input id="e-m" type="range" min="1" max="6" value="3"></label>
+        <label>Déjà mis de côté (€)<input id="e-deja" type="number" min="0" step="10" value="300" inputmode="decimal"></label>
+        <label>Je peux mettre de côté chaque mois (€)<input id="e-mens" type="number" min="0" step="5" value="50" inputmode="decimal"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Mon objectif</span><strong id="e-obj">0 €</strong><small id="e-time"></small></div>
+        <div class="prog"><i id="e-bar"></i></div>
+        <p class="note" id="e-pct"></p>
+        <p class="note">Les dépenses essentielles : logement, énergie, courses, transport, assurances, téléphone. L'épargne de précaution se place de préférence sur un support disponible à tout moment, comme un livret réglementé.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIT -->
+  <section class="tool" id="t-credit">
+    <div class="th"><h2>Le vrai coût d'un crédit</h2><p>Crédit à la consommation, achat en plusieurs fois, crédit auto : voyez ce que vous remboursez vraiment.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Montant emprunté (€)<input id="c-m" type="number" min="0" step="50" value="3000" inputmode="decimal"></label>
+        <label>Taux annuel effectif global, TAEG (%)<input id="c-t" type="number" min="0" max="30" step="0.1" value="8" inputmode="decimal"></label>
+        <label><span>Durée : <b id="c-do">36</b> mois</span><input id="c-d" type="range" min="3" max="84" value="36"></label>
+        <p class="note">Le TAEG figure obligatoirement sur toute offre de crédit. Il inclut les intérêts et les frais.</p>
+      </div>
+      <div class="res">
+        <div class="big"><span>Mensualité</span><strong id="c-mens">0 €</strong><small id="c-tot"></small></div>
+        <div class="stack2"><i id="c-cap"></i><i id="c-int"></i></div>
+        <div class="legend2"><span><b class="sw1"></b>Somme empruntée</span><span><b class="sw2"></b>Coût du crédit</span></div>
+        <p class="warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+        <p class="note">Calcul indicatif avec des mensualités constantes, hors assurance facultative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENTABILITE -->
+  <section class="tool" id="t-rentabilite">
+    <div class="th"><h2>Mon seuil de rentabilité</h2><p>Le chiffre d'affaires à atteindre pour couvrir toutes vos charges. En dessous, vous perdez de l'argent ; au-dessus, vous commencez à en gagner.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Charges fixes par an (€)<small>Loyer, assurance, abonnements, comptable, votre rémunération…</small><input id="r-cf" type="number" min="0" step="100" value="18000" inputmode="decimal"></label>
+        <label>Prix de vente moyen d'une vente (€)<input id="r-p" type="number" min="0" step="1" value="60" inputmode="decimal"></label>
+        <label>Coût variable d'une vente (€)<small>Matières, marchandises, commission, emballage…</small><input id="r-cv" type="number" min="0" step="1" value="24" inputmode="decimal"></label>
+        <label>Chiffre d'affaires prévu sur l'année (€)<input id="r-ca" type="number" min="0" step="500" value="40000" inputmode="decimal"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span>Seuil de rentabilité</span><strong id="r-seuil">0 €</strong><small id="r-nb"></small></div>
+        <div class="kpis">
+          <div><span>Marge par vente</span><b id="r-mu">0 €</b></div>
+          <div><span>Taux de marge</span><b id="r-tm">0 %</b></div>
+          <div><span>Point mort</span><b id="r-pm">–</b></div>
+        </div>
+        <div class="gauge"><i id="r-g"></i><em id="r-gl"></em></div>
+        <p class="note" id="r-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRESORERIE -->
+  <section class="tool" id="t-tresorerie">
+    <div class="th"><h2>Ma trésorerie sur 12 mois</h2><p>Une entreprise rentable peut manquer d'argent si ses clients paient tard. Testez l'effet des délais de paiement sur votre compte.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Argent sur le compte au départ (€)<input id="s-0" type="number" step="100" value="3000" inputmode="decimal"></label>
+        <label>Ventes facturées par mois (€)<input id="s-ca" type="number" min="0" step="100" value="5000" inputmode="decimal"></label>
+        <label>Charges payées chaque mois (€)<input id="s-ch" type="number" min="0" step="100" value="4200" inputmode="decimal"></label>
+        <fieldset class="seg"><legend>Vos clients paient</legend>
+          <label><input type="radio" name="s-d" id="s-d0" value="0" checked><span>Comptant</span></label>
+          <label><input type="radio" name="s-d" id="s-d30" value="30"><span>à 30 jours</span></label>
+          <label><input type="radio" name="s-d" id="s-d45" value="45"><span>à 45 jours</span></label>
+          <label><input type="radio" name="s-d" id="s-d60" value="60"><span>à 60 jours</span></label>
+        </fieldset>
+      </div>
+      <div class="res">
+        <div class="big"><span>Point le plus bas</span><strong id="s-min">0 €</strong><small id="s-msg"></small></div>
+        <div class="cols" id="s-cols"></div>
+        <p class="note">Simulation simplifiée : ventes et charges identiques chaque mois, aucun autre encaissement. En France, le délai de paiement entre professionnels est en principe plafonné à 60 jours après la facture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MICRO -->
+  <section class="tool" id="t-micro">
+    <div class="th"><h2>Mes cotisations en micro-entreprise à La Réunion</h2><p>À La Réunion, les micro-entrepreneurs bénéficient de taux de cotisations réduits, qui augmentent par étapes. Estimez ce que vous verserez à l'Urssaf.</p></div>
+    <div class="tg">
+      <div class="panel">
+        <label>Mon activité
+          <select id="m-a">
+            <option value="vente">Vente de marchandises</option>
+            <option value="bic" selected>Prestations de services commerciales ou artisanales (BIC)</option>
+            <option value="bnc">Autres prestations de services (BNC, libéral non réglementé)</option>
+            <option value="cipav">Profession libérale réglementée (Cipav)</option>
+          </select>
+        </label>
+        <label>Chiffre d'affaires encaissé par mois (€)<input id="m-ca" type="number" min="0" step="100" value="2000" inputmode="decimal"></label>
+        <fieldset class="seg"><legend>J'en suis à</legend>
+          <label><input type="radio" name="m-p" id="m-p0" value="0" checked><span>Mes 7 premiers trimestres</span></label>
+          <label><input type="radio" name="m-p" id="m-p1" value="1"><span>Du 8e trimestre à ma 3e année</span></label>
+          <label><input type="radio" name="m-p" id="m-p2" value="2"><span>Ma 4e année et après</span></label>
+        </fieldset>
+      </div>
+      <div class="res">
+        <div class="big"><span>Cotisations sociales par mois</span><strong id="m-cot">0 €</strong><small id="m-rate"></small></div>
+        <div class="steps3" id="m-steps"></div>
+        <p class="note" id="m-cmp"></p>
+        <p class="note">Estimation hors contribution à la formation professionnelle (0,1 % à 0,3 % du chiffre d'affaires) et hors impôt sur le revenu. Taux publiés par Bpifrance Création en janvier 2026 ; vérifiez votre situation sur <a href="https://www.autoentrepreneur.urssaf.fr" target="_blank" rel="noopener">autoentrepreneur.urssaf.fr</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="srcs">
+    <h3>Sources</h3>
+    <ul>
+      <li>Taux micro-entreprise à La Réunion : <a href="https://bpifrance-creation.fr/encyclopedie/aides-a-creation-a-reprise-dentreprise/aides-outre-mer/regime-social-du-chef" target="_blank" rel="noopener">Bpifrance Création, régime social outre-mer (janvier 2026)</a></li>
+      <li>Taux micro-entreprise en métropole : <a href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F36232" target="_blank" rel="noopener">Service-Public.fr, cotisations du micro-entrepreneur</a></li>
+      <li>Délais de paiement entre entreprises : <a href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F23211" target="_blank" rel="noopener">Service-Public.fr, délais de paiement entre professionnels</a></li>
+      <li>Simulateur officiel de salaire brut/net et de cotisations : <a href="https://mon-entreprise.urssaf.fr" target="_blank" rel="noopener">mon-entreprise.urssaf.fr</a></li>
+    </ul>
+    <p class="note">Ces outils sont pédagogiques. Ils ne remplacent pas un conseil personnalisé. Besoin d'aide pour les utiliser en atelier ? <a href="index.html#contact">Contactez-nous</a>.</p>
+  </div>
+
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html" aria-label="Retour en haut">
+        <svg viewBox="10 4 100 110" aria-hidden="true"><rect x="16" y="76" width="25" height="34" rx="7" fill="#FBF6EC"/><rect x="47" y="56" width="25" height="54" rx="7" fill="#FBF6EC"/><rect x="78" y="34" width="25" height="76" rx="7" fill="#FBF6EC"/><circle cx="90.5" cy="19" r="9" fill="#F2B134"/></svg>
+        <span><small>les ateliers</small><b>Financiers</b></span>
+      </a>
+      <p style="margin-top:14px;max-width:36ch">Association d'éducation financière gratuite et indépendante, à La Réunion.</p>
+    </div>
+    <div><h4>L'association</h4><a href="index.html#mission">Notre mission</a><a href="index.html#publics">Nos publics</a><a href="index.html#ateliers">Nos ateliers</a><a href="index.html#ambitions">Nos ambitions</a></div>
+    <div><h4>Agir</h4><a href="index.html#contact">Demander une intervention</a><a href="index.html#sur-mesure">Formation sur mesure</a><a href="index.html#partenaires">Devenir partenaire</a><a href="index.html#dons">Faire un don</a><a href="outils.html">Nos outils gratuits</a></div>
+    <div><h4>Suivre</h4><a href="https://www.instagram.com/lesateliersfinanciers/" target="_blank" rel="noopener">Instagram</a><a href="index.html#videos">Nos vidéos</a><a href="tel:+262692019385">06 92 01 93 85</a></div>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 Les Ateliers Financiers · Éducation financière, pas de conseil personnalisé.</span>
+    <span><span class="todo">Mentions légales, n° RNA et siège à compléter</span></span>
+  </div>
+</footer>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const n=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:0};
+  const eur=x=>(Math.round(x)).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0€';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let store={};try{store=JSON.parse(localStorage.getItem('af-outils')||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem('af-outils',JSON.stringify(store))}catch(e){}};
+
+  // tabs routed on the hash
+  const ids=['budget','epargne','credit','rentabilite','tresorerie','micro'];
+  const show=()=>{const h=location.hash.slice(1);const t=ids.includes(h)?h:'budget';
+    ids.forEach(i=>$('t-'+i).classList.toggle('on',i===t));
+    document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));};
+  addEventListener('hashchange',()=>{show();document.querySelector('.tools').scrollIntoView({behavior:'smooth'})});
+  show();
+
+  // budget
+  const IN=[['in1','Salaire, job étudiant ou allocation chômage',650],['in2','Bourse',300],['in3','Aide au logement (APL)',200],['in4','Aide de la famille, autres',100]];
+  const OUT=[['o1','Loyer et charges',450],['o2','Électricité, eau',45],['o3','Courses',220],['o4','Transport',60],['o5','Téléphone, internet',25],['o6','Assurances, mutuelle',30],['o7','Crédits en cours',0],['o8','Loisirs, sorties',80],['o9','Épargne',40]];
+  const line=([id,l,v])=>`<div class="ln"><span>${esc(l)}</span><input id="${id}" type="number" min="0" step="5" inputmode="decimal" value="${store[id]??v}" aria-label="${esc(l)}"></div>`;
+  $('b-in').innerHTML=IN.map(line).join('');$('b-out').innerHTML=OUT.map(line).join('');
+  const budget=()=>{const ti=IN.reduce((a,[id])=>a+n(id),0),to=OUT.reduce((a,[id])=>a+n(id),0),r=ti-to;
+    const s=$('b-rest');s.textContent=eur(r);s.classList.toggle('neg',r<0);
+    $('b-msg').textContent=ti?`${eur(ti)} de revenus, ${eur(to)} de dépenses.`+(r<0?' Les dépenses dépassent les revenus : regardez les postes les plus lourds ci-dessous.':' ')+'':'';
+    const base=Math.max(ti,to,1);
+    $('b-bars').innerHTML=OUT.filter(([id])=>n(id)>0).sort((a,b)=>n(b[0])-n(a[0])).map(([id,l])=>`<div class="sp"><div><span>${esc(l)}</span><b>${eur(n(id))} · ${Math.round(n(id)/(ti||1)*100)} %</b></div><div class="t"><i style="width:${(n(id)/base*100).toFixed(1)}%"></i></div></div>`).join('');
+  };
+  [...IN,...OUT].forEach(([id])=>$(id).addEventListener('input',()=>{store[id]=$(id).value;save();budget()}));
+  $('b-reset').addEventListener('click',()=>{[...IN,...OUT].forEach(([id])=>{$(id).value=0;store[id]='0'});save();budget()});
+  budget();
+
+  // epargne
+  const ep=()=>{const m=n('e-m');$('e-mo').textContent=m;const obj=n('e-dep')*m,deja=n('e-deja'),mens=n('e-mens'),reste=Math.max(0,obj-deja);
+    $('e-obj').textContent=eur(obj);const pct=obj?Math.min(100,deja/obj*100):0;$('e-bar').style.width=pct+'%';
+    $('e-pct').textContent=`Déjà ${Math.round(pct)} % de l'objectif.`;
+    let t;if(!reste)t='Objectif atteint, bravo !';else if(!mens)t=`Il manque ${eur(reste)}.`;else{const mo=Math.ceil(reste/mens);t=`Il manque ${eur(reste)} : environ ${mo} mois à ${eur(mens)} par mois`+(mo>=12?` (${(mo/12).toFixed(1).replace('.',',')} ans).`:'.')}
+    $('e-time').textContent=t;};
+  ['e-dep','e-m','e-deja','e-mens'].forEach(i=>$(i).addEventListener('input',ep));ep();
+
+  // credit
+  const cr=()=>{const P=n('c-m'),t=n('c-t')/100,d=n('c-d');$('c-do').textContent=d;const r=t/12;const m=r?P*r/(1-Math.pow(1+r,-d)):P/d;const tot=m*d,int=tot-P;
+    $('c-mens').textContent=(Math.round(m*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+    $('c-tot').textContent=`Vous remboursez ${eur(tot)} au total, dont ${eur(int)} de coût du crédit (${P?Math.round(int/P*100):0} % de la somme empruntée).`;
+    $('c-cap').style.width=(tot?P/tot*100:100)+'%';$('c-int').style.width=(tot?int/tot*100:0)+'%';};
+  ['c-m','c-t','c-d'].forEach(i=>$(i).addEventListener('input',cr));cr();
+
+  // rentabilite
+  const re=()=>{const cf=n('r-cf'),p=n('r-p'),cv=n('r-cv'),ca=n('r-ca');const mu=p-cv,tm=p?mu/p:0;
+    $('r-mu').textContent=eur(mu);$('r-tm').textContent=Math.round(tm*100)+' %';
+    if(tm<=0){$('r-seuil').textContent='–';$('r-nb').textContent='Le prix de vente doit être supérieur au coût variable.';$('r-pm').textContent='–';$('r-msg').textContent='';return}
+    const s=cf/tm;$('r-seuil').textContent=eur(s);$('r-nb').textContent=`Soit environ ${Math.ceil(s/p).toLocaleString('fr-FR')} ventes par an, ou ${Math.ceil(s/p/12).toLocaleString('fr-FR')} par mois.`;
+    const g=document.querySelector('.gauge');
+    if(ca>0){const days=s/ca*365;$('r-pm').textContent=days<=365?Math.ceil(days)+' jours':'non atteint';
+      const pos=Math.min(100,s/Math.max(ca,s)*100);g.style.setProperty('--s',pos+'%');$('r-gl').textContent='seuil';
+      $('r-msg').textContent=ca>=s?`Avec ${eur(ca)} de chiffre d'affaires, vous dépassez le seuil de ${eur(ca-s)}. Le résultat estimé est de ${eur((ca-s)*tm)} avant impôts.`:`Avec ${eur(ca)} de chiffre d'affaires, il manque ${eur(s-ca)} pour couvrir vos charges.`;}
+  };
+  ['r-cf','r-p','r-cv','r-ca'].forEach(i=>$(i).addEventListener('input',re));re();
+
+  // tresorerie
+  const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const tr=()=>{const s0=n('s-0'),ca=n('s-ca'),ch=n('s-ch'),d=+document.querySelector('input[name="s-d"]:checked').value;
+    let sol=s0;const vals=[];const lag=d/30;
+    for(let i=0;i<12;i++){const enc=i>=Math.ceil(lag)?ca:(i+1>lag?ca*(i+1-lag):0);sol+=enc-ch;vals.push(sol)}
+    const pmax=Math.max(0,...vals),nmax=Math.max(0,...vals.map(v=>-v)),mx=Math.max(1,pmax,nmax),mn=Math.min(...vals);const fu=Math.max(pmax,1e-9),fd=nmax;
+    const start=new Date().getMonth();
+    $('s-cols').innerHTML=vals.map((v,i)=>`<div title="${eur(v)}"><div class="up" style="flex:${fu} 1 0">${v>0?`<i style="height:${(v/fu*100).toFixed(1)}%"></i>`:''}</div><div class="dn" style="flex:${fd} 1 0">${v<0?`<i style="height:${(-v/fd*100).toFixed(1)}%"></i>`:''}</div><small>${MO[(start+i)%12]}</small></div>`).join('');
+    const m=$('s-min');m.textContent=eur(mn);m.classList.toggle('neg',mn<0);
+    const first=vals.findIndex(v=>v<0);
+    $('s-msg').textContent=first<0?`Votre compte reste positif sur 12 mois.`:`Votre compte passe dans le rouge en ${MO[(start+first)%12].replace(/\.$/,'')}. Il faudrait prévoir ${eur(-mn)} de trésorerie en plus, ou raccourcir les délais de paiement.`;};
+  ['s-0','s-ca','s-ch'].forEach(i=>$(i).addEventListener('input',tr));document.querySelectorAll('input[name="s-d"]').forEach(r=>r.addEventListener('change',tr));tr();
+
+  // micro-entreprise La Reunion (Bpifrance Creation, janv. 2026) vs metropole (Service-Public.fr, 2026)
+  const RATES={vente:[[2.1,6.2,8.2],12.3],bic:[[3.6,10.6,14.2],21.2],bnc:[[4.3,12.8,17.1],25.6],cipav:[[7.8,11.6,15.5],23.2]};
+  const PER=['7 premiers trimestres','8e trimestre à 3e année','4e année et après'];
+  const mi=()=>{const a=$('m-a').value,ca=n('m-ca'),p=+document.querySelector('input[name="m-p"]:checked').value;const [r,met]=RATES[a];
+    $('m-cot').textContent=eur(ca*r[p]/100);$('m-rate').textContent=`Taux de ${String(r[p]).replace('.',',')} % du chiffre d'affaires encaissé.`;
+    $('m-steps').innerHTML=r.map((x,i)=>`<div class="${i===p?'on':''}"><span>${PER[i]}</span><b>${String(x).replace('.',',')} %</b></div>`).join('');
+    $('m-cmp').textContent=`Pour comparaison, le taux en métropole pour cette activité est de ${String(met).replace('.',',')} %, soit ${eur(ca*met/100)} par mois.`;};
+  ['m-a','m-ca'].forEach(i=>$(i).addEventListener('input',mi));document.querySelectorAll('input[name="m-p"]').forEach(r=>r.addEventListener('change',mi));mi();
+}
+</script>
+</body>
+</html>
