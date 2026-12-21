@@ -98,6 +98,9 @@ td:first-child,th:first-child{padding-left:0}
 .cover .ed{position:absolute;left:13mm;bottom:13mm;font-size:10pt;line-height:1.4;max-width:36mm}
 `;
 
+// Le paramètre « outil » ouvre le bon outil même si l'application qui lit le PDF supprime le #.
+const toolLinks = (html) => html.replace(/outils\.html#(\w+)/g, 'outils.html?outil=$1#$1');
+
 export function render(g) {
   const t = g.theme;
   const total = g.pages.length + 2;
@@ -107,7 +110,7 @@ export function render(g) {
     <p class="ed">Guide gratuit<br>${EDITION}<br>Édition La Réunion</p></section>`;
   const toc = `<section class="pg"><h2>${g.introTitle}</h2>${g.intro}<ul class="toc">${g.pages.map((x, i) => (x.skipToc ? '' : `<li><a href="#p${i + 3}">${x.title}</a><b>${i + 3}</b></li>`)).join('')}</ul>${foot(2)}</section>`;
   const body = g.pages.map((x, i) => `<section class="pg" id="p${i + 3}"><h2>${x.title}</h2>${x.body}${foot(i + 3)}</section>`).join('');
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${g.docTitle}</title><link rel="stylesheet" href="/fonts/fonts.css"><style>${css(t)}</style></head><body>${typo(cover + toc + body)}</body></html>`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${g.docTitle}</title><link rel="stylesheet" href="/fonts/fonts.css"><style>${css(t)}</style></head><body>${toolLinks(typo(cover + toc + body))}</body></html>`;
 }
 
 export const legal = `<p class="legal">Ce guide donne une information générale, à jour en décembre 2026. Il ne remplace pas un conseil personnalisé, juridique ou fiscal. Les montants et les dates changent : vérifiez-les sur le site officiel avant de faire une démarche. Les exemples chiffrés sont fictifs. L'association ne vend aucun produit financier et ne touche aucune commission. Les organismes cités ne sont pas partenaires de ce guide.</p>
