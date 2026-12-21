@@ -5,6 +5,7 @@
   "description": "Site statique des Ateliers Financiers. Aucune étape de build n'est nécessaire pour Netlify : les pages générées sont versionnées.",
   "scripts": {
     "build": "node tools/build.js",
+    "guides": "node tools/guides/build.js",
     "test": "node --test tests/*.test.js"
   }
 }

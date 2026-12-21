@@ -65,7 +65,7 @@ nav.top .btn{min-height:44px;padding:8px 18px;white-space:nowrap}
 .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .3s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
 nav.open .burger span{background:transparent}nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1060px){.burger{display:inline-flex}nav.top .btn{margin-left:auto}
+@media(max-width:1210px){.burger{display:inline-flex}nav.top .btn{margin-left:auto}
 .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 18px;box-shadow:0 18px 30px rgba(10,53,64,.12)}
 nav.open .links{display:flex}.links a{padding:14px 0;font-size:18px;border-bottom:1px solid var(--line)}.links a::after{display:none}}
 @media(max-width:420px){nav.top .btn{padding:8px 14px;font-size:15px}.logo b{font-size:19px}nav.top .wrap{gap:12px}}

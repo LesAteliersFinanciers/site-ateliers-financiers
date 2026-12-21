@@ -30,6 +30,13 @@ npm test        # tests du moteur de calcul
 
 Les fichiers générés sont versionnés : Netlify n'a rien à construire.
 
+## Guides et page de liens
+
+- `/guides/` et une page par guide (`/guides/etudiants/`, `/guides/entrepreneurs/`, `/guides/coup-dur/`) : adresses stables, à utiliser dans Instagram.
+- `/liens/` : page de liens pour la bio Instagram. Les boutons se modifient dans `tools/pages/liens.js`, puis `npm run build`.
+- Textes des guides : `tools/guides/*.js`. `npm run guides` régénère les PDF et les couvertures (nécessite Playwright et Chromium) et signale les pages trop longues.
+- À chaque mise à jour des montants, changer aussi `EDITION` dans `tools/guides/template.js`.
+
 ## Formulaires
 
 Netlify Forms : `contact` (accueil) et `accompagnement` (simulateurs). Activer les notifications par e-mail dans Netlify.
