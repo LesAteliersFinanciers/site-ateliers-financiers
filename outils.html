@@ -564,13 +564,20 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#0F4C5C;min-he
   let store={};try{store=JSON.parse(localStorage.getItem('af-outils')||'{}')}catch(e){}
   const save=()=>{try{localStorage.setItem('af-outils',JSON.stringify(store))}catch(e){}};
 
-  // tabs routed on the hash
+  // Onglets : #prix dans l'adresse, ou ?outil=prix pour les liens des guides PDF (certaines applications suppriment le #)
   const ids=['budget','jour','epargne','logement','credit','prix','tjm','rentabilite','financement','bfr','tresorerie','pret','micro'];
-  const show=()=>{const h=location.hash.slice(1);const t=ids.includes(h)?h:'budget';
+  const asked=()=>[location.hash.slice(1),new URLSearchParams(location.search).get('outil')].find(x=>ids.includes(x));
+  const show=()=>{const t=asked()||'budget';
     ids.forEach(i=>$('t-'+i).classList.toggle('on',i===t));
     document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));};
   addEventListener('hashchange',()=>{show();document.querySelector('.tools').scrollIntoView({behavior:'smooth'})});
   show();
+  // Arrivée par un lien direct : aller jusqu'à l'outil demandé, puis se recaler une fois la page chargée
+  if(asked()){
+    const go=()=>$('t-'+asked()).scrollIntoView({behavior:'instant'});
+    let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{moved=true},{once:true,passive:true}));
+    go();addEventListener('load',()=>{if(!moved)go()});
+  }
 
   // budget
   const IN=[['in1','Salaire, job étudiant ou allocation chômage',650],['in2','Bourse',300],['in3','Aide au logement (APL)',200],['in4','Aide de la famille, autres',100]];
