@@ -9,13 +9,13 @@ const nb = (s) => s.replace(/ ([:?!€%])/g, '\u00a0$1');
 const LIST = [
   { g: etudiants, name: 'Guide étudiant', who: 'Étudiants', tools: ['budget', 'outils'], title: 'Guide gratuit : gérer son argent quand on est étudiant à La Réunion',
     description: 'Guide PDF gratuit pour les étudiants de La Réunion : budget, bourse, aides de la Région, logement, job, impôts et arnaques. Avec tableaux à remplir.',
-    get: ['Un tableau de budget à remplir', 'Les aides nationales et réunionnaises, avec les montants', 'Les vérifications à faire avant de signer un bail', 'Les arnaques les plus courantes et comment réagir'] },
+    get: ['Un tableau de budget à remplir', 'Les aides nationales et réunionnaises, avec les montants', "Le vrai prix d'un découvert, d'un paiement en 4 fois et d'un prêt différé", 'Ta fiche de paie et ton impôt, expliqués ligne par ligne'] },
   { g: entrepreneurs, name: 'Guide entrepreneur', who: 'Entrepreneurs', tools: ['pro', 'outils'], title: 'Guide gratuit : lancer et piloter son entreprise à La Réunion',
     description: 'Guide PDF gratuit pour les entrepreneurs de La Réunion : prix, cotisations réduites, trésorerie, financement, impayés et difficultés. Avec outils à remplir.',
-    get: ['Une fiche projet en sept questions', 'Les cotisations de la micro-entreprise à La Réunion', 'Un plan de trésorerie et un calcul de prix', 'Un modèle de relance pour les factures impayées'] },
+    get: ['Une fiche projet en sept questions', 'Les cotisations et les seuils à surveiller à La Réunion', "Des calculs complets : remise, tarif journalier, trésorerie, crédit", 'Un modèle de relance pour les factures impayées'] },
   { g: coupDur, name: 'Guide coup dur financier', who: 'Adultes en difficulté', tools: ['budget', 'rachat'], title: 'Guide gratuit : coup dur financier, reprendre la main à La Réunion',
     description: 'Guide PDF gratuit en cas de difficultés financières à La Réunion : que payer en premier, vos droits, négocier ses dettes, surendettement et contacts locaux.',
-    get: ["L'ordre dans lequel payer quand tout arrive en même temps", 'Un budget de crise et la liste de vos dettes à remplir', 'Un modèle de lettre pour demander un délai', 'Les numéros utiles à La Réunion'] },
+    get: ["L'ordre dans lequel payer quand tout arrive en même temps", 'Un budget de crise et la liste de vos dettes à remplir', 'Ce qui peut être saisi, et ce que la commission de surendettement vous laisse', 'Deux modèles : demander un délai, contester une dette', 'Les numéros utiles à La Réunion'] },
 ];
 
 const pdf = (g) => `/guides/pdf/${g.file}`;
