@@ -7,7 +7,8 @@ export const typo = (html) => html.split(/(<[^>]+>)/).map((s) => (s.startsWith('
   .replace(/'/g, '’')
   .replace(/ ([:;!?»%€])/g, '\u00a0$1')
   .replace(/« /g, '«\u00a0')
-  .replace(/(?<![\d ])[1-9]\d{0,2}(?: \d{3})+(?![\d]| \d)/g, (n) => n.replace(/ /g, '\u202f'))
+  .replace(/([−+÷×]) (?=\d)/g, '$1\u00a0')
+  .replace(/(?<!\d ?)[1-9]\d{0,2}(?: \d{3})+(?![\d]| \d)/g, (n) => n.replace(/ /g, '\u202f'))
   .replace(/(?<!\d)0[\d ]{8,}\d/g, (n) => n.replace(/ /g, '\u00a0')))).join('');
 
 /* ---------- composants ---------- */
@@ -18,6 +19,15 @@ export const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')
 export const steps = (items) => `<ol class="steps">${items.map(([t, d]) => `<li><b>${t}</b>${d ? `<span>${d}</span>` : ''}</li>`).join('')}</ol>`;
 export const checks = (items) => `<ul class="checks">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 export const note = (t, s) => `<aside class="note"><b>${t}</b><p>${s}</p></aside>`;
+/** Chiffre-clé mis en avant. */
+export const big = (n, s) => `<div class="big"><b>${n}</b><p>${s}</p></div>`;
+/** Barres horizontales proportionnelles : [libellé, valeur, affichage, à mettre en avant]. */
+export const chart = (rows) => {
+  const max = Math.max(...rows.map((r) => r[1]));
+  return `<div class="chart">${rows.map(([l, v, d, hot]) => `<div${hot ? ' class="hot"' : ''}><span>${l}</span><b>${d}</b><i style="width:${(100 * v) / max}%"></i></div>`).join('')}</div>`;
+};
+/** Frise : [moment, ce qui se passe]. */
+export const timeline = (rows) => `<ol class="tl">${rows.map(([w, d]) => `<li><b>${w}</b><span>${d}</span></li>`).join('')}</ol>`;
 export const table = (head, rows, o = {}) => `<table class="${o.cls || ''}">${head ? `<thead><tr>${head.map((c) => `<th>${c}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr${r.total ? ' class="total"' : ''}>${(r.cells || r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 /** Tableau à remplir : premières cellules imprimées, les autres vides. */
 export const fill = (head, labels) => table(head, labels.map((l) => {
@@ -75,17 +85,32 @@ td:first-child,th:first-child{padding-left:0}
 .tool b{display:block;font:800 13pt/1.2 "Bricolage Grotesque"}
 .tool b::after{content:" →"}
 .tool small{font-size:9.8pt;color:#D7E8EA}
+.big{display:grid;grid-template-columns:auto 1fr;gap:5mm;align-items:center;margin:0 0 4mm}
+.big>b{font:800 31pt/1 "Bricolage Grotesque";letter-spacing:-.03em;color:#0F4C5C;white-space:nowrap}
+.big>p{margin:0;font-size:11pt;line-height:1.35}
+.chart{margin:1.5mm 0 3mm}
+.chart>div{display:grid;grid-template-columns:1fr auto;gap:.6mm 3mm;margin-bottom:1.7mm;font-size:10.2pt;line-height:1.25}
+.chart b{font-variant-numeric:tabular-nums}
+.chart i{grid-column:1/-1;display:block;height:3.4mm;border-radius:1mm;background:#9CC3C9}
+.chart .hot i{background:${t.accent === '#0F4C5C' ? '#F2B134' : t.accent}}
+.tl{list-style:none;padding:0;margin:1mm 0 3mm}
+.tl li{position:relative;padding:0 0 2mm 8mm;margin:0;border-left:.6mm solid #9CC3C9;margin-left:2mm}
+.tl li:last-child{border-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-2.3mm;top:.9mm;width:4mm;height:4mm;border-radius:50%;background:#0F4C5C}
+.tl li>b{display:block;color:#0F4C5C}
+.tl li>span{display:block;font-size:10.6pt;color:#3C4754}
 .letter{background:#fff;border:.25mm solid #DCCFB4;border-radius:3mm;padding:4mm 5mm;font-size:10.2pt;line-height:1.42}
 .letter p:last-child{margin:0}
+.letter+p{margin-top:2.6mm}
 .contacts{margin:0}
 .contacts div{display:grid;grid-template-columns:46mm 1fr;gap:4mm;border-top:.25mm solid #DCCFB4;padding:2mm 0;line-height:1.3;font-size:10.4pt}
 .contacts dt{font-weight:500}.contacts dd{margin:0}
 .contacts dd span{display:block;font-size:9.4pt;color:#4F5966}
-.srcs{list-style:none;padding:0;font-size:9.2pt;line-height:1.35}
-.srcs li{margin-bottom:1.3mm}
+.srcs{list-style:none;padding:0;font-size:8.8pt;line-height:1.27}
+.srcs li{margin-bottom:.7mm}
 .legal{font-size:9pt;line-height:1.4;color:#3C4754}
 .toc{list-style:none;padding:0;margin:0 0 4mm}
-.toc li{display:flex;justify-content:space-between;border-top:.25mm solid #DCCFB4;padding:1.15mm 0;margin:0;font-size:10.6pt}
+.toc li{display:flex;justify-content:space-between;border-top:.25mm solid #DCCFB4;padding:.55mm 0;margin:0;font-size:10pt}
 .toc a{text-decoration:none}
 .toc b{color:#0F4C5C}
 .cover{background:${t.cover};color:${t.coverInk};padding:14mm 13mm}
